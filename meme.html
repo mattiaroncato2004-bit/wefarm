@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cash Cow · FARM meme maker</title>
+<meta name="description" content="Make memes with Cash Cow, the mascot of WeFarm Coin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEBE8;--card:#fff;--tx:#1C1C1C;--tx2:#5F5F5B;--line:rgba(28,28,28,.08);--acc:#E8352B;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:24px}
+@media(min-width:860px){.wrap{grid-template-columns:minmax(0,1fr) 380px;align-items:start;padding:40px 32px 64px}}
+header{display:flex;align-items:center;gap:12px}
+@media(min-width:860px){header{grid-column:1/-1}}
+header .coin{width:44px;height:44px;flex:none}header .coin svg{width:100%;height:100%;display:block}
+header h1{font-size:20px;font-weight:600;line-height:1.2}
+header p{font-size:13px;color:var(--tx2)}
+.stage{background:var(--card);border-radius:20px;padding:16px}
+@media(min-width:860px){.stage{position:sticky;top:24px}}
+canvas{width:100%;height:auto;display:block;border-radius:12px;background:repeating-conic-gradient(#EFEFEC 0 25%,#fff 0 50%) 0 0/24px 24px}
+.panel{display:grid;gap:24px}
+.grp h2{font-size:13px;font-weight:500;color:var(--tx2);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;padding:8px 14px;border-radius:18px;line-height:1.25;text-align:left;border:0;background:var(--card);color:var(--tx);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.chip:hover{background:#F6F6F4}
+.chip[aria-pressed="true"]{background:var(--tx);color:#fff}
+.chip:focus-visible,.sw:focus-visible,input:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fields{display:grid;gap:8px}
+input[type=text]{width:100%;height:44px;border:0;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:0 14px;font:inherit;font-size:16px;color:var(--tx)}
+.sws{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .15s var(--ease)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tx)}
+.sw:active{transform:scale(.94)}
+.acts{display:flex;gap:8px}
+.btn{flex:1;height:48px;border-radius:24px;border:0;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{background:var(--card);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
+.btn[hidden]{display:none}
+.note{font-size:12px;color:var(--tx2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header><div class="coin"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="cowg" gradientUnits="userSpaceOnUse" cx="186" cy="150" r="420"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".45" stop-color="#E9BE4A"/><stop offset="1" stop-color="#B07F14"/></radialGradient></defs><circle cx="256" cy="256" r="252" fill="url(#cowg)"/><circle cx="256" cy="256" r="226" fill="none" stroke="#8A6309" stroke-width="10" opacity=".5"/><g transform="translate(256 274) scale(1.04) translate(-256 -218)" stroke="#5E3F04" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" fill="url(#cowg)"><ellipse cx="146" cy="182" rx="58" ry="27" transform="rotate(-18 146 182)" fill="#A87A12"/><ellipse cx="366" cy="182" rx="58" ry="27" transform="rotate(18 366 182)"/><ellipse cx="370" cy="184" rx="34" ry="12" transform="rotate(18 370 184)" fill="#F6D985" stroke="none"/><path d="M204,122 C190,98 178,84 158,80 C168,98 176,116 184,134 Z" fill="#FFF3C4"/><path d="M308,122 C322,98 334,84 354,80 C344,98 336,116 328,134 Z" fill="#FFF3C4"/><ellipse cx="256" cy="212" rx="118" ry="112"/><path d="M296,128 C340,126 368,160 366,202 C364,238 338,256 312,252 C290,248 282,224 286,200 C290,174 278,150 296,128 Z" fill="#A87A12" stroke="none"/><circle cx="240" cy="106" r="10" fill="#A87A12" stroke="none"/><circle cx="256" cy="100" r="11" fill="#A87A12" stroke="none"/><circle cx="272" cy="106" r="10" fill="#A87A12" stroke="none"/><ellipse cx="210" cy="208" rx="27" ry="22" fill="#FFF3C4" stroke-width="7"/><circle cx="224" cy="214" r="11" fill="#5E3F04" stroke="none"/><path d="M182,208 A28,23 0 0 1 238,204 Z" fill="#E9BE4A" stroke="none"/><path d="M183,207 L238,202" stroke-width="8"/><ellipse cx="304" cy="208" rx="27" ry="22" fill="#FFF3C4" stroke="none"/><circle cx="318" cy="214" r="11" fill="#5E3F04" stroke="none"/><path d="M276,206 A28,23 0 0 1 332,204 Z" fill="#A87A12" stroke="none"/><path d="M277,205 L332,202" stroke-width="8"/><path d="M186,170 Q210,156 238,166" stroke-width="8" fill="none"/><ellipse cx="256" cy="294" rx="100" ry="62" fill="#F6D985"/><ellipse cx="222" cy="288" rx="11" ry="16" transform="rotate(-14 222 288)" fill="#5E3F04" stroke="none"/><ellipse cx="290" cy="288" rx="11" ry="16" transform="rotate(14 290 288)" fill="#5E3F04" stroke="none"/><path d="M224,326 Q258,340 296,318" fill="none" stroke-width="8"/><path d="M296,318 Q304,314 306,305" fill="none" stroke-width="8"/></g></svg></div><div><h1>Cash Cow</h1><p>The WeFarm Coin mascot · meme maker</p></div></header>
+ <div class="stage"><canvas id="cv" width="1080" height="1080" aria-label="Meme preview"></canvas></div>
+ <div class="panel">
+  <section class="grp"><h2>Caption</h2><div class="fields"><input type="text" id="top" aria-label="Top text" placeholder="Top text"><input type="text" id="bot" aria-label="Bottom text" placeholder="Bottom text"></div></section>
+  <section class="grp"><h2>Ready-made</h2><div class="chips" id="presets"></div></section>
+  <section class="grp"><h2>Look</h2><div class="chips" id="looks"></div></section>
+  <section class="grp"><h2>Background</h2><div class="sws" id="bgs"></div></section>
+  <section class="grp"><h2>Format</h2><div class="chips" id="fmts"></div></section>
+  <section class="grp"><div class="acts"><button class="btn pri" id="dl">Download PNG</button><button class="btn sec" id="sh" hidden>Share</button></div><p class="note" style="margin-top:8px">Sticker = 512 px with a transparent background, ready for WhatsApp</p></section>
+ </div>
+</div>
+<script>
+const PRESETS=[
+ ['Not your keys','Not your cows'],
+ ['FARM','To the moo-n'],
+ ['Paper hands?','Diamond hooves'],
+ ['Much campus','Very coin. Wow'],
+ ['Tutti i schei','in una app'],
+ ['When the prof opens the QR','and you are already in B3'],
+ ['Buy the dip','at the café, 16:00'],
+ ['Cash cow','Cow cash'],
+ ['Pronote: closed','WeFarm: pre-order for tomorrow'],
+ ['Wallet frozen','Cow safe']
+];
+const LOOKS=[['smug','Smug'],['shades','Shades'],['laser','Laser eyes']];
+const BGS=[['#2BAA66','Green'],['#E9514E','Red'],['#B37BEA','Purple'],['#0DADB4','Teal'],['#7A86D8','Blue'],['#8FBF1A','Lime'],['#FB9F2E','Orange'],['#3B74D3','Sky'],['night','Night'],['moon','Moon']];
+const FMTS=[['sq','Square',1080,1080],['story','Story',1080,1920],['sticker','Sticker',512,512]];
+const S={top:PRESETS[0][0],bot:PRESETS[0][1],look:{shades:false,laser:false},bg:'#2BAA66',fmt:'sq'};
+
+function cowSVG(o){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+<defs><radialGradient id="gold" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF2BF"/><stop offset=".45" stop-color="#EDC14E"/><stop offset="1" stop-color="#A9780F"/></radialGradient></defs>
+<g stroke="#1C1C1C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M112,512 C112,418 168,356 256,356 C344,356 400,418 400,512 Z" fill="#FFFFFF"/>
+<path d="M304,404 C346,398 378,432 372,472 C368,502 326,510 306,486 C290,466 284,424 304,404 Z" fill="#1C1C1C" stroke="none"/>
+<path d="M150,470 C160,452 184,450 190,470 C196,492 176,508 160,500 C148,494 146,482 150,470 Z" fill="#1C1C1C" stroke="none"/>
+<path d="M168,390 Q256,428 344,390 L350,416 Q256,458 162,416 Z" fill="#E8352B"/>
+<circle cx="256" cy="430" r="9" fill="none" stroke="#8A6309" stroke-width="5"/>
+<circle cx="256" cy="468" r="40" fill="url(#gold)" stroke="#6B4A06" stroke-width="5"/>
+<circle cx="256" cy="468" r="30" fill="none" stroke="#8A6309" stroke-width="3" opacity=".6"/>
+<path d="M244,450 H272 V459 H255 V465 H269 V474 H255 V488 H244 Z" fill="#6B4A06" stroke="none"/>
+<ellipse cx="146" cy="182" rx="58" ry="27" transform="rotate(-18 146 182)" fill="#1C1C1C"/>
+<ellipse cx="142" cy="184" rx="34" ry="12" transform="rotate(-18 142 184)" fill="#F2B8B5" stroke="none"/>
+<ellipse cx="366" cy="182" rx="58" ry="27" transform="rotate(18 366 182)" fill="#FFFFFF"/>
+<ellipse cx="370" cy="184" rx="34" ry="12" transform="rotate(18 370 184)" fill="#F2B8B5" stroke="none"/>
+<path d="M204,122 C190,98 178,84 158,80 C168,98 176,116 184,134 Z" fill="#F3E6C8"/>
+<path d="M308,122 C322,98 334,84 354,80 C344,98 336,116 328,134 Z" fill="#F3E6C8"/>
+<ellipse cx="256" cy="212" rx="118" ry="112" fill="#FFFFFF"/>
+<path d="M296,128 C340,126 368,160 366,202 C364,238 338,256 312,252 C290,248 282,224 286,200 C290,174 278,150 296,128 Z" fill="#1C1C1C" stroke="none"/>
+<circle cx="240" cy="106" r="10" fill="#1C1C1C" stroke="none"/><circle cx="256" cy="100" r="11" fill="#1C1C1C" stroke="none"/><circle cx="272" cy="106" r="10" fill="#1C1C1C" stroke="none"/>
+<ellipse cx="210" cy="208" rx="27" ry="22" fill="#FFFFFF" stroke-width="5"/>
+<circle cx="224" cy="214" r="10" fill="#1C1C1C" stroke="none"/>
+<path d="M182,208 A28,23 0 0 1 238,204 Z" fill="#FFFFFF" stroke="none"/>
+<path d="M183,207 L238,202" stroke-width="6"/>
+<ellipse cx="304" cy="208" rx="27" ry="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="318" cy="214" r="10" fill="#1C1C1C" stroke="none"/>
+<path d="M276,206 A28,23 0 0 1 332,204 Z" fill="#1C1C1C" stroke="none"/>
+<path d="M277,205 L332,202" stroke="#FFFFFF" stroke-width="4"/>
+<path d="M186,170 Q210,156 238,166" stroke-width="6" fill="none"/>
+<ellipse cx="256" cy="294" rx="100" ry="62" fill="#F2B8B5"/>
+<ellipse cx="222" cy="288" rx="11" ry="16" transform="rotate(-14 222 288)" fill="#7A3B3B" stroke="none"/>
+<ellipse cx="290" cy="288" rx="11" ry="16" transform="rotate(14 290 288)" fill="#7A3B3B" stroke="none"/>
+<path d="M224,326 Q258,340 296,318" fill="none" stroke-width="6"/>
+<path d="M296,318 Q304,314 306,305" fill="none" stroke-width="6"/>
+</g>
+${o.shades?`<g fill="#111"><rect x="164" y="188" width="188" height="12"/><rect x="174" y="188" width="74" height="40"/><rect x="266" y="188" width="74" height="40"/><rect x="184" y="228" width="54" height="8"/><rect x="276" y="228" width="54" height="8"/>
+<g fill="#fff"><rect x="186" y="198" width="10" height="10"/><rect x="196" y="208" width="10" height="10"/><rect x="278" y="198" width="10" height="10"/><rect x="288" y="208" width="10" height="10"/></g></g>`:''}
+</svg>`}
+
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+let cowCache={};
+async function cow(){const k=S.look.shades?'s':'n';if(!cowCache[k])cowCache[k]=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cowSVG({shades:S.look.shades})));return cowCache[k]}
+
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function paintBg(W,H){
+ if(S.fmt==='sticker')return;
+ if(S.bg==='night'||S.bg==='moon'){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1A1D24');g.addColorStop(1,'#2A2F38');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const r=rnd(7);ctx.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<90;i++){const s=r()*2.4+.6;ctx.beginPath();ctx.arc(r()*W,r()*H*.7,s*W/1080,0,7);ctx.fill()}
+  if(S.bg==='moon'){const R=W*.15,x=W*.76,y=S.fmt==='story'?H*.36:H*.3;ctx.fillStyle='#F1ECD6';ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
+   ctx.fillStyle='#E0D9BC';[[-.35,-.2,.22],[.3,.15,.16],[-.05,.42,.12],[.4,-.38,.09]].forEach(([dx,dy,rr])=>{ctx.beginPath();ctx.arc(x+dx*R,y+dy*R,rr*R,0,7);ctx.fill()})}
+ }else{ctx.fillStyle=S.bg;ctx.fillRect(0,0,W,H)}
+}
+function laser(x,y,W,H,s){
+ const tx=W+W*.1,ty=y-W*.32;
+ ctx.save();ctx.lineCap='round';
+ ctx.shadowColor='rgba(255,40,30,.9)';ctx.shadowBlur=40*s;ctx.strokeStyle='rgba(255,45,35,.85)';ctx.lineWidth=26*s;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.stroke();
+ ctx.shadowBlur=0;ctx.strokeStyle='#FFE9E6';ctx.lineWidth=8*s;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.stroke();
+ ctx.fillStyle='#fff';ctx.shadowColor='rgba(255,40,30,1)';ctx.shadowBlur=30*s;ctx.beginPath();ctx.arc(x,y,14*s,0,7);ctx.fill();ctx.restore();
+}
+function fit(text,maxW,maxLines,start,min){
+ let size=start;
+ while(size>=min){ctx.font=`${size}px Anton, Impact, "Arial Black", sans-serif`;
+  const words=text.split(/\s+/).filter(Boolean),lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width<=maxW||!cur)cur=t;else{lines.push(cur);cur=w}}
+  if(cur)lines.push(cur);
+  if(lines.length<=maxLines&&lines.every(l=>ctx.measureText(l).width<=maxW))return{size,lines};
+  size-=4}
+ return{size:min,lines:[text]}
+}
+function caption(text,W,y,anchor,start){
+ text=(text||'').trim().toUpperCase();if(!text)return;
+ const {size,lines}=fit(text,W*.9,2,start,Math.round(start*.4));
+ ctx.font=`${size}px Anton, Impact, "Arial Black", sans-serif`;ctx.textAlign='center';ctx.lineJoin='round';
+ ctx.lineWidth=Math.max(4,size/7);ctx.strokeStyle='#111';ctx.fillStyle='#fff';
+ const lh=size*1.08,total=lh*lines.length;
+ let y0=anchor==='top'?y+size:y-total+size;
+ lines.forEach((l,i)=>{const yy=y0+i*lh;ctx.textBaseline='alphabetic';ctx.strokeText(l,W/2,yy);ctx.fillText(l,W/2,yy)});
+}
+let drawing=0;
+async function draw(){
+ const my=++drawing;
+ const f=FMTS.find(x=>x[0]===S.fmt),W=f[2],H=f[3];
+ try{await document.fonts.load('100px Anton')}catch(e){}
+ const img=await cow();if(my!==drawing)return;
+ cv.width=W;cv.height=H;ctx.clearRect(0,0,W,H);paintBg(W,H);
+ const size=S.fmt==='sq'?W*.8:S.fmt==='story'?W*1.5:W,x=(W-size)/2,y=H-size,s=size/512;
+ ctx.drawImage(img,x,y,size,size);
+ if(S.look.laser){[[224,214],[318,214]].forEach(([ex,ey])=>laser(x+ex*s,y+ey*s,W,H,s))}
+ const start=S.fmt==='sticker'?72:S.fmt==='story'?150:128,pad=S.fmt==='story'?220:S.fmt==='sticker'?16:44;
+ if(S.fmt==='story')caption(S.top,W,y+64*s,'bottom',start);else caption(S.top,W,pad,'top',start);
+ caption(S.bot,W,H-(S.fmt==='story'?240:S.fmt==='sticker'?20:48),'bottom',start);
+}
+
+const $=id=>document.getElementById(id);
+function chips(el,items,isOn,onTap){el.innerHTML='';items.forEach(it=>{const b=document.createElement('button');b.className='chip';b.textContent=it.label;b.setAttribute('aria-pressed',isOn(it));b.onclick=()=>{onTap(it);render()};el.appendChild(b)})}
+function render(){
+ $('top').value=S.top;$('bot').value=S.bot;
+ chips($('presets'),PRESETS.map(([t,b])=>({label:t+' / '+b,t,b})),it=>S.top===it.t&&S.bot===it.b,it=>{S.top=it.t;S.bot=it.b});
+ chips($('looks'),LOOKS.map(([k,l])=>({k,label:l})),it=>it.k==='smug'?!S.look.shades&&!S.look.laser:S.look[it.k],it=>{if(it.k==='smug'){S.look.shades=false;S.look.laser=false}else S.look[it.k]=!S.look[it.k]});
+ chips($('fmts'),FMTS.map(([k,l])=>({k,label:l})),it=>S.fmt===it.k,it=>{S.fmt=it.k});
+ const bg=$('bgs');bg.innerHTML='';BGS.forEach(([c,l])=>{const b=document.createElement('button');b.className='sw';b.title=l;b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',S.bg===c);
+  b.style.background=c==='night'?'#22262E':c==='moon'?'radial-gradient(circle at 68% 34%,#F1ECD6 0 22%,#22262E 24%)':c;
+  b.onclick=()=>{S.bg=c;render()};bg.appendChild(b)});
+ bg.style.opacity=S.fmt==='sticker'?.4:1;
+ draw();
+}
+$('top').oninput=e=>{S.top=e.target.value;draw();syncPresets()};
+$('bot').oninput=e=>{S.bot=e.target.value;draw();syncPresets()};
+function syncPresets(){[...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',S.top===PRESETS[i][0]&&S.bot===PRESETS[i][1]))}
+const fileName=()=>`cash-cow-${S.fmt}.png`;
+const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
+$('dl').onclick=async()=>{await draw();const b=await blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fileName();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+(function(){try{const f=new File([new Blob()],'x.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))$('sh').hidden=false}catch(e){}})();
+$('sh').onclick=async()=>{await draw();const b=await blob();try{await navigator.share({files:[new File([b],fileName(),{type:'image/png'})]})}catch(e){}};
+render();
+</script>
+</body>
+</html>
