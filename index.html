@@ -360,9 +360,9 @@ input{font:inherit;border:0;outline:0}
 /* ===== H-FARM Campus skin ===== */
 :root{--acc:#E8352B;--g:#1FA35B;--gs:#E3F5EA;--teal:#0FAFB8;--bg:#F2F2F2;
 --font:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;
---gr-red:linear-gradient(160deg,#EE5F5F,#E44D4D);--gr-dark:radial-gradient(120% 140% at 85% 0%,#5A6168 0%,#2A2F34 55%,#1C1F22 100%);
---gr-purple:linear-gradient(120deg,#B279EA,#C384EA);--gr-teal:linear-gradient(160deg,#10B9C5,#0BA3A6);--gr-blue:linear-gradient(160deg,#9590D9,#5B80D2);
---gr-green:linear-gradient(160deg,#37B872,#22A05E);--gr-lime:linear-gradient(160deg,#86C11C,#A6BF1A);--gr-orange:linear-gradient(160deg,#FDBE2F,#FA8B2C);--gr-sky:linear-gradient(135deg,#2F5FC4,#4B8BE3)}
+--gr-red:#E9514E;--gr-dark:radial-gradient(120% 140% at 85% 0%,#4E555C 0%,#262A2E 55%,#1A1D20 100%);
+--gr-purple:#B37BEA;--gr-teal:#0DADB4;--gr-blue:#7A86D8;
+--gr-green:#2BAA66;--gr-lime:#8FBF1A;--gr-orange:#FB9F2E;--gr-sky:#3B74D3}
 body{background:#ECECEC}
 .wordmark{font-weight:600;letter-spacing:-.035em}.tagline{font-weight:500}
 .intro .logo{box-shadow:0 10px 24px -10px rgba(232,53,43,.55)}
@@ -414,7 +414,6 @@ img.av{object-fit:cover;padding:0;background:#ddd}
 .bt-badge{position:absolute;left:12px;bottom:11px;width:24px;height:24px;border-radius:50%;background:var(--acc);font-size:12px;font-weight:600;display:grid;place-items:center}
 .bt-pill{position:absolute;left:13px;bottom:12px;height:30px;padding:0 13px;border-radius:15px;background:#fff;color:#111;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
 .bt-pill .i{width:16px;height:16px;stroke-width:2.4}.bt-pill.ok{background:var(--g);color:#fff}
-.bt-stripes{position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 26px,rgba(255,255,255,.07) 26px 28px)}
 .lunchsec{margin-top:26px;padding-top:6px;border-top:.5px solid var(--line)}
 /* WeFarm Coin */
 .farm{position:relative;overflow:hidden;margin:6px 16px 12px;border-radius:22px;padding:20px 22px 22px;color:#fff;background:var(--gr-dark)}
@@ -468,6 +467,21 @@ a.tx{color:inherit;text-decoration:none}
 .rules div{flex:1;background:#F5F5F3;border-radius:12px;padding:10px 10px 11px}
 .rules b{display:block;font-size:14px}.rules span{display:block;font-size:12px;color:var(--tx2);margin-top:2px;line-height:1.3}
 .sblk .lk{margin-top:14px}
+/* home: solid tiles, lesson of now first, FARM drawn as a coin */
+.hhead{background:#ECEBE8}.hhead h1{font-size:24px;font-weight:600;letter-spacing:0}
+.bento{gap:8px;padding:0 12px 20px}
+.bt{height:132px;padding:16px}
+.bt-l{font-size:12px;font-weight:500;opacity:.85}
+.bt-t{font-size:18px;font-weight:600;letter-spacing:0;line-height:1.2;margin-top:6px;position:relative;z-index:1}
+.bt.w2 .bt-t{font-size:16px}
+.bt-i{right:-10px;bottom:-12px;opacity:.26}.bt-i .i{width:78px;height:78px;stroke-width:1.5}
+.bt[data-gr="dark"]{height:176px}
+.bt[data-gr="dark"] .bt-t{font-size:22px;max-width:80%}
+.bt-time{position:absolute;right:16px;top:16px;font-size:13px;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}
+.bt-prog{position:absolute;left:16px;right:16px;bottom:62px;height:4px;border-radius:2px;background:rgba(255,255,255,.16)}.bt-prog i{display:block;width:40%;height:100%;border-radius:2px;background:#fff}
+.bt[data-gr="dark"] .bt-pill{left:16px;bottom:16px}
+.farm-coin{right:22px;top:46px;width:66px;height:66px;border-radius:50%;opacity:1;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#FFF0B8 0%,#E9BE4A 42%,#B07F14 100%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.22),inset 0 0 0 6px rgba(120,82,8,.35),0 0 0 1px rgba(0,0,0,.25)}
+.farm-coin .i{width:36px;height:36px;stroke-width:1.9;color:rgba(104,70,4,.9)}
 </style>
 </head>
 <body>
@@ -698,19 +712,19 @@ function tabChats(){
   return `<div class="ci" data-open="chat" data-arg="${k}">${avChat(c)}${c.badge?`<span class="badge">${c.badge}</span>`:''}<div class="ci-m"><div class="ci-top"><span class="ci-n">${c.name}</span><span class="ci-t">${c.time}</span></div><div class="ci-p">${esc(p)}</div></div></div>`}).join('')}</div></div>`}
 const TRACTOR='<svg viewBox="0 0 44 26" aria-hidden="true"><path fill="#111" d="M6 1.5h10.5l3 8.5H39a2 2 0 0 1 2 2v6.2h-3.6a5.6 5.6 0 0 0-10.8 0h-6.4A9.3 9.3 0 0 0 4 12.4V3.5a2 2 0 0 1 2-2zm2.5 3v5.6h8.2l-2-5.6z"/><rect x="31" y="2.5" width="2.6" height="7.5" rx="1.2" fill="#111"/><circle cx="11" cy="17" r="6.6" fill="none" stroke="#111" stroke-width="3"/><circle cx="11" cy="17" r="1.9" fill="#111"/><circle cx="32" cy="20.2" r="3.7" fill="none" stroke="#111" stroke-width="2.6"/></svg>';
 function tabCampus(){
- const T=(span,gr,act,label,title,icon,extra='')=>`<div class="bt w${span}" style="background:var(--gr-${gr})" ${act}>${extra}<div class="bt-l">${label}</div><div class="bt-t">${title}</div>${icon?`<div class="bt-i">${I(icon)}</div>`:''}</div>`;
+ const T=(span,gr,act,label,title,icon,extra='')=>`<div class="bt w${span}" data-gr="${gr}" style="background:var(--gr-${gr})" ${act}>${extra}<div class="bt-l">${label}</div><div class="bt-t">${title}</div>${icon?`<div class="bt-i">${I(icon)}</div>`:''}</div>`;
  const present=S.att==='present';
- return `<div class="scroll campus2"><div class="hhead"><div class="hh-row"><div class="hh-brand">${TRACTOR}<span>WeFarm</span></div><div class="hh-btns"><button class="hh-qr" data-open="pass" aria-label="Campus Pass">${I('qr')}</button></div></div><h1>Good morning Mattia</h1></div>
+ return `<div class="scroll campus2"><div class="hhead"><div class="hh-row"><div class="hh-brand">${TRACTOR}<span>WeFarm</span></div><div class="hh-btns"><button class="hh-qr" data-open="pass" aria-label="Campus Pass">${I('qr')}</button></div></div><h1>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</h1></div>
  <div class="sec2"><h2>Live the Campus</h2><button data-open="minis">Explore all ${I('chevR')}</button></div>
  <div class="bento">
+ ${T(6,'dark','data-open="lessons"',`Now · Room ${NOW.room}`,NOW.course,'',`<div class="bt-time">${NOW.time}</div><div class="bt-prog"><i></i></div>`+(present?`<div class="bt-pill ok">${I('check')}Present · ${S.attTime}</div>`:`<div class="bt-pill">${I('scan')}Check in</div>`))}
  ${T(2,'red','data-open="food"','Food',S.order?`Order #${S.order.n} ready at ${S.order.slot}`:S.table==='done'?'Table 6 · lunch at 13:00':'Order your lunch','food')}
- ${T(4,'dark','data-open="lessons"',`Now · Room ${NOW.room}`,NOW.course,'',`<div class="bt-stripes"></div>`+(present?`<div class="bt-pill ok">${I('check')}Present · ${S.attTime}</div>`:`<div class="bt-pill">${I('scan')}Check in</div>`))}
  ${T(4,'purple','data-open="match"','Match','Meet people across the campus','flame','<div class="bt-dots"><i></i><i></i><i></i></div>')}
+ ${T(4,'green','data-open="events"','Events','Startup demo night, tonight at 18:30','cal','<div class="bt-dots"><i></i><i></i><i></i></div><div class="bt-badge">2</div>')}
  ${T(2,'teal','data-open="scooter"','Scooter',S.ride?`Riding ${S.ride.id}`:'4 scooters near you','scooter')}
  ${T(2,'blue','data-open="parking"','Parking',`P1 has ${S.park.P1} free spots`,'parking')}
- ${T(4,'green','data-open="events"','Events','Startup demo night, tonight at 18:30','cal','<div class="bt-dots"><i></i><i></i><i></i></div><div class="bt-badge">2</div>')}
- ${T(3,'lime','data-open="timetable"','Timetable','2 lessons today','book')}
- ${T(3,'orange','data-open="wallet"','WeFarm Pay',`Balance ${eur(S.balance)}`,'wallet')}
+ ${T(2,'lime','data-open="timetable"','Timetable','2 lessons today','book')}
+ ${T(2,'orange','data-open="wallet"','WeFarm Pay',`Balance ${eur(S.balance)}`,'wallet')}
  ${T(6,'sky','data-open="scooter"','Weather','Rain from 13:00. Scooter A27 is 1 min from you','rain')}
  </div></div>`}
 function tabDiscover(){
