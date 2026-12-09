@@ -1,0 +1,205 @@
+{
+  "network": "Stellar testnet",
+  "asset": "FARM",
+  "name": "WeFarm Coin",
+  "issuer": "GCZTUN45A4VFBBBXCDUISBAOT7KSTN7T4MTC3BZDW54KJ2XAB7XHUSND",
+  "accounts": {
+    "issuer": "GCZTUN45A4VFBBBXCDUISBAOT7KSTN7T4MTC3BZDW54KJ2XAB7XHUSND",
+    "treasury": "GANE4JI5ZJ4TGYF3VM2NSI2LPZ4DJPOWV75AEQOUL3R4RIDOZHYRLSP7",
+    "mattia": "GD3W4JSH442WF7K4P5ZX23XNBAFBIPMHJKZNZP4VCZE4DNEDAVW7BFOG",
+    "kenji": "GCWCDCSLNIMUGNEJ2C4HQAKE4BQKT5TRXGTZVMTVZSMS42JIH3JHAHM5",
+    "irene": "GCKK3KVG3E6JA4ZUJ2C62G5WXZKFZO7J4W36NIKRX263CABITFIURHSR",
+    "giulia": "GB3ELMDJRPHHYYQ35ZEWUIVSW5YIK2GNVKXQ3CON6LRE33KUPKPZUCCZ",
+    "giulia_new": "GBZ3ZOIPJHJOSO4IFVDGL4ROE5KBAYLCXOPBKOX5A53HQLCPQ66ZYIJM",
+    "outsider": "GDBXE5ZNGDTRY5BXRY7FFDJBTVADHWIV7WTUXEXEW5GZJXHZ36KL72DD"
+  },
+  "tx": [
+    {
+      "at": "2026-12-09T17:20:05Z",
+      "memo": "",
+      "ok": true,
+      "hash": "d797dcae23908a10038bc45731ece44eec298c7b3626d0acc69b266df348d08d",
+      "link": "https://stellar.expert/explorer/testnet/tx/d797dcae23908a10038bc45731ece44eec298c7b3626d0acc69b266df348d08d"
+    },
+    {
+      "at": "2026-12-09T17:20:10Z",
+      "memo": "",
+      "ok": true,
+      "hash": "cc19141b4e84a7635420917128e3ecc91755ec7c4833345d50c7904475078d90",
+      "link": "https://stellar.expert/explorer/testnet/tx/cc19141b4e84a7635420917128e3ecc91755ec7c4833345d50c7904475078d90"
+    },
+    {
+      "at": "2026-12-09T17:20:15Z",
+      "memo": "",
+      "ok": true,
+      "hash": "84893515748534caba56f746db2cbb70ccfa31b0fd054958c6a4f7964736050f",
+      "link": "https://stellar.expert/explorer/testnet/tx/84893515748534caba56f746db2cbb70ccfa31b0fd054958c6a4f7964736050f"
+    },
+    {
+      "at": "2026-12-09T17:20:25Z",
+      "memo": "",
+      "ok": true,
+      "hash": "640a8543cc7dce2154b19bf9e55e51a583e158392ccf344560f2fbcd437a0028",
+      "link": "https://stellar.expert/explorer/testnet/tx/640a8543cc7dce2154b19bf9e55e51a583e158392ccf344560f2fbcd437a0028"
+    },
+    {
+      "at": "2026-12-09T17:20:30Z",
+      "memo": "",
+      "ok": true,
+      "hash": "4093792964937c5802d42021ec73905140c0ca79f7cb61b8ba6893da5c91590f",
+      "link": "https://stellar.expert/explorer/testnet/tx/4093792964937c5802d42021ec73905140c0ca79f7cb61b8ba6893da5c91590f"
+    },
+    {
+      "at": "2026-12-09T17:20:45Z",
+      "from": "issuer",
+      "memo": "WeFarm Coin rules",
+      "ok": true,
+      "hash": "61fbbd567bc513dc913650553310753d2446a321eecee6eebb8a021318e60e43",
+      "link": "https://stellar.expert/explorer/testnet/tx/61fbbd567bc513dc913650553310753d2446a321eecee6eebb8a021318e60e43"
+    },
+    {
+      "at": "2026-12-09T17:20:50Z",
+      "from": "treasury",
+      "memo": "",
+      "ok": true,
+      "hash": "72489b5b28f8ca5e9555ae168b5163105f90b42996fab7973ba0def248f3dc63",
+      "link": "https://stellar.expert/explorer/testnet/tx/72489b5b28f8ca5e9555ae168b5163105f90b42996fab7973ba0def248f3dc63"
+    },
+    {
+      "at": "2026-12-09T17:20:55Z",
+      "from": "mattia",
+      "memo": "",
+      "ok": true,
+      "hash": "1f399fb587d4ac99244bb82c058d6c03ecfa03b42f6d70045d4fd288aad95ffc",
+      "link": "https://stellar.expert/explorer/testnet/tx/1f399fb587d4ac99244bb82c058d6c03ecfa03b42f6d70045d4fd288aad95ffc"
+    },
+    {
+      "at": "2026-12-09T17:21:05Z",
+      "from": "irene",
+      "memo": "",
+      "ok": true,
+      "hash": "b014e4ade995a7861867e3f0c474da057e0719221f6424a53bc7cbc16ed7ea13",
+      "link": "https://stellar.expert/explorer/testnet/tx/b014e4ade995a7861867e3f0c474da057e0719221f6424a53bc7cbc16ed7ea13"
+    },
+    {
+      "at": "2026-12-09T17:21:10Z",
+      "from": "giulia",
+      "memo": "",
+      "ok": true,
+      "hash": "5a0b5f5e4299cd85313f32fc7aeb1eb37f41c60ca262e20f9e2de2a9d600ff3c",
+      "link": "https://stellar.expert/explorer/testnet/tx/5a0b5f5e4299cd85313f32fc7aeb1eb37f41c60ca262e20f9e2de2a9d600ff3c"
+    },
+    {
+      "at": "2026-12-09T17:21:25Z",
+      "from": "issuer",
+      "memo": "Verified H-FARM members",
+      "ok": true,
+      "hash": "7c3bb64e17dba1fa6a954083337dd5d0c2d3c9180aecccc33f2f329c5d9ea749",
+      "link": "https://stellar.expert/explorer/testnet/tx/7c3bb64e17dba1fa6a954083337dd5d0c2d3c9180aecccc33f2f329c5d9ea749"
+    },
+    {
+      "at": "2026-12-09T17:21:30Z",
+      "from": "issuer",
+      "memo": "WeFarm Coin issuance",
+      "ok": true,
+      "hash": "d7ea801a14a15248ff2d084cbe9190d2f78e7dff6caafd9d43549882bc684ca4",
+      "link": "https://stellar.expert/explorer/testnet/tx/d7ea801a14a15248ff2d084cbe9190d2f78e7dff6caafd9d43549882bc684ca4"
+    },
+    {
+      "at": "2026-12-09T17:21:35Z",
+      "from": "treasury",
+      "memo": "Welcome to WeFarm",
+      "ok": true,
+      "hash": "f037bb3fde9713fd250373e6c184f0c54c1baf7144e3535744d2f9d40bb0f44c",
+      "link": "https://stellar.expert/explorer/testnet/tx/f037bb3fde9713fd250373e6c184f0c54c1baf7144e3535744d2f9d40bb0f44c"
+    },
+    {
+      "at": "2026-12-09T17:21:40Z",
+      "from": "mattia",
+      "memo": "Lunch at the Bistrot",
+      "ok": true,
+      "hash": "67e0ab3735faa80338c66e870e84fc6daa5d9800f1c3f435701fcf47cda802ba",
+      "link": "https://stellar.expert/explorer/testnet/tx/67e0ab3735faa80338c66e870e84fc6daa5d9800f1c3f435701fcf47cda802ba"
+    },
+    {
+      "at": "2026-12-09T17:21:45Z",
+      "from": "irene",
+      "memo": "Coffee, thanks",
+      "ok": true,
+      "hash": "f24843279503fdfc39b25492103f85930095b8e814d0272807ae7025a01b3ac6",
+      "link": "https://stellar.expert/explorer/testnet/tx/f24843279503fdfc39b25492103f85930095b8e814d0272807ae7025a01b3ac6"
+    },
+    {
+      "at": "2026-12-09T17:21:50Z",
+      "from": "giulia",
+      "memo": "withdraw",
+      "ok": false,
+      "hash": "12e55500ae5a5e23d936ac4d340c4b9e2575057c7b9623f35d35bd11f01c92bc",
+      "link": "https://stellar.expert/explorer/testnet/tx/12e55500ae5a5e23d936ac4d340c4b9e2575057c7b9623f35d35bd11f01c92bc"
+    },
+    {
+      "at": "2026-12-09T17:22:25Z",
+      "from": "issuer",
+      "memo": "Frozen: phone stolen",
+      "ok": true,
+      "hash": "edeba6f3b631df5b00ddc704a6cf5d061c2b0d271530a29115e83220f41f8faf",
+      "link": "https://stellar.expert/explorer/testnet/tx/edeba6f3b631df5b00ddc704a6cf5d061c2b0d271530a29115e83220f41f8faf"
+    },
+    {
+      "at": "2026-12-09T17:22:30Z",
+      "from": "issuer",
+      "memo": "Clawback after theft report",
+      "ok": true,
+      "hash": "8e4c3fc778d3d2497ce0fe93eb8e83c26a655d9da958e0128492b139a870da17",
+      "link": "https://stellar.expert/explorer/testnet/tx/8e4c3fc778d3d2497ce0fe93eb8e83c26a655d9da958e0128492b139a870da17"
+    },
+    {
+      "at": "2026-12-09T17:22:35Z",
+      "from": "issuer",
+      "memo": "Giulia new phone approved",
+      "ok": true,
+      "hash": "98d02743162f2d6738628d3e2f372095efeee3ee47e55c8459589dca94ca4c29",
+      "link": "https://stellar.expert/explorer/testnet/tx/98d02743162f2d6738628d3e2f372095efeee3ee47e55c8459589dca94ca4c29"
+    },
+    {
+      "at": "2026-12-09T17:22:40Z",
+      "from": "treasury",
+      "memo": "Refund after theft",
+      "ok": true,
+      "hash": "15a2487dfbaf48c28ca34e9ebe874a0bb040fcecb884ea7514d3cefb76c6ae01",
+      "link": "https://stellar.expert/explorer/testnet/tx/15a2487dfbaf48c28ca34e9ebe874a0bb040fcecb884ea7514d3cefb76c6ae01"
+    }
+  ],
+  "asset_page": "https://stellar.expert/explorer/testnet/asset/FARM-GCZTUN45A4VFBBBXCDUISBAOT7KSTN7T4MTC3BZDW54KJ2XAB7XHUSND",
+  "balances": {
+    "issuer": null,
+    "treasury": {
+      "farm": "99750.0000000",
+      "authorized": true
+    },
+    "mattia": {
+      "farm": "46.0000000",
+      "authorized": true
+    },
+    "kenji": {
+      "farm": "56.5000000",
+      "authorized": true
+    },
+    "irene": {
+      "farm": "47.5000000",
+      "authorized": true
+    },
+    "giulia": {
+      "farm": "0.0000000",
+      "authorized": false
+    },
+    "giulia_new": {
+      "farm": "50.0000000",
+      "authorized": true
+    },
+    "outsider": {
+      "farm": "0.0000000",
+      "authorized": false
+    }
+  }
+}
