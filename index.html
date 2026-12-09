@@ -502,7 +502,8 @@ a.tx{color:inherit;text-decoration:none}
 const SEC={
  title:'Security',
  status:'Protected',
- statusSub:'Key on this phone · Coin rules on',
+ statusSub:'Coin rules on',
+ later:'At launch',
  frozen:'Wallet frozen',
  frozenSub:'Your coins come back on your new phone',
  keys:{h:'Your keys',rows:[['chip','Key stays on this phone\'s secure chip'],['face','Every payment is signed with Face ID']]},
@@ -852,11 +853,12 @@ function frozenHtml(){const T=FARM.txt;return `<div class="lost-ic on">${I('snow
  <div class="sec-h" style="margin:22px 2px 8px">${T.realCase}</div><div class="sh-links">${FARM.tx.theft.map(([m,h])=>extA(txUrl(h),`<div class="tm"><b>${m}</b></div>${I('ext','ext')}`,'tx')).join('')}</div><button class="btn soft" data-act="farmDone">${T.done}</button>`}
 function renderSecurity(){const f=S.farm.frozen;
  const blk=(c,icon,h,body)=>`<div class="card sblk"><div class="sblk-h" style="--c:${c}"><span class="ri">${I(icon)}</span>${h}</div>${body}</div>`;
+ const lt=`<span class="tag" style="margin-left:auto;font-weight:500">${SEC.later}</span>`;
  const rws=r=>r.map(([i,t])=>`<div class="sblk-r">${I(i)}<span>${t}</span></div>`).join('');
  return `<div class="sec-hero ${f?'ice':''}"><div class="shc">${I(f?'snow':'shield')}</div><b>${f?SEC.frozen:SEC.status}</b><span>${f?SEC.frozenSub:SEC.statusSub}</span></div>
- ${blk('#2A2F34','key',SEC.keys.h,rws(SEC.keys.rows))}
+ ${blk('#2A2F34','key',SEC.keys.h+lt,rws(SEC.keys.rows))}
  ${blk('#F99A2C','coin',SEC.rules.h,`<div class="rules">${SEC.rules.items.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>${extA(`${FARM.explorer}/asset/FARM-${FA.issuer}`,SEC.rules.link+I('ext'),'lk')}`)}
- ${blk('#3E7BD6','server',SEC.data.h,rws(SEC.data.rows))}<div style="height:24px"></div>`}
+ ${blk('#3E7BD6','server',SEC.data.h+lt,rws(SEC.data.rows))}<div style="height:24px"></div>`}
 function renderMoments(){return `<div class="mo-cover"><div class="mo-me"><span>Mattia Roncato</span><img class="av" src="avatar.png" alt=""></div></div>${POSTS.map((p,i)=>`<div class="post">${avP(p.n)}<div class="post-m"><div class="post-n">${p.n}</div><div class="post-t">${p.t}</div>${p.imgs.length?`<div class="post-imgs">${p.imgs.map(c=>`<i style="--c1:${c[0]};--c2:${c[1]}"></i>`).join('')}</div>`:''}<div class="post-f"><span>${p.time}</span><button class="${S.liked[i]?'on':''}" data-act="like" data-v="${i}">${I('heart')}${p.likes+(S.liked[i]?1:0)}</button></div></div></div>`).join('')}`}
 function renderMinis(){return `<div class="sec-h">Campus</div><div class="card grid">${GRID.map(k=>`<div class="tile" data-open="${k}"><div class="tile-ic" style="--c:${MP[k].color}">${I(MP[k].icon)}</div>${MP[k].name}</div>`).join('')}</div>`}
 function renderScan(){return `<div class="scanbody"><div class="vf"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div><div class="scan-l">One scanner for the whole campus</div>
