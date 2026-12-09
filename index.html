@@ -482,6 +482,38 @@ a.tx{color:inherit;text-decoration:none}
 .bt[data-gr="dark"] .bt-pill{left:16px;bottom:16px}
 .farm-coin{right:22px;top:46px;width:66px;height:66px;border-radius:50%;opacity:1;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#FFF0B8 0%,#E9BE4A 42%,#B07F14 100%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.22),inset 0 0 0 6px rgba(120,82,8,.35),0 0 0 1px rgba(0,0,0,.25)}
 .farm-coin .i{width:36px;height:36px;stroke-width:1.9;color:rgba(104,70,4,.9)}
+/* feature map: small home tiles, a smaller icon so two-line titles clear it */
+.bt.w2 .bt-i .i{width:64px;height:64px}
+/* feature map: attendance report, lessons deadlines and grades */
+.best.att{background:var(--gr-dark)}
+.lot-h span,.lot-s{font-variant-numeric:tabular-nums}
+.pill.ok{background:var(--gs);color:var(--g)}.pill.late{background:#FBEFD2;color:#946500}
+.tx .pill{align-self:center;flex:none}
+.lk.quiet{color:var(--tx2);margin-top:12px}
+.due-d{text-align:right;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.due-d small{display:block;font-size:12px;font-weight:400;color:var(--tx2)}
+.reveal{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:#F2F2F0;font-size:13px;font-weight:600;flex:none}
+.reveal .i{width:16px;height:16px}
+.reveal.on{background:none;padding:0;font-size:17px;font-variant-numeric:tabular-nums}.reveal.on small{font-size:13px;font-weight:400;color:var(--tx2)}
+/* feature map: scooter zones and insurance */
+.zl{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:12px;height:28px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.92);font-size:12px;font-weight:500;color:#444}
+.zl span{display:flex;align-items:center;gap:6px}
+.zl i{width:12px;height:12px;border-radius:4px}
+.zl .za{border:1.5px solid var(--teal);background:#E6F6F6}.zl .zn{border:1.5px solid #D9908E;background:#F4D3D2}
+.zp{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;background:var(--teal);color:#fff;font-size:11px;font-weight:600;font-style:normal;flex:none}
+.sc-ins{display:flex;align-items:center;gap:8px;padding:12px 0;margin-bottom:4px;border-top:.5px solid var(--line);font-size:15px;font-weight:600;cursor:pointer}
+.sc-ins .i{width:20px;height:20px;color:var(--teal)}
+.sc-ins small{margin-right:auto;font-size:14px;font-weight:400;color:var(--tx2);font-variant-numeric:tabular-nums}
+.sc-rule{display:flex;align-items:center;gap:8px;margin:-4px 0 16px;font-size:14px;color:#444}
+/* feature map: parcels */
+.linkbtn.tg{display:flex;align-items:center;gap:6px;width:max-content;margin:24px auto 0}.linkbtn.tg .i{width:16px;height:16px;stroke-width:2.2}
+.tx .ok-ic{width:18px;height:18px;color:var(--g);stroke-width:2.4}
+/* feature map: food opening hours */
+.venues{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 16px 0}
+.venue{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.venue .chip{display:flex;align-items:center;justify-content:center;width:100%;padding:0 8px}
+.venue small{font-size:12px;line-height:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.venue .vs{font-weight:600}.vs.open{color:var(--g)}.vs.later{color:var(--amber)}.vs.closed{color:var(--red)}
+.pre{display:flex;align-items:center;gap:8px;margin:16px 20px 0;font-size:14px;font-weight:600}.pre .i{width:18px;height:18px;color:var(--acc)}
 </style>
 </head>
 <body>
@@ -494,7 +526,7 @@ a.tx{color:inherit;text-decoration:none}
   </aside>
   <div class="phone-wrap" id="wrap"><div class="phone" id="phone"><div class="screen" id="screen">
     <div class="island"></div>
-    <div class="status"><span>9:58</span><span class="sb">
+    <div class="status"><span id="clock">15:20</span><span class="sb">
       <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>
       <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 12l2.4-2.7a3.4 3.4 0 0 0-4.8 0z"/><path d="M8 5.2c2 0 3.8.8 5.1 2l1.6-1.8A9.5 9.5 0 0 0 8 2.7c-2.6 0-4.9 1-6.7 2.7l1.6 1.8A7.2 7.2 0 0 1 8 5.2z"/></svg>
       <svg width="27" height="13" viewBox="0 0 27 13" fill="currentColor"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".4"/></svg>
@@ -613,7 +645,12 @@ server:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width
 chain:'<path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/>',
 globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5s1.1-6.1 3.4-8.5z"/>',
 phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
-key:'<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M13.5 9.5l2 2"/>'
+key:'<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M13.5 9.5l2 2"/>',
+/* feature map icons: lucide (ISC) */
+package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="M3.29 7 12 12l8.71-5"/><path d="m7.5 4.27 9 5.15"/>',
+eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+chevD:'<path d="m6 9 6 6 6-6"/>',
+chevU:'<path d="m18 15-6-6-6 6"/>'
 };
 const I=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
 const LOGO='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#E8352B"/><path d="M32 13.5c-10.8 0-19.5 7.4-19.5 16.6 0 5.1 2.7 9.7 7 12.7l-1.4 7.3 8.3-4.2c1.8.5 3.7.7 5.6.7 10.8 0 19.5-7.4 19.5-16.5S42.8 13.5 32 13.5z" fill="#fff"/><path d="M32 40.5V30.5" stroke="#E8352B" stroke-width="2.6" stroke-linecap="round"/><path d="M32 31.5c0-4.3 3.1-7 7.4-7 0 4.3-3.1 7-7.4 7z" fill="#E8352B"/><path d="M32 34c0-3.5-2.6-5.7-6.1-5.7 0 3.5 2.6 5.7 6.1 5.7z" fill="#E8352B"/></svg>';
@@ -631,38 +668,64 @@ const MP={
  timetable:{name:'Timetable',icon:'cal',color:'#8DB81B',leg:'replaces the schedule app'},
  events:{name:'Events',icon:'star',color:'#27A862',leg:'new · campus events'},
  wallet:{name:'WeFarm Pay',icon:'wallet',color:'#F99A2C',leg:'new · euros + WeFarm Coin'},
- security:{name:'Security',icon:'shield',color:'#1FA35B',leg:'new · keys, coin rules, data'}
+ security:{name:'Security',icon:'shield',color:'#1FA35B',leg:'new · keys, coin rules, data'},
+ parcels:{name:'Parcels',icon:'package',color:'#2BAA66',leg:'replaces H-FARM app parcels'}
 };
-const GRID=['pass','lessons','food','scooter','match','parking','timetable','events'];
-const NOW={course:'The Future of Digital Business',time:'10:00 – 12:30',room:'B6'};
+const GRID=['pass','lessons','food','scooter','match','parking','timetable','events','parcels'];
+/* demo clock: fixed, so the demo behaves the same whenever it runs */
+const CLOCK='15:20',DEMO_DATE='Friday 11 December',TODAY=4;
+const NOW={course:'The Future of Digital Business',time:'14:30 – 18:00',room:'B3'};
+const toMin=t=>{const[h,m]=t.trim().split(':').map(Number);return h*60+m};
+const nowPct=()=>{const[a,b]=NOW.time.split('–').map(toMin);return Math.max(0,Math.min(100,Math.round((toMin(CLOCK)-a)/(b-a)*100)))};
 const COL={Giulia:'#E86A92',Luca:'#EE7B1E',Irene:'#9B6BDF',Elena:'#2F9E8F',Kenji:'#3E7BD6',Tommaso:'#D9822B',Chiara:'#C2557A',Andrea:'#4C8C4A',Leo:'#6A6FD8',Mattia:'#1F3D2B'};
 
 const S={tab:'campus',balance:23.40,tx:[{t:'Top up',s:'Yesterday',a:20},{t:'Food · Café',s:'Yesterday',a:-1.6}],
- cart:{},place:'Restaurant',slot:'13:00',order:null,
- att:'idle',attAway:false,attTime:'',randomOk:false,passIn:'08:52',
- ride:null,rideDone:null,sel:'A27',pos:{A27:.05,B12:.33,C04:.6,D19:.93},
- mode:'meet',deck:{meet:0,date:0},table:null,going:{},day:1,notifyP2:false,park:{P1:14,P4:52},liked:{},
+ cart:{},place:'Café',slot:'16:00',slotT:'13:00',order:null,orderN:214,
+ att:'idle',attAway:false,attTime:'',randomOk:false,passIn:'14:12',
+ ride:null,rideDone:null,sel:'A27',pos:{A27:.05,B12:.33,C04:.6,D19:.93},ins:true,
+ mode:'meet',deck:{meet:0,date:0},table:null,going:{},day:TODAY,notifyP2:false,park:{P1:14,P4:52},liked:{},
+ grades:{},parcHist:false,
  farm:{status:'loading',bal:FARM.snap.balance,pay:FARM.snap.pay,local:[],sent:0,to:'kenji',amt:5,frozen:false,at:0,busy:false}};
 
 const CHATS={
- class:{name:'MGC · Year 3',group:['Giulia','Luca','Kenji','Chiara'],time:'9:47',badge:3,msgs:[
-  {f:'l',who:'Giulia',text:'Who is already in B6?'},
+ class:{name:'MGC · Year 3',group:['Giulia','Luca','Kenji','Chiara'],time:'14:27',badge:3,msgs:[
+  {f:'l',who:'Giulia',text:'Who is already in B3?'},
   {f:'l',who:'Luca',text:'Me. The class code changes every 10 seconds now, screenshots don\'t work anymore'},
   {f:'l',who:'Giulia',text:'so we actually have to show up'}]},
- ops:{name:'Campus Ops',av:{icon:'parking',bg:'#5B5BD6'},time:'9:31',msgs:[
-  {f:'l',text:'Good morning. P2 is full, P1 has 14 free spots.'},{f:'l',card:'parking'},
-  {f:'l',text:'Rain from 13:00. Scooters at P1 are under cover.'}]},
- luca:{name:'Luca',time:'9:20',msgs:[{f:'l',text:'lunch after class?'},{f:'r',text:'yes, Bistrot at 13'},{f:'l',card:'food'},{f:'l',text:'order from here, we skip the queue'}],reply:'perfect'},
+ ops:{name:'Campus Ops',av:{icon:'parking',bg:'#5B5BD6'},time:'14:18',msgs:[
+  {f:'l',text:'Good afternoon. P2 is full, P1 has 14 free spots.'},{f:'l',card:'parking'},
+  {f:'l',text:'Rain from 18:00. Scooters at P1 are under cover.'}]},
+ luca:{name:'Luca',time:'14:10',msgs:[{f:'l',text:'coffee at the break?'},{f:'r',text:'yes, Café at 16'},{f:'l',card:'food'},{f:'l',text:'order from here, we skip the queue'}],reply:'perfect'},
  college:{name:'H-FARM College',av:{icon:'book',bg:'#222'},time:'Mon',msgs:[{f:'l',text:'Your timetable for this week is ready.'},{f:'l',card:'timetable'}]}
 };
 let ORDER=['class','ops','luca','college'];
-const CARD={food:'Order together · pick-up 13:00',parking:'Live parking · P1 has 14 free spots',timetable:'Your week at H-FARM',match:'Join today\'s lunch table'};
+const CARD={food:'Order for the break · pick-up 16:00',parking:'Live parking · P1 has 14 free spots',timetable:'Your week at H-FARM',match:'Join tomorrow\'s lunch table'};
 
 const MENU={
- Restaurant:[['Pasta al pomodoro',5.5,'d-soup'],['Risotto of the day',7,'d-cooking-pot'],['Garden salad',6,'d-salad'],['Tiramisù',3.5,'d-cake-slice']],
+ 'Café':[['Espresso',1.1,'d-coffee'],['Cappuccino',1.5,'d-coffee'],['Croissant',1.3,'d-croissant'],['Muffin',2,'d-cake'],['Cake slice',3,'d-cake-slice'],['Sandwich',4.5,'d-sandwich'],['Orange juice',3,'d-citrus'],['Water',1,'d-glass-water']],
  Bistrot:[['Poke bowl',8,'d-salad'],['Piadina',6.5,'d-sandwich'],['Toast',4,'d-sandwich'],['Orange juice',3,'d-citrus']],
- 'Café':[['Espresso',1.1,'d-coffee'],['Croissant',1.3,'d-croissant'],['Muffin',2,'d-cake'],['Water',1,'d-glass-water']]
+ Restaurant:[['Pasta al pomodoro',5.5,'d-soup'],['Risotto of the day',7,'d-cooking-pot'],['Garden salad',6,'d-salad'],['Tiramisù',3.5,'d-cake-slice']]
 };
+/* opening hours: status is computed from the demo clock, never the real one */
+const VENUE={'Café':['07:30','18:30'],Bistrot:['12:00','15:00'],Restaurant:['12:00','14:30']};
+function venueState(p){const[o,c]=VENUE[p],n=toMin(CLOCK);
+ if(n<toMin(o))return{open:false,cls:'later',st:`Opens at ${o}`};
+ if(n>=toMin(c))return{open:false,cls:'closed',st:'Closed now'};
+ return{open:true,cls:'open',st:`Open · until ${c}`}}
+/* pick-up: today from the demo clock; a venue closed for the day takes pre-orders for tomorrow */
+const SLOTS=['15:30','16:00','16:30','17:00','17:30'],TSLOTS=['12:30','13:00','13:30','14:00'];
+const preOrder=p=>venueState(p).cls==='closed';
+const slotsFor=p=>{if(preOrder(p))return TSLOTS;const[o,c]=VENUE[p];return SLOTS.filter(s=>toMin(s)>=toMin(o)&&toMin(s)<toMin(c))};
+const slotOf=p=>preOrder(p)?S.slotT:S.slot;
+const slotLabel=s=>s==='16:00'?'16:00 break':s;
+/* attendance this semester: hours missed of hours planned so far */
+const ATT=[{c:'The Future of Digital Business',plan:42,miss:0},{c:'Consumer Insight',plan:40,miss:5,late:1},{c:'Ethics and Sustainability',plan:44,miss:4},{c:'AI Video Production',plan:36,miss:4}];
+const JUSTIFY=[['Consumer Insight','Tue 1 Dec · 15 min late','late'],['AI Video Production','Wed 25 Nov · 3 h','abs']];
+const pctOf=(plan,miss)=>Math.round((1-miss/plan)*100);
+const attPct=()=>pctOf(ATT.reduce((s,x)=>s+x.plan,0),ATT.reduce((s,x)=>s+x.miss,0));
+const DUE=[{t:'Group presentation slides',c:'The Future of Digital Business',d:'10 Dec',tm:'18:00',done:true},{t:'Individual report',c:'Consumer Insight',d:'12 Jan',tm:'10:00'}];
+const GRADES=[{c:'Consumer Insight',a:'Mid-term quiz',v:72},{c:'Ethics and Sustainability',a:'Mid-term blog post',v:68}];
+const PARCELS=[['Thu 26 Nov','12:40'],['Mon 16 Nov','17:05'],['Wed 4 Nov','13:20']];
 const PEOPLE={
  meet:[
   {n:'Irene',r:'Startup Center · UX designer',t:['Fintech','Figma','Climbing'],c:['#B794F4','#F6AD55'],likes:true},
@@ -676,13 +739,13 @@ const PEOPLE={
   {n:'Leo',r:'H-FARM team · Events',t:['Cooking','Jazz'],c:['#7F9CF5','#4FD1C5']}]
 };
 const TABLE=[['Mattia','College'],['Irene','Startup Center'],['Elena','H-FARM team'],['Kenji','College']];
-const WEEK=[['Mon',30],['Tue',1],['Wed',2],['Thu',3],['Fri',4]];
-const TT={0:[['10:00','12:00','Ethics and Sustainability','B4']],1:[['10:00','12:30','The Future of Digital Business','B6'],['14:30','16:30','Consumer Insight','B2']],2:[['09:30','12:30','AI Video Production','Lab 1']],3:[['10:00','12:00','Ethics and Sustainability','B4']],4:[['14:00','16:00','Consumer Insight','B2']]};
-const EVENTS=[['TUE','1','Startup demo night','18:30 · Main hall'],['THU','3','Lunch with founders','13:00 · Bistrot'],['FRI','4','Internship fair','10:00 · Auditorium']];
+const WEEK=[['Mon',7],['Tue',8],['Wed',9],['Thu',10],['Fri',11]];
+const TT={0:[['10:00','12:00','Ethics and Sustainability','B4']],1:[['14:30','16:30','Consumer Insight','B2']],2:[['09:30','12:30','AI Video Production','Lab 1']],3:[['10:00','12:00','Ethics and Sustainability','B4']],4:[['10:00','12:00','Consumer Insight','B2'],['14:30','18:00','The Future of Digital Business','B3']]};
+const EVENTS=[['FRI','11','Startup demo night','18:30 · Main hall'],['MON','14','Lunch with founders','13:00 · Bistrot'],['WED','16','Internship fair','10:00 · Auditorium']];
 const POSTS=[
  {n:'Giulia',t:'Lunch Match put me at a table with two founders and a designer. Recommend.',imgs:[['#F6D365','#FDA085']],time:'1 h ago',likes:14},
  {n:'Kenji',t:'First week at H-FARM. The walk from the parking is beautiful when it\'s sunny.',imgs:[['#A1C4FD','#C2E9FB'],['#D4FC79','#96E6A1'],['#84FAB0','#8FD3F4']],time:'3 h ago',likes:31},
- {n:'Irene',t:'Demo night tonight, come by the Startup Center at 18:30.',imgs:[],time:'Yesterday',likes:9}];
+ {n:'Irene',t:'Demo night tonight, come by the Startup Center at 18:30.',imgs:[],time:'2 h ago',likes:9}];
 
 /* helpers */
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -696,8 +759,9 @@ function avChat(c){
  if(c.group)return `<div class="avg">${c.group.slice(0,4).map(n=>`<span style="background:${COL[n]}">${n[0]}</span>`).join('')}</div>`;
  if(c.av)return `<div class="av" style="background:${c.av.bg}">${I(c.av.icon)}</div>`;
  return avP(c.name)}
-const cartTotal=()=>Object.entries(S.cart).reduce((s,[k,q])=>{const[p,i]=k.split('|');return s+MENU[p][i][1]*q},0);
-const cartCount=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const cartItems=(pl=S.place)=>Object.entries(S.cart).filter(([k])=>k.split('|')[0]===pl);
+const cartTotal=(pl)=>cartItems(pl).reduce((s,[k,q])=>{const[p,i]=k.split('|');return s+MENU[p][i][1]*q},0);
+const cartCount=(pl)=>cartItems(pl).reduce((a,[,q])=>a+q,0);
 function toast(t,icon='check'){const el=$('#toast');el.innerHTML=I(icon)+t;el.classList.add('in');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('in'),1500)}
 function banner(mp,title,body,onTap,ms=6000){const b=$('#banner'),m=MP[mp];
  b.innerHTML=`<div class="bn-ic" style="background:${m.color}">${I(m.icon)}</div><div class="bn-m"><div class="bn-top"><span>WEFARM · ${m.name.toUpperCase()}</span><span>now</span></div><div class="bn-t">${title}</div><div class="bn-b">${body}</div></div>`;
@@ -714,18 +778,19 @@ const TRACTOR='<svg viewBox="0 0 44 26" aria-hidden="true"><path fill="#111" d="
 function tabCampus(){
  const T=(span,gr,act,label,title,icon,extra='')=>`<div class="bt w${span}" data-gr="${gr}" style="background:var(--gr-${gr})" ${act}>${extra}<div class="bt-l">${label}</div><div class="bt-t">${title}</div>${icon?`<div class="bt-i">${I(icon)}</div>`:''}</div>`;
  const present=S.att==='present';
- return `<div class="scroll campus2"><div class="hhead"><div class="hh-row"><div class="hh-brand">${TRACTOR}<span>WeFarm</span></div><div class="hh-btns"><button class="hh-qr" data-open="pass" aria-label="Campus Pass">${I('qr')}</button></div></div><h1>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</h1></div>
+ return `<div class="scroll campus2"><div class="hhead"><div class="hh-row"><div class="hh-brand">${TRACTOR}<span>WeFarm</span></div><div class="hh-btns"><button class="hh-qr" data-open="pass" aria-label="Campus Pass">${I('qr')}</button></div></div><h1>${DEMO_DATE}</h1></div>
  <div class="sec2"><h2>Live the Campus</h2><button data-open="minis">Explore all ${I('chevR')}</button></div>
  <div class="bento">
- ${T(6,'dark','data-open="lessons"',`Now · Room ${NOW.room}`,NOW.course,'',`<div class="bt-time">${NOW.time}</div><div class="bt-prog"><i></i></div>`+(present?`<div class="bt-pill ok">${I('check')}Present · ${S.attTime}</div>`:`<div class="bt-pill">${I('scan')}Check in</div>`))}
- ${T(2,'red','data-open="food"','Food',S.order?`Order #${S.order.n} ready at ${S.order.slot}`:S.table==='done'?'Table 6 · lunch at 13:00':'Order your lunch','food')}
+ ${T(6,'dark','data-open="lessons"',`Now · Room ${NOW.room}`,NOW.course,'',`<div class="bt-time">${NOW.time}</div><div class="bt-prog"><i style="width:${nowPct()}%"></i></div>`+(present?`<div class="bt-pill ok">${I('check')}Present · ${S.attTime}</div>`:`<div class="bt-pill">${I('scan')}Check in</div>`))}
+ ${T(2,'red','data-open="food"',S.order?`Food · #${S.order.n}`:'Food',S.order?`${S.order.pre?'Tomorrow':'Ready'} at ${S.order.slot}`:S.table==='done'?'Table 6 · tomorrow 13:00':'Order for the break','food')}
  ${T(4,'purple','data-open="match"','Match','Meet people across the campus','flame','<div class="bt-dots"><i></i><i></i><i></i></div>')}
  ${T(4,'green','data-open="events"','Events','Startup demo night, tonight at 18:30','cal','<div class="bt-dots"><i></i><i></i><i></i></div><div class="bt-badge">2</div>')}
  ${T(2,'teal','data-open="scooter"','Scooter',S.ride?`Riding ${S.ride.id}`:'4 scooters near you','scooter')}
  ${T(2,'blue','data-open="parking"','Parking',`P1 has ${S.park.P1} free spots`,'parking')}
  ${T(2,'lime','data-open="timetable"','Timetable','2 lessons today','book')}
  ${T(2,'orange','data-open="wallet"','WeFarm Pay',`Balance ${eur(S.balance)}`,'wallet')}
- ${T(6,'sky','data-open="scooter"','Weather','Rain from 13:00. Scooter A27 is 1 min from you','rain')}
+ ${T(4,'sky','data-open="scooter"','Weather','Rain from 18:00, when class ends','rain')}
+ ${T(2,'green','data-open="parcels"','Parcels','1 to collect','package')}
  </div></div>`}
 function tabDiscover(){
  const cell=(act,icon,c,l,right='')=>`<div class="cell" ${act} style="--c:${c}">${I(icon,'ci2')}<span class="cm">${l}</span>${right}${I('chevR','chev')}</div>`;
@@ -736,7 +801,7 @@ function tabDiscover(){
 function tabMe(){
  return `<div class="scroll" style="padding-top:var(--sb)"><div class="me-h" data-open="pass"><img class="av" src="avatar.png" alt=""><div style="flex:1"><div class="me-n">Mattia Roncato</div><div class="me-id">College · Marketing & Global Commerce</div></div>${I('qr')}${I('chevR')}</div>
  <div class="cells"><div class="cell" data-open="wallet" style="--c:#E8352B">${I('wallet','ci2')}<span class="cm">WeFarm Pay</span><span class="cv">${eur(S.balance)}</span>${I('chevR','chev')}</div><div class="cell" data-open="security" style="--c:${MP.security.color}">${I('shield','ci2')}<span class="cm">${SEC.title}</span><span class="cv">${S.farm.frozen?SEC.frozen:SEC.status}</span>${I('chevR','chev')}</div></div>
- <div class="cells"><div class="cell" data-open="pass" style="--c:#E8352B">${I('id','ci2')}<span class="cm">Campus Pass</span>${I('chevR','chev')}</div><div class="cell" data-open="timetable" style="--c:#8A4FD8">${I('cal','ci2')}<span class="cm">Timetable</span>${I('chevR','chev')}</div><div class="cell" data-open="lessons" style="--c:#2F6FEB">${I('book','ci2')}<span class="cm">Attendance</span><span class="cv">92%</span>${I('chevR','chev')}</div></div></div>`}
+ <div class="cells"><div class="cell" data-open="pass" style="--c:#E8352B">${I('id','ci2')}<span class="cm">Campus Pass</span>${I('chevR','chev')}</div><div class="cell" data-open="parcels" style="--c:${MP.parcels.color}">${I('package','ci2')}<span class="cm">Parcels</span><span class="cv">1 to collect</span>${I('chevR','chev')}</div><div class="cell" data-open="timetable" style="--c:#8A4FD8">${I('cal','ci2')}<span class="cm">Timetable</span>${I('chevR','chev')}</div><div class="cell" data-open="attendance" style="--c:#2F6FEB">${I('book','ci2')}<span class="cm">Attendance</span><span class="cv">${attPct()}%</span>${I('chevR','chev')}</div></div></div>`}
 function renderTabs(){
  for(const t of ['chats','campus','discover','me']){const el=$('#tab-'+t),sc=el.querySelector('.scroll'),st=sc?sc.scrollTop:0;
   el.innerHTML={chats:tabChats,campus:tabCampus,discover:tabDiscover,me:tabMe}[t]();const n=el.querySelector('.scroll');if(n)n.scrollTop=st}
@@ -757,33 +822,56 @@ function renderPass(){return `<div class="pass"><div class="pass-h"><img class="
  <div class="pass-st">${I('check')}Checked in · Main gate · ${S.passIn}</div></div><div class="hint">Show it at the gate. It refreshes every 15 s.</div>`}
 function lessonHead(){return `<div class="card lcard" style="margin-top:6px"><div class="tile-ic" style="--c:${MP.lessons.color}">${I('book')}</div><div><div class="lc-t">${NOW.course}</div><div class="lc-s">${NOW.time} · Room ${NOW.room}</div></div></div>`}
 const chk=`<span class="chk">${I('check','i-ok')}${I('x','i-no')}</span>`;
-function renderLessons(){const h=lessonHead();
- if(S.att==='idle')return h+`<div class="scan-cta"><button class="bigscan" data-act="attScan">${I('scan')}</button><div class="cta-l">Scan the class code</div><div class="cta-s">The code on the screen changes every 10 s</div></div><button class="linkbtn" data-act="attAway">Try it from outside the room</button>`;
- if(S.att==='scanning')return h+`<div class="vf"><div class="vf-qr">${qr(Date.now()%9999,21,false)}</div><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div>
-  <ul class="checks"><li class="wait" data-chk="1">${chk}Class code<em>valid · 7 s left</em></li><li class="wait" data-chk="2">${chk}Room beacon<em>${S.attAway?'not found':'B6'}</em></li></ul>`;
- if(S.att==='refused')return h+`<div class="result bad"><div class="res-ic">${I('x')}</div><div class="res-t">Not in B6</div><div class="res-s">Check-in works only inside the room</div></div><div class="pad" style="margin-top:30px"><button class="btn ghost" data-act="attReset">Try again</button></div>`;
- return h+`<div class="result"><div class="res-ic">${I('check')}</div><div class="res-t">Present</div><div class="res-s">${S.attTime} · Room B6</div></div>
-  <ul class="checks"><li class="ok">${chk}Class code<em>valid</em></li><li class="ok">${chk}Room beacon<em>B6</em></li>${S.randomOk?`<li class="ok">${chk}Random check<em>11:12</em></li>`:''}</ul>
+function renderLessons(){return lessonHead()+lessonCheck()+lessonMore()}
+function lessonCheck(){const R=NOW.room;
+ if(S.att==='idle')return `<div class="scan-cta"><button class="bigscan" data-act="attScan">${I('scan')}</button><div class="cta-l">Scan the class code</div><div class="cta-s">The code on the screen changes every 10 s</div></div><button class="linkbtn" data-act="attAway">Try it from outside the room</button>`;
+ if(S.att==='scanning')return `<div class="vf"><div class="vf-qr">${qr(Date.now()%9999,21,false)}</div><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div>
+  <ul class="checks"><li class="wait" data-chk="1">${chk}Class code<em>valid · 7 s left</em></li><li class="wait" data-chk="2">${chk}Room beacon<em>${S.attAway?'not found':R}</em></li></ul>`;
+ if(S.att==='refused')return `<div class="result bad"><div class="res-ic">${I('x')}</div><div class="res-t">Not in ${R}</div><div class="res-s">Check-in works only inside the room</div></div><div class="pad" style="margin-top:30px"><button class="btn ghost" data-act="attReset">Try again</button></div>`;
+ return `<div class="result"><div class="res-ic">${I('check')}</div><div class="res-t">Present</div><div class="res-s">${S.attTime} · Room ${R}</div><button class="lk quiet" data-open="attendance">Attendance ${attPct()}%${I('chevR')}</button></div>
+  <ul class="checks"><li class="ok">${chk}Class code<em>valid</em></li><li class="ok">${chk}Room beacon<em>${R}</em></li>${S.randomOk?`<li class="ok">${chk}Random check<em>15:05</em></li>`:''}</ul>
   ${S.randomOk?'':`<button class="linkbtn" data-act="randomCheck">Simulate a random check</button>`}`}
+function lessonMore(){
+ const due=DUE.map(d=>`<div class="tx"><div class="tm"><b>${d.t}</b><span>${d.c}</span></div>${d.done?`<span class="pill ok">Submitted</span>`:`<span class="due-d">${d.d}<small>${d.tm}</small></span>`}</div>`).join('');
+ const gr=GRADES.map((g,i)=>`<div class="tx"><div class="tm"><b>${g.c}</b><span>${g.a} · Published</span></div>${S.grades[i]?`<button class="reveal on" data-act="grade" data-v="${i}">${g.v}<small>/100</small></button>`:`<button class="reveal" data-act="grade" data-v="${i}">${I('eye')}Tap to show</button>`}</div>`).join('');
+ return `<div class="sec-h" style="margin-top:32px">Deadlines</div><div class="card">${due}</div><div class="sec-h">Latest grades</div><div class="card">${gr}</div><div style="height:24px"></div>`}
+function renderAttendance(){const plan=ATT.reduce((s,x)=>s+x.plan,0),miss=ATT.reduce((s,x)=>s+x.miss,0);
+ return `<div class="best att"><div class="best-l">This semester</div><div class="best-n">${attPct()}%<span>attended</span></div><div class="best-s">${miss} of ${plan} h missed</div></div>
+ <div class="sec-h split"><span>To justify</span><span>${JUSTIFY.length}</span></div>
+ <div class="card">${JUSTIFY.map(([c,s,k])=>`<div class="tx"><div class="tm"><b>${c}</b><span>${s}</span></div><span class="pill ${k==='late'?'late':''}">${k==='late'?'Late':'Absent'} · to justify</span></div>`).join('')}</div>
+ <div class="sec-h">By course</div>
+ <div class="card">${ATT.map(x=>{const p=pctOf(x.plan,x.miss);return `<div class="lot"><div class="lot-h"><b>${x.c}</b><span>${p}%</span></div><div class="lot-bar"><i style="width:${p}%;background:var(--g)"></i></div><div class="lot-s">${x.miss} of ${x.plan} h missed${x.late?` · ${x.late} late`:''}</div></div>`}).join('')}</div><div style="height:24px"></div>`}
+function renderParcels(){
+ return `<div class="pass"><div class="pass-h"><div class="tile-ic" style="--c:${MP.parcels.color}">${I('package')}</div><div><div class="pass-n">1 parcel to collect</div><div class="pass-r">Reception, Building A</div></div></div><div class="qrbox">${qr(40917)}</div></div><div class="hint">Show this code at reception</div>
+ <button class="linkbtn tg" data-act="parcHist">${S.parcHist?'Hide history':'Show history'}${I(S.parcHist?'chevU':'chevD')}</button>
+ ${S.parcHist?`<div class="card" style="margin-top:16px">${PARCELS.map(([d,t])=>`<div class="tx"><div class="tm"><b>${d}</b><span>Collected at ${t}</span></div>${I('check','ok-ic')}</div>`).join('')}</div>`:''}<div style="height:24px"></div>`}
 function renderFood(){
- if(S.order){const o=S.order;return `<div class="done"><div class="res-ic">${I('check')}</div><div class="done-n">Order #${o.n} · ${o.place}</div><div class="done-t">Ready at ${o.slot}</div><div class="done-qr">${qr(o.n*7,21,false)}</div>
+ if(S.order){const o=S.order;return `<div class="done"><div class="res-ic">${I('check')}</div><div class="done-n">${o.pre?'Pre-order':'Order'} #${o.n} · ${o.place}</div><div class="done-t">${o.pre?'Tomorrow at':'Ready at'} ${o.slot}</div><div class="done-qr">${qr(o.n*7,21,false)}</div>
   <div class="done-items">${o.items.map(([n,q,p])=>`<div><span>${q} × ${n}</span><span>${eur(p)}</span></div>`).join('')}<div style="font-weight:600;color:#111"><span>Paid with WeFarm Pay</span><span>${eur(o.total)}</span></div></div></div><div class="pad"><button class="btn ghost" data-act="newOrder">New order</button></div><div class="lunchsec" id="lunchsec">${lunchHtml()}</div><div style="height:24px"></div>`}
- return `<div class="chips">${Object.keys(MENU).map(p=>`<button class="chip ${p===S.place?'on':''}" data-act="place" data-v="${p}">${p}</button>`).join('')}</div>
+ const pre=preOrder(S.place),slot=slotOf(S.place);
+ return `<div class="venues">${Object.keys(MENU).map(p=>{const v=venueState(p);return `<button class="venue" data-act="place" data-v="${p}"><span class="chip ${p===S.place?'on':''}">${p}</span><small>${VENUE[p].join(' – ')}</small><small class="vs ${v.cls}">${v.st}</small></button>`}).join('')}</div>${pre?`<div class="pre">${I('cal')}Pre-order for tomorrow</div>`:''}
  <div class="menu">${MENU[S.place].map(([n,p,e],i)=>{const k=S.place+'|'+i,q=S.cart[k]||0;return `<div class="dish"><div class="dish-e">${I(e)}</div><div class="dish-m"><b>${n}</b><span>${eur(p)}</span></div><div class="stepper">${q?`<button data-act="cart" data-k="${k}" data-d="-1">−</button><em>${q}</em>`:''}<button class="add" data-act="cart" data-k="${k}" data-d="1">+</button></div></div>`}).join('')}</div>
- <div class="sec-h">Pick-up</div><div class="chips" style="padding-top:0">${['12:45','13:00','13:15'].map(s=>`<button class="chip ${s===S.slot?'on':''}" data-act="slot" data-v="${s}">${s}</button>`).join('')}</div><div class="lunchsec" id="lunchsec">${lunchHtml()}</div><div style="height:24px"></div>`}
-function footFood(){if(S.order||!cartCount())return '';return `<div class="cartbar"><div class="ct">${eur(cartTotal())}<span>${cartCount()} item${cartCount()>1?'s':''} · ${S.slot}</span></div><button data-act="foodPay">Pay</button></div>`}
+ <div class="sec-h">${pre?'Pick-up tomorrow':'Pick-up'}</div><div class="chips" style="padding-top:0">${slotsFor(S.place).map(s=>`<button class="chip ${s===slot?'on':''}" data-act="slot" data-v="${s}">${pre?s:slotLabel(s)}</button>`).join('')}</div><div class="lunchsec" id="lunchsec">${lunchHtml()}</div><div style="height:24px"></div>`}
+function footFood(){if(S.order||!cartCount())return '';const pre=preOrder(S.place),n=cartCount();
+ return `<div class="cartbar"><div class="ct">${eur(cartTotal())}<span>${n} item${n>1?'s':''} · ${pre?'tomorrow ':''}${slotOf(S.place)}</span></div><button data-act="foodPay">Pay</button></div>`}
 const ROAD='M86 414 C 120 360, 112 318, 160 282 S 250 236, 258 190 S 296 112, 330 80';
 const SCOOT={A27:{b:86,w:'1 min'},B12:{b:64,w:'4 min'},C04:{b:41,w:'7 min'},D19:{b:92,w:'12 min'}};
+/* scooter rules on the map: allowed area, no-go field, parking bays */
+const ZONE={ok:'M12 236C76 216 128 158 218 14H364Q378 14 378 28V196Q378 210 365 214L238 258Q224 263 226 278L244 440H12Z',
+ no:'M246 280L390 228V440H270Z',bays:[[350,100],[290,178],[138,352]]};
+const RATE=.25,INS=.04,rideRate=()=>RATE+(S.ride&&S.ride.ins?INS:0);
 function renderScooter(){
  const s=S.sel,d=SCOOT[s];
  let card;
- if(S.ride)card=`<div class="ride-top"><span class="live"></span>Riding ${S.ride.id}</div><div class="ride-time" id="rt">00:00</div><div class="ride-meta"><span id="rc">€0.00</span> · ${SCOOT[S.ride.id].b}% battery</div><button class="btn dark" data-act="endRide">End ride</button>`;
+ if(S.ride)card=`<div class="ride-top"><span class="live"></span>Riding ${S.ride.id}</div><div class="ride-time" id="rt">00:00</div><div class="ride-meta"><span id="rc">€0.00</span> · ${SCOOT[S.ride.id].b}% battery${S.ride.ins?' · Insured':''}</div><div class="sc-rule"><i class="zp">P</i>End your ride inside a P bay</div><button class="btn dark" data-act="endRide">End ride</button>`;
  else if(S.rideDone)card=`<div class="done-mini"><div class="res-ic">${I('check')}</div><div><b>Ride ended · ${S.rideDone.mins} min</b><span>${eur(S.rideDone.cost)} · WeFarm Pay</span></div></div><button class="btn ghost" style="background:#F2F2F0;color:#111" data-act="rideOk">Done</button>`;
- else card=`<div class="scc-h"><div><div class="scc-t">Scooter ${s}</div><div class="scc-s">${d.b}% · ${d.w} walk</div></div><div class="scc-p">€0.25<span>/min</span></div></div><button class="btn teal" data-act="unlock">Unlock</button>`;
+ else card=`<div class="scc-h"><div><div class="scc-t">Scooter ${s}</div><div class="scc-s">${d.b}% · ${d.w} walk</div></div><div class="scc-p">€0.25<span>/min</span></div></div><div class="sc-ins" data-act="insurance">${I('shield')}Insurance<small>+€0.04/min</small><span class="sw ${S.ins?'on':''}"></span></div><button class="btn teal" data-act="unlock">Unlock</button>`;
  return `<div class="map"><svg viewBox="0 0 390 440" preserveAspectRatio="xMidYMid slice">
  <rect width="390" height="440" fill="#E5EDDB"/>
  <path d="M0 0H175L140 112 0 150Z" fill="#D8E6CA"/><path d="M205 270L390 205V440H240Z" fill="#D6E5C6"/><path d="M0 235L112 208 70 440H0Z" fill="#DDE9D0"/>
  <g stroke="#C9DAB6" stroke-width="1.2">${[0,1,2,3,4,5,6].map(i=>`<path d="M${230+i*22} ${262-i*8}L${262+i*22} 440"/>`).join('')}</g>
+ <path d="${ZONE.ok}" fill="#0FAFB8" fill-opacity=".07" stroke="#0FAFB8" stroke-opacity=".6" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round"/>
+ <path d="${ZONE.no}" fill="#E5484D" fill-opacity=".22" stroke="#D9908E" stroke-width="1.5" stroke-linejoin="round"/>
  <path d="M-10 196C60 178 112 120 196 -10" stroke="#C3DAE8" stroke-width="11" fill="none"/>
  <g fill="#B9D3A2">${[[200,40],[214,52],[186,58],[30,190],[44,178],[350,300],[336,316],[150,400],[166,392]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/>`).join('')}</g>
  <rect x="286" y="26" width="88" height="40" rx="7" fill="#fff" stroke="#D9D5CC"/><text x="330" y="51" text-anchor="middle">College</text>
@@ -794,13 +882,14 @@ function renderScooter(){
  <g transform="translate(205 318)"><rect x="-27" y="-12" width="54" height="24" rx="12" fill="#fff"/><text y="4.5" text-anchor="middle">1 km</text></g>
  <g transform="translate(40 410)"><rect x="-15" y="-15" width="30" height="30" rx="8" fill="#5B5BD6"/><text y="4.5" text-anchor="middle" style="fill:#fff;font-weight:600;font-size:13px">P1</text></g>
  <circle class="pulse" cx="62" cy="376" r="18" fill="#2F6FEB" opacity=".25"/><circle cx="62" cy="376" r="7" fill="#2F6FEB" stroke="#fff" stroke-width="3"/>
+ ${ZONE.bays.map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-12" y="-12" width="24" height="24" rx="6" fill="#0FAFB8"/><text y="4.5" text-anchor="middle" style="fill:#fff;font-weight:600;font-size:13px">P</text></g>`).join('')}
  ${Object.keys(SCOOT).map(k=>`<g class="sc ${k===s?'sel':''}" id="sc-${k}" data-act="selScooter" data-v="${k}"><circle r="15"/><svg x="-9" y="-9" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${ic.scooter}</svg></g>`).join('')}
- </svg></div><div class="sc-card">${card}</div>`}
+ </svg><div class="zl"><span><i class="za"></i>Allowed</span><span><i class="zn"></i>No-go</span><span><i class="zp">P</i>Park here</span></div></div><div class="sc-card">${card}</div>`}
 function seatHtml(n){return [0,1,2,3].map(i=>i<n?`<div class="seat s${i} f" style="--c:${COL[TABLE[i][0]]}">${i===0?'<img src="avatar.png" alt="">':TABLE[i][0][0]}</div>`:`<div class="seat s${i}"></div>`).join('')}
 function lunchHtml(){
-  if(S.table==='done')return `<div class="tbl"><div class="table"></div>${seatHtml(4)}</div><div class="lunch-t">Table 6 · 13:00</div><div class="lunch-s">Bistrot · 3 communities</div>
+  if(S.table==='done')return `<div class="tbl"><div class="table"></div>${seatHtml(4)}</div><div class="lunch-t">Table 6 · tomorrow 13:00</div><div class="lunch-s">Bistrot · 3 communities</div>
    <div class="card" style="padding:4px 0">${TABLE.map(([n,c])=>`<div class="member">${avP(n)}<b>${n==='Mattia'?'You':n}</b><span class="tag">${c}</span></div>`).join('')}</div><div class="pad"><button class="btn green" data-act="tableChat">${I('chat')}Open group chat</button></div>`;
-  return `<div class="tbl" id="tbl"><div class="table"></div>${seatHtml(S.table==='finding'?1:0)}</div><div class="lunch-t">Today's lunch table</div><div class="lunch-s">${S.table==='finding'?'Matching people from other communities…':'13:00 · 4 seats · people you don\'t know yet'}</div><div class="pad"><button class="btn green" data-act="joinTable" ${S.table?'disabled style="opacity:.5"':''}>Join</button></div>`}
+  return `<div class="tbl" id="tbl"><div class="table"></div>${seatHtml(S.table==='finding'?1:0)}</div><div class="lunch-t">Tomorrow's lunch table</div><div class="lunch-s">${S.table==='finding'?'Matching people from other communities…':'13:00 · 4 seats · people you don\'t know yet'}</div><div class="pad"><button class="btn green" data-act="joinTable" ${S.table?'disabled style="opacity:.5"':''}>Join</button></div>`}
 function renderMatch(){
  const seg=`<div class="seg">${[['meet','Meet'],['date','Date']].map(([k,l])=>`<button class="${S.mode===k?'on':''}" data-act="mode" data-v="${k}">${l}</button>`).join('')}</div>`;
  const list=PEOPLE[S.mode],i=S.deck[S.mode];
@@ -817,7 +906,7 @@ function renderParking(){
 function renderTimetable(){
  const list=TT[S.day];
  return `<div class="week">${WEEK.map(([d,n],i)=>`<button class="${i===S.day?'on':''}" data-act="day" data-v="${i}">${d}<b>${n}</b></button>`).join('')}</div>
- <div class="card" style="margin-top:12px">${list.map(([a,b,c,r],k)=>`<div class="lesson" ${S.day===1&&k===0?'data-open="lessons" style="cursor:pointer"':''}><div class="tm">${a}<small>${b}</small></div><div class="lm"><b>${c}</b><span>Room ${r}</span></div>${S.day===1&&k===0?`<span class="pill">${S.att==='present'?'Present':'Now'}</span>`:''}</div>`).join('')}</div>`}
+ <div class="card" style="margin-top:12px">${list.map(([a,b,c,r])=>{const now=S.day===TODAY&&c===NOW.course;return `<div class="lesson" ${now?'data-open="lessons" style="cursor:pointer"':''}><div class="tm">${a}<small>${b}</small></div><div class="lm"><b>${c}</b><span>Room ${r}</span></div>${now?`<span class="pill">${S.att==='present'?'Present':'Now'}</span>`:''}</div>`}).join('')}</div>`}
 function renderEvents(){return `<div class="card" style="margin-top:6px">${EVENTS.map(([d,n,t,s],i)=>`<div class="ev"><div class="ev-d">${d}<b>${n}</b></div><div class="ev-m"><b>${t}</b><span>${s}</span></div><button class="go ${S.going[i]?'on':''}" data-act="going" data-v="${i}">${S.going[i]?'Going':'Join'}</button></div>`).join('')}</div>`}
 /* WeFarm Coin */
 const fmtF=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -895,6 +984,8 @@ const PAGES={
   mount:el=>{const b=el.querySelector('.body');b.scrollTop=b.scrollHeight}},
  pass:{render:renderPass,mount:el=>{const tick=()=>{const b=el.querySelector('#qbar');if(!b)return;b.style.width=((Date.now()%15000)/150)+'%';const seed=Math.floor(Date.now()/15000);if(el._seed!==seed){el._seed=seed;el.querySelector('#passqr').innerHTML=qr(seed)}};tick();every(el,200,tick)}},
  lessons:{render:renderLessons},
+ attendance:{title:()=>'Attendance',nocap:true,render:renderAttendance},
+ parcels:{render:renderParcels},
  food:{render:renderFood,foot:footFood},
  scooter:{render:renderScooter,mount:mountScooter},
  match:{render:renderMatch,mount:mountDeck},
@@ -932,10 +1023,10 @@ function mountScooter(el){const road=el.querySelector('#road');if(!road)return;c
  const place=()=>{for(const k in SCOOT){const f=S.ride&&S.ride.id===k?rideFrac():S.pos[k],pt=road.getPointAtLength(L*f),g=el.querySelector('#sc-'+k);g&&g.setAttribute('transform',`translate(${pt.x} ${pt.y})`)}
   const tr=el.querySelector('#trail');
   if(S.ride){const f=rideFrac();tr.setAttribute('stroke-dasharray',`0 ${L*S.ride.f0} ${L*(f-S.ride.f0)} ${L*2}`);const secs=Math.floor((Date.now()-S.ride.t0)/1000*9);
-   const rt=el.querySelector('#rt');if(rt)rt.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');const rc=el.querySelector('#rc');if(rc)rc.textContent=eur(secs/60*.25)}
+   const rt=el.querySelector('#rt');if(rt)rt.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');const rc=el.querySelector('#rc');if(rc)rc.textContent=eur(secs/60*rideRate())}
   else tr.setAttribute('stroke-dasharray','0 2000')};
  place();if(S.ride)every(el,60,place)}
-function startRide(){S.ride={id:S.sel,t0:Date.now(),f0:S.pos[S.sel]};S.rideDone=null;refresh('scooter');renderTabs()}
+function startRide(){S.ride={id:S.sel,t0:Date.now(),f0:S.pos[S.sel],ins:S.ins};S.rideDone=null;refresh('scooter');renderTabs()}
 /* deck */
 let SCALE=1;
 function mountDeck(el){const c=el.querySelector('.pcard.top');if(!c)return;let sx=0,dx=0,dy=0,sy=0,drag=false;
@@ -945,7 +1036,7 @@ function mountDeck(el){const c=el.querySelector('.pcard.top');if(!c)return;let s
 function fly(el,c,d){c.style.transition='transform .3s ease';c.style.transform=`translate(${d*520}px,-30px) rotate(${d*28}deg)`;
  setTimeout(()=>{const p=PEOPLE[S.mode][S.deck[S.mode]];S.deck[S.mode]++;refresh('match');if(d>0&&p&&p.likes)matchOv(el,p)},280)}
 function matchOv(el,p){const o=document.createElement('div');o.className='match-ov';
- o.innerHTML=`<div class="mo-t">It's a match</div><div class="mo-avs">${avP('Mattia')}${avP(p.n)}</div><div class="mo-s">You and ${p.n} liked each other.${S.mode==='meet'?'<br>Lunch at 13:00?':''}</div><button class="btn white" data-act="sayHi" data-v="${p.n}">Say hi</button><button class="btn clear" data-act="closeOv">Keep swiping</button>`;el.appendChild(o)}
+ o.innerHTML=`<div class="mo-t">It's a match</div><div class="mo-avs">${avP('Mattia')}${avP(p.n)}</div><div class="mo-s">You and ${p.n} liked each other.${S.mode==='meet'?'<br>Lunch tomorrow at 13:00?':''}</div><button class="btn white" data-act="sayHi" data-v="${p.n}">Say hi</button><button class="btn clear" data-act="closeOv">Keep swiping</button>`;el.appendChild(o)}
 /* sheets */
 function sheet(el,html){const bg=document.createElement('div');bg.className='sheet-bg';const sh=document.createElement('div');sh.className='sheet';sh.innerHTML='<div class="grab"></div>'+html;el.append(bg,sh);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{bg.classList.add('in');sh.classList.add('in')}));bg.onclick=()=>closeSheet(el);return sh}
@@ -954,7 +1045,7 @@ function closeSheet(el){el.querySelectorAll('.sheet,.sheet-bg').forEach(n=>{n.cl
 function attScan(away){S.att='scanning';S.attAway=!!away;refresh('lessons');
  setTimeout(()=>document.querySelectorAll('[data-chk="1"]').forEach(n=>n.className='ok'),1300);
  setTimeout(()=>document.querySelectorAll('[data-chk="2"]').forEach(n=>n.className=away?'no':'ok'),2100);
- setTimeout(()=>{S.att=away?'refused':'present';if(!away)S.attTime='10:01';refresh('lessons');refresh('timetable');renderTabs()},2900)}
+ setTimeout(()=>{S.att=away?'refused':'present';if(!away)S.attTime='14:31';refresh('lessons');refresh('timetable');renderTabs()},2900)}
 
 const ACT={
  plus:t=>{const p=$('#pop');if(p){p.remove();return}const d=document.createElement('div');d.className='pop';d.id='pop';
@@ -963,30 +1054,33 @@ const ACT={
  openMatch:t=>{S.mode=t.dataset.v;open('match')},
  openLunch:()=>{open('food');setTimeout(()=>{const n=document.querySelector('#lunchsec');n&&n.scrollIntoView({behavior:'smooth'})},450)},
  attScan:()=>attScan(false),attAway:()=>attScan(true),attReset:()=>{S.att='idle';refresh('lessons')},
- randomCheck:()=>banner('lessons','Random check · B6','Still in class? Tap to confirm.',()=>{S.randomOk=true;refresh('lessons');toast('Confirmed')},9000),
+ randomCheck:()=>banner('lessons','Random check · '+NOW.room,'Still in class? Tap to confirm.',()=>{S.randomOk=true;refresh('lessons');toast('Confirmed')},9000),
  place:t=>{S.place=t.dataset.v;refresh('food')},
- slot:t=>{S.slot=t.dataset.v;refresh('food')},
+ slot:t=>{S[preOrder(S.place)?'slotT':'slot']=t.dataset.v;refresh('food')},
  cart:t=>{const k=t.dataset.k;S.cart[k]=Math.max(0,(S.cart[k]||0)+ +t.dataset.d);if(!S.cart[k])delete S.cart[k];refresh('food')},
- foodPay:t=>{const el=t.closest('.page'),tot=cartTotal();sheet(el,`<div class="pay-h">${LOGO}WeFarm Pay</div><div class="pay-amt">${eur(tot)}</div><div class="pay-s">Food · pick-up ${S.slot}</div><div class="pay-row"><span>Balance</span><b>${eur(S.balance)}</b></div><button class="btn green" data-act="foodConfirm">Pay ${eur(tot)}</button>`)},
+ foodPay:t=>{const el=t.closest('.page'),tot=cartTotal();sheet(el,`<div class="pay-h">${LOGO}WeFarm Pay</div><div class="pay-amt">${eur(tot)}</div><div class="pay-s">${S.place} · pick-up ${preOrder(S.place)?'tomorrow ':''}${slotOf(S.place)}</div><div class="pay-row"><span>Balance</span><b>${eur(S.balance)}</b></div><button class="btn green" data-act="foodConfirm">Pay ${eur(tot)}</button>`)},
  foodConfirm:t=>{if(t.dataset.busy)return;t.dataset.busy=1;t.innerHTML='<span class="spin"></span>';
-  setTimeout(()=>{t.innerHTML=I('check');setTimeout(()=>{const el=t.closest('.page'),tot=cartTotal(),items=Object.entries(S.cart).map(([k,q])=>{const[p,i]=k.split('|');return[MENU[p][i][0],q,MENU[p][i][1]*q,p]});
-   const places=[...new Set(items.map(x=>x[3]))].join(' + ');S.balance-=tot;S.tx.unshift({t:'Food · '+places,s:'Today 10:02',a:-tot});S.order={n:214,total:tot,slot:S.slot,place:places,items};S.cart={};
+  setTimeout(()=>{t.innerHTML=I('check');setTimeout(()=>{const el=t.closest('.page'),pl=S.place,pre=preOrder(pl),slot=slotOf(pl),tot=cartTotal(pl),its=cartItems(pl),items=its.map(([k,q])=>{const[p,i]=k.split('|');return[MENU[p][i][0],q,MENU[p][i][1]*q]});
+   S.balance-=tot;S.tx.unshift({t:'Food · '+pl,s:pre?`Pre-order · tomorrow ${slot}`:'Today '+CLOCK,a:-tot});S.order={n:S.orderN++,total:tot,slot,place:pl,items,pre};its.forEach(([k])=>delete S.cart[k]);
    closeSheet(el);setTimeout(()=>{refresh('food');renderTabs()},330)},450)},900)},
  newOrder:()=>{S.order=null;refresh('food');renderTabs()},
  selScooter:t=>{if(S.ride)return;S.sel=t.dataset.v;S.rideDone=null;refresh('scooter')},
  unlock:t=>{t.innerHTML='<span class="spin"></span>';setTimeout(startRide,700)},
- endRide:()=>{const secs=Math.floor((Date.now()-S.ride.t0)/1000*9),mins=Math.max(1,Math.ceil(secs/60)),cost=mins*.25;S.pos[S.ride.id]=rideFrac();
+ endRide:()=>{const secs=Math.floor((Date.now()-S.ride.t0)/1000*9),mins=Math.max(1,Math.ceil(secs/60)),cost=mins*rideRate();S.pos[S.ride.id]=rideFrac();
   S.balance-=cost;S.tx.unshift({t:'Scooter · '+S.ride.id,s:'Today · '+mins+' min',a:-cost});S.rideDone={mins,cost};S.ride=null;refresh('scooter');renderTabs()},
  rideOk:()=>{S.rideDone=null;refresh('scooter')},
+ insurance:()=>{if(S.ride)return;S.ins=!S.ins;refresh('scooter')},
+ grade:t=>{const i=t.dataset.v;S.grades[i]=!S.grades[i];refresh('lessons')},
+ parcHist:()=>{S.parcHist=!S.parcHist;refresh('parcels')},
  mode:t=>{S.mode=t.dataset.v;refresh('match')},
  swipe:t=>{const el=t.closest('.page'),c=el.querySelector('.pcard.top');if(!c)return;const d=+t.dataset.d;c.querySelector(d>0?'.like':'.nope').style.opacity=1;fly(el,c,d)},
  deckReset:()=>{S.deck[S.mode]=0;refresh('match')},
  closeOv:t=>t.closest('.match-ov').remove(),
  sayHi:t=>{const n=t.dataset.v,k='p_'+n;t.closest('.match-ov').remove();
-  if(!CHATS[k]){CHATS[k]={name:n,time:'now',msgs:[{f:'sys',text:'You matched on WeFarm Match'}],reply:'hey! lunch at 13?'};ORDER.unshift(k)}open('chat',k)},
+  if(!CHATS[k]){CHATS[k]={name:n,time:'now',msgs:[{f:'sys',text:'You matched on WeFarm Match'}],reply:'hey! lunch tomorrow at 13?'};ORDER.unshift(k)}open('chat',k)},
  joinTable:()=>{if(S.table)return;S.table='finding';refresh('food');
   [2,3,4].forEach((n,i)=>setTimeout(()=>{const tb=document.querySelector('#tbl');if(tb)tb.innerHTML='<div class="table"></div>'+seatHtml(n)},700*(i+1)));
-  setTimeout(()=>{S.table='done';if(!CHATS.lunch){CHATS.lunch={name:'Lunch · Table 6',group:['Mattia','Irene','Elena','Kenji'],time:'now',badge:1,msgs:[{f:'sys',text:'WeFarm made this table: 4 people, 3 communities'},{f:'l',who:'Irene',text:'Hi all! I work on a fintech startup in the Startup Center'},{f:'l',who:'Elena',text:'Innovation team here. See you at 13:00'}],reply:'see you there'};ORDER.unshift('lunch')}refresh('food');renderTabs()},2900)},
+  setTimeout(()=>{S.table='done';if(!CHATS.lunch){CHATS.lunch={name:'Lunch · Table 6',group:['Mattia','Irene','Elena','Kenji'],time:'now',badge:1,msgs:[{f:'sys',text:'WeFarm made this table for tomorrow: 4 people, 3 communities'},{f:'l',who:'Irene',text:'Hi all! I work on a fintech startup in the Startup Center'},{f:'l',who:'Elena',text:'Innovation team here. See you tomorrow at 13:00'}],reply:'see you there'};ORDER.unshift('lunch')}refresh('food');renderTabs()},2900)},
  tableChat:()=>open('chat','lunch'),
  notifyP2:()=>{S.notifyP2=!S.notifyP2;refresh('parking');if(S.notifyP2)toast('We\'ll tell you','check')},
  day:t=>{S.day=+t.dataset.v;refresh('timetable')},
@@ -1009,7 +1103,7 @@ const ACT={
   stack.splice(0).forEach(el=>{clearT(el);el.remove()});chrome();
   if(v==='class'){open('lessons');if(S.att!=='present')setTimeout(()=>attScan(false),500)}
   if(v==='scooter'){S.sel='A27';S.rideDone=null;open('scooter');if(!S.ride)setTimeout(startRide,600)}
-  if(v==='gate'){S.passIn='10:03';open('pass');setTimeout(()=>toast('Welcome in'),400)}}
+  if(v==='gate'){S.passIn=CLOCK;open('pass');setTimeout(()=>toast('Welcome in'),400)}}
 };
 function send(k){const inp=document.querySelector(`input[data-chat="${k}"]`);if(!inp||!inp.value.trim())return;const c=CHATS[k];c.msgs.push({f:'r',text:inp.value.trim()});c.time='now';inp.value='';
  refresh('chat');const bar=document.querySelector('.chatbar');bar&&bar.classList.remove('typing');
@@ -1030,8 +1124,9 @@ document.addEventListener('input',e=>{const inp=e.target.closest('input[data-cha
 $('#legend').innerHTML='<div class="legend-h">Inside WeFarm</div>'+[...GRID.filter(k=>k!=='events'),'wallet','security'].map(k=>`<button data-legend="${k}"><span class="tile-ic" style="--c:${MP[k].color}">${I(MP[k].icon)}</span><span><b>${MP[k].name}</b><small>${MP[k].leg}</small></span></button>`).join('');
 function fit(){const w=$('#wrap'),ph=$('#phone');if(innerWidth<=500){w.style.width=w.style.height='';ph.style.transform='';SCALE=1;return}
  const s=Math.min(1,(innerHeight-40)/868);SCALE=s;w.style.width=414*s+'px';w.style.height=868*s+'px';ph.style.transform=`scale(${s})`}
+$('#clock').textContent=CLOCK;
 addEventListener('resize',fit);fit();renderTabs();farmLoad();
-setTimeout(()=>banner('scooter','Rain from 13:00','Scooter A27 is 1 min from you, under cover at P1.',()=>open('scooter')),2200);
+setTimeout(()=>banner('scooter','Rain from 18:00, when class ends','Scooter A27 is 1 min from you, under cover at P1.',()=>open('scooter')),2200);
 </script>
 </body>
 </html>
