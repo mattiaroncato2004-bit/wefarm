@@ -317,7 +317,7 @@ input{font:inherit;border:0;outline:0}
 .wal{margin:6px 16px 0;border-radius:22px;padding:22px;color:#fff;background:linear-gradient(140deg,#E8352B,#118A4A)}
 .wal-l{font-size:14px;opacity:.85}.wal-b{font-size:44px;font-weight:750;letter-spacing:-.02em;margin-top:4px}
 .wal-acts{display:flex;gap:10px;margin-top:22px}
-.wal-acts button{flex:1;height:64px;border-radius:14px;background:rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;color:#fff}
+.wal-acts button,.wal-acts a{flex:1;height:64px;border-radius:14px;background:rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;color:#fff;text-decoration:none}
 .tx{display:flex;align-items:center;gap:12px;padding:13px 16px}.tx+.tx{border-top:.5px solid var(--line)}
 .tx .tm{flex:1}.tx .tm b{display:block;font-weight:500;font-size:15.5px}.tx .tm span{font-size:13px;color:var(--tx2)}
 .tx .ta{font-weight:600;font-variant-numeric:tabular-nums}.tx .ta.plus{color:var(--g)}
@@ -416,6 +416,58 @@ img.av{object-fit:cover;padding:0;background:#ddd}
 .bt-pill .i{width:16px;height:16px;stroke-width:2.4}.bt-pill.ok{background:var(--g);color:#fff}
 .bt-stripes{position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 26px,rgba(255,255,255,.07) 26px 28px)}
 .lunchsec{margin-top:26px;padding-top:6px;border-top:.5px solid var(--line)}
+/* WeFarm Coin */
+.farm{position:relative;overflow:hidden;margin:6px 16px 12px;border-radius:22px;padding:20px 22px 22px;color:#fff;background:var(--gr-dark)}
+.farm-coin{position:absolute;right:-26px;top:-26px;opacity:.07}.farm-coin .i{width:150px;height:150px;stroke-width:1.2}
+.farm-top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.farm-net{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.12);font-size:12px;font-weight:600}
+.ldot{width:7px;height:7px;border-radius:50%;background:#3EE07F;animation:blink 1.6s infinite;flex:none}
+.ldot.wait{background:#9A9A9A}.ldot.off{background:#F5B83D;animation:none}
+.farm .wal-b span{font-size:20px;opacity:.7;margin-left:6px;letter-spacing:0}
+.farm-frz{display:inline-flex;align-items:center;gap:5px;margin-top:6px;height:24px;padding:0 10px;border-radius:12px;background:#4B8BE3;font-size:12px;font-weight:700}.farm-frz .i{width:14px;height:14px}
+.sec-h.split{display:flex;justify-content:space-between;align-items:center}
+.lstat{display:flex;align-items:center;gap:6px;font-weight:600}
+a.tx{color:inherit;text-decoration:none}
+.tx .tm{min-width:0}.tx .tm span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .ext{width:15px;height:15px;color:#C4C4C4;margin-left:-4px}
+.rcps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:20px}
+.rcp{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#333;line-height:1.2}
+.rcp .av{width:52px;height:52px;border-radius:50%;font-size:19px;transition:box-shadow .15s}
+.rcp .av.out{background:#ECECE9;color:#777}.rcp .av .i{width:24px;height:24px}
+.rcp.on .av{box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--acc)}
+.amt{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+.amt button{width:40px;height:40px;border-radius:50%;background:#F2F2F0;font-size:22px;line-height:1}
+.amt-v{min-width:150px;text-align:center;font-size:42px;font-weight:800;letter-spacing:-.02em}.amt-v span{font-size:17px;color:var(--tx2);margin-left:5px;letter-spacing:0}
+.fid{display:grid;place-items:center;width:84px;height:84px;margin:30px auto 0;color:var(--acc)}
+.fid .i{width:84px;height:84px;stroke-width:1.3;animation:fid 1s ease-in-out infinite}
+@keyframes fid{50%{transform:scale(.9);opacity:.5}}
+.fid .res-ic{width:84px;height:84px}.fid .res-ic .i{width:40px;height:40px;stroke-width:2.6;animation:none}
+.fid-l{text-align:center;font-weight:700;font-size:16px;margin:16px 0 34px}
+.sheet .checks{margin:18px 0 0;background:#F6F6F4;padding:2px 14px}.sheet .checks li{font-size:14.5px}
+.checks li.idle{opacity:.5}.checks li.skip{opacity:.35}.idle .chk,.skip .chk{border:2px solid #DADADA}.checks li.no .cl{color:var(--red);font-weight:600}
+.done-mini.sh{margin:18px 0}.done-mini.sh .res-ic{background:var(--g)}.done-mini.sh.bad .res-ic{background:var(--red)}.done-mini.sh.ice .res-ic{background:#3E7BD6}
+.done-mini.sh span{display:block;line-height:1.35;margin-top:2px}
+.btn.soft{background:#F2F2F0;color:#111}
+.lk{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-weight:700;font-size:14px;text-decoration:none}.lk .i{width:15px;height:15px;stroke-width:2.2}
+.sh-links{background:#F6F6F4;border-radius:14px;margin:6px 0 18px}
+.sh-links .tx b{font-size:14.5px}
+.lost-ic{width:64px;height:64px;margin:8px auto 0;border-radius:50%;display:grid;place-items:center;color:#3E7BD6;background:#E6EEFB}.lost-ic .i{width:30px;height:30px}
+.lost-ic.on{background:#3E7BD6;color:#fff;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.lost-t{text-align:center;font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+/* security */
+.sec-hero{display:flex;flex-direction:column;align-items:center;margin:6px 16px 12px;border-radius:22px;padding:22px 22px 20px;color:#fff;background:var(--gr-green);text-align:center}
+.sec-hero.ice{background:var(--gr-sky)}
+.sec-hero .shc{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}.sec-hero .shc .i{width:40px;height:40px;stroke-width:1.8}
+.sec-hero b{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.sec-hero span{font-size:14px;opacity:.9;margin-top:2px}
+.sblk{padding:16px}
+.sblk-h{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px}
+.sblk-h .ri{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#fff)}.sblk-h .ri .i{width:19px;height:19px}
+.sblk-r{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14.5px;color:#333}.sblk-r .i{width:18px;height:18px;color:var(--tx2);margin:0 7px}
+.rules{display:flex;gap:6px;margin-top:14px}
+.rules div{flex:1;background:#F5F5F3;border-radius:12px;padding:10px 10px 11px}
+.rules b{display:block;font-size:14px}.rules span{display:block;font-size:12px;color:var(--tx2);margin-top:2px;line-height:1.3}
+.sblk .lk{margin-top:14px}
 </style>
 </head>
 <body>
@@ -424,7 +476,7 @@ img.av{object-fit:cover;padding:0;background:#ddd}
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#E8352B"/><path d="M32 13.5c-10.8 0-19.5 7.4-19.5 16.6 0 5.1 2.7 9.7 7 12.7l-1.4 7.3 8.3-4.2c1.8.5 3.7.7 5.6.7 10.8 0 19.5-7.4 19.5-16.5S42.8 13.5 32 13.5z" fill="#fff"/><path d="M32 40.5V30.5" stroke="#E8352B" stroke-width="2.6" stroke-linecap="round"/><path d="M32 31.5c0-4.3 3.1-7 7.4-7 0 4.3-3.1 7-7.4 7z" fill="#E8352B"/><path d="M32 34c0-3.5-2.6-5.7-6.1-5.7 0 3.5 2.6 5.7 6.1 5.7z" fill="#E8352B"/></svg>
     <h1 class="wordmark">WeFarm</h1>
     <p class="tagline">Every campus app,<br>inside one.</p>
-    <p class="foot">Concept prototype<br>The Future of Digital Business · H-FARM College<br>Names, prices and data are illustrative.</p>
+    <p class="foot">Concept prototype<br>The Future of Digital Business · H-FARM College<br>Names, prices and data are illustrative.<br>WeFarm Coin is real, on the Stellar testnet.</p>
   </aside>
   <div class="phone-wrap" id="wrap"><div class="phone" id="phone"><div class="screen" id="screen">
     <div class="island"></div>
@@ -446,6 +498,51 @@ img.av{object-fit:cover;padding:0;background:#ddd}
 </main>
 
 <script>
+/* ===== Security page copy: edit the words here ===== */
+const SEC={
+ title:'Security',
+ status:'Protected',
+ statusSub:'Key on this phone · Coin rules on',
+ frozen:'Wallet frozen',
+ frozenSub:'Your coins come back on your new phone',
+ keys:{h:'Your keys',rows:[['chip','Key stays on this phone\'s secure chip'],['face','Every payment is signed with Face ID']]},
+ rules:{h:'Coin rules',items:[['Approval','Campus wallets only'],['Freeze','Stops a stolen wallet'],['Clawback','Takes stolen coins back']],link:'Check them on the blockchain'},
+ data:{h:'Your data',rows:[['pin','Stored in the EU (Milan)'],['chain','Only wallet addresses go on the blockchain'],['users','Names stay on WeFarm servers']]}
+};
+/* ===== WeFarm Coin (FARM): real token on the Stellar test network, see coin/wefarm-coin.json ===== */
+const FA={
+ issuer:'GCZTUN45A4VFBBBXCDUISBAOT7KSTN7T4MTC3BZDW54KJ2XAB7XHUSND',
+ treasury:'GANE4JI5ZJ4TGYF3VM2NSI2LPZ4DJPOWV75AEQOUL3R4RIDOZHYRLSP7',
+ mattia:'GD3W4JSH442WF7K4P5ZX23XNBAFBIPMHJKZNZP4VCZE4DNEDAVW7BFOG',
+ kenji:'GCWCDCSLNIMUGNEJ2C4HQAKE4BQKT5TRXGTZVMTVZSMS42JIH3JHAHM5',
+ irene:'GCKK3KVG3E6JA4ZUJ2C62G5WXZKFZO7J4W36NIKRX263CABITFIURHSR',
+ giulia:'GB3ELMDJRPHHYYQ35ZEWUIVSW5YIK2GNVKXQ3CON6LRE33KUPKPZUCCZ',
+ giulia_new:'GBZ3ZOIPJHJOSO4IFVDGL4ROE5KBAYLCXOPBKOX5A53HQLCPQ66ZYIJM',
+ outsider:'GDBXE5ZNGDTRY5BXRY7FFDJBTVADHWIV7WTUXEXEW5GZJXHZ36KL72DD'};
+const FARM={
+ code:'FARM',name:'WeFarm Coin',net:'Stellar testnet',limit:50,
+ horizon:'https://horizon-testnet.stellar.org',
+ explorer:'https://stellar.expert/explorer/testnet',
+ who:{issuer:'WeFarm',treasury:'WeFarm',mattia:'You',kenji:'Kenji',irene:'Irene',giulia:'Giulia (old phone)',giulia_new:'Giulia',outsider:'Outside wallet'},
+ tx:{failed:'12e55500ae5a5e23d936ac4d340c4b9e2575057c7b9623f35d35bd11f01c92bc',
+  theft:[['Frozen: phone stolen','edeba6f3b631df5b00ddc704a6cf5d061c2b0d271530a29115e83220f41f8faf'],
+   ['Clawback after theft report','8e4c3fc778d3d2497ce0fe93eb8e83c26a655d9da958e0128492b139a870da17'],
+   ['Refund after theft','15a2487dfbaf48c28ca34e9ebe874a0bb040fcecb884ea7514d3cefb76c6ae01']]},
+ /* saved copy of the live data (Horizon, 9 Dec 2026 17:27 UTC), shown only when Horizon cannot be reached */
+ snap:{at:'2026-12-09T17:27:49Z',balance:46,pay:[
+  {from:FA.irene,to:FA.mattia,amt:2.5,memo:'Coffee, thanks',at:'2026-12-09T17:21:45Z',hash:'f24843279503fdfc39b25492103f85930095b8e814d0272807ae7025a01b3ac6'},
+  {from:FA.mattia,to:FA.kenji,amt:6.5,memo:'Lunch at the Bistrot',at:'2026-12-09T17:21:40Z',hash:'67e0ab3735faa80338c66e870e84fc6daa5d9800f1c3f435701fcf47cda802ba'},
+  {from:FA.treasury,to:FA.mattia,amt:50,memo:'Welcome to WeFarm',at:'2026-12-09T17:21:35Z',hash:'f037bb3fde9713fd250373e6c184f0c54c1baf7144e3535744d2f9d40bb0f44c'}]},
+ txt:{send:'Send',verify:'Verify',sendH:'Send FARM',face:'Confirm with Face ID',
+  member:n=>`${n} is a verified H-FARM member`,memberAsk:'Verified H-FARM member',notMember:'Not a verified campus wallet',
+  limit:l=>`Within your daily limit (${l} FARM)`,overLimit:l=>`Over your daily limit (${l} FARM)`,signed:'Signed on this phone',
+  sent:(a,n)=>`Sent ${a} FARM to ${n}`,proto:'Prototype transfer · not on the blockchain',protoRow:'Prototype · not on the blockchain',
+  blocked:'Blocked',refused:'The coin itself refuses it.',realTry:'See the real attempt on the blockchain',
+  lostH:'Lost your phone?',lostSub:'Freeze your wallet',lostS:'Freeze it and nobody can spend your coins.',freeze:'Freeze my wallet',
+  frozen:'Wallet frozen',frozenS:'Your coins come back on your new phone.',realCase:'Giulia\'s stolen phone, on the blockchain',
+  foundH:'Found your phone?',unfreeze:'Unfreeze your wallet',unfrozen:'Wallet unfrozen',empty:'No FARM left',none:'No FARM payments yet',done:'Done',close:'Close',
+  live:'Live',loading:'Loading',saved:'Saved copy · 9 Dec'}
+};
 const ic={
 chat:'<path d="M20.5 11.5c0 4.4-3.9 7.9-8.6 7.9-1 0-2-.1-2.9-.4L5 20.5l1-3.4C4.4 15.7 3.5 13.7 3.5 11.5 3.5 7.1 7.3 3.6 12 3.6s8.5 3.5 8.5 7.9z"/>',
 grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
@@ -478,7 +575,19 @@ heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 
 qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM18.5 14H20M14 19.5h2.5M18.5 17.5V20H20"/>',
 add:'<path d="M12 5v14M5 12h14"/>',
 user2:'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c1-3.3 3.5-5 6.5-5 1.6 0 3 .5 4.1 1.4M18 14v6M15 17h6"/>',
-pin:'<path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'
+pin:'<path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+shield:'<path d="M12 3.5l7 2.8v5.4c0 4.3-2.9 7.6-7 8.8-4.1-1.2-7-4.5-7-8.8V6.3z"/><path d="M9 12.2l2.2 2.2 4-4.2"/>',
+face:'<path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15M9 9.5v1.5M15 9.5v1.5M12 9.5v3.5h-1M9.5 15.5c1.4 1.2 3.6 1.2 5 0"/>',
+ext:'<path d="M13.5 5H19v5.5M19 5l-8 8M17 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4.5"/>',
+send:'<path d="M6 18L18 6M9 6h9v9"/>',
+snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>',
+chip:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/>',
+coin:'<circle cx="12" cy="12" r="8.5"/><path d="M10 16.5v-9h4.5M10 12h3.5"/>',
+server:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+chain:'<path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5s1.1-6.1 3.4-8.5z"/>',
+phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M13.5 9.5l2 2"/>'
 };
 const I=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
 const LOGO='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#E8352B"/><path d="M32 13.5c-10.8 0-19.5 7.4-19.5 16.6 0 5.1 2.7 9.7 7 12.7l-1.4 7.3 8.3-4.2c1.8.5 3.7.7 5.6.7 10.8 0 19.5-7.4 19.5-16.5S42.8 13.5 32 13.5z" fill="#fff"/><path d="M32 40.5V30.5" stroke="#E8352B" stroke-width="2.6" stroke-linecap="round"/><path d="M32 31.5c0-4.3 3.1-7 7.4-7 0 4.3-3.1 7-7.4 7z" fill="#E8352B"/><path d="M32 34c0-3.5-2.6-5.7-6.1-5.7 0 3.5 2.6 5.7 6.1 5.7z" fill="#E8352B"/></svg>';
@@ -495,7 +604,8 @@ const MP={
  parking:{name:'Parking',icon:'parking',color:'#6F84D2',leg:'new · live free spots'},
  timetable:{name:'Timetable',icon:'cal',color:'#8DB81B',leg:'replaces the schedule app'},
  events:{name:'Events',icon:'star',color:'#27A862',leg:'new · campus events'},
- wallet:{name:'WeFarm Pay',icon:'wallet',color:'#F99A2C',leg:'new · one wallet for all'}
+ wallet:{name:'WeFarm Pay',icon:'wallet',color:'#F99A2C',leg:'new · euros + WeFarm Coin'},
+ security:{name:'Security',icon:'shield',color:'#1FA35B',leg:'new · keys, coin rules, data'}
 };
 const GRID=['pass','lessons','food','scooter','match','parking','timetable','events'];
 const NOW={course:'The Future of Digital Business',time:'10:00 – 12:30',room:'B6'};
@@ -505,7 +615,8 @@ const S={tab:'campus',balance:23.40,tx:[{t:'Top up',s:'Yesterday',a:20},{t:'Food
  cart:{},place:'Restaurant',slot:'13:00',order:null,
  att:'idle',attAway:false,attTime:'',randomOk:false,passIn:'08:52',
  ride:null,rideDone:null,sel:'A27',pos:{A27:.05,B12:.33,C04:.6,D19:.93},
- mode:'meet',deck:{meet:0,date:0},table:null,going:{},day:1,notifyP2:false,park:{P1:14,P4:52},liked:{}};
+ mode:'meet',deck:{meet:0,date:0},table:null,going:{},day:1,notifyP2:false,park:{P1:14,P4:52},liked:{},
+ farm:{status:'loading',bal:FARM.snap.balance,pay:FARM.snap.pay,local:[],sent:0,to:'kenji',amt:5,frozen:false,at:0,busy:false}};
 
 const CHATS={
  class:{name:'MGC · Year 3',group:['Giulia','Luca','Kenji','Chiara'],time:'9:47',badge:3,msgs:[
@@ -598,7 +709,7 @@ function tabDiscover(){
  <div class="cells">${cell('data-open="events"','star','#D99A00','Events')}${cell('data-open="minis"','grid','#8A4FD8','Mini Programs')}</div></div>`}
 function tabMe(){
  return `<div class="scroll" style="padding-top:var(--sb)"><div class="me-h" data-open="pass"><img class="av" src="avatar.png" alt=""><div style="flex:1"><div class="me-n">Mattia Roncato</div><div class="me-id">College · Marketing & Global Commerce</div></div>${I('qr')}${I('chevR')}</div>
- <div class="cells"><div class="cell" data-open="wallet" style="--c:#E8352B">${I('wallet','ci2')}<span class="cm">WeFarm Pay</span><span class="cv">${eur(S.balance)}</span>${I('chevR','chev')}</div></div>
+ <div class="cells"><div class="cell" data-open="wallet" style="--c:#E8352B">${I('wallet','ci2')}<span class="cm">WeFarm Pay</span><span class="cv">${eur(S.balance)}</span>${I('chevR','chev')}</div><div class="cell" data-open="security" style="--c:${MP.security.color}">${I('shield','ci2')}<span class="cm">${SEC.title}</span><span class="cv">${S.farm.frozen?SEC.frozen:SEC.status}</span>${I('chevR','chev')}</div></div>
  <div class="cells"><div class="cell" data-open="pass" style="--c:#E8352B">${I('id','ci2')}<span class="cm">Campus Pass</span>${I('chevR','chev')}</div><div class="cell" data-open="timetable" style="--c:#8A4FD8">${I('cal','ci2')}<span class="cm">Timetable</span>${I('chevR','chev')}</div><div class="cell" data-open="lessons" style="--c:#2F6FEB">${I('book','ci2')}<span class="cm">Attendance</span><span class="cv">92%</span>${I('chevR','chev')}</div></div></div>`}
 function renderTabs(){
  for(const t of ['chats','campus','discover','me']){const el=$('#tab-'+t),sc=el.querySelector('.scroll'),st=sc?sc.scrollTop:0;
@@ -682,8 +793,70 @@ function renderTimetable(){
  return `<div class="week">${WEEK.map(([d,n],i)=>`<button class="${i===S.day?'on':''}" data-act="day" data-v="${i}">${d}<b>${n}</b></button>`).join('')}</div>
  <div class="card" style="margin-top:12px">${list.map(([a,b,c,r],k)=>`<div class="lesson" ${S.day===1&&k===0?'data-open="lessons" style="cursor:pointer"':''}><div class="tm">${a}<small>${b}</small></div><div class="lm"><b>${c}</b><span>Room ${r}</span></div>${S.day===1&&k===0?`<span class="pill">${S.att==='present'?'Present':'Now'}</span>`:''}</div>`).join('')}</div>`}
 function renderEvents(){return `<div class="card" style="margin-top:6px">${EVENTS.map(([d,n,t,s],i)=>`<div class="ev"><div class="ev-d">${d}<b>${n}</b></div><div class="ev-m"><b>${t}</b><span>${s}</span></div><button class="go ${S.going[i]?'on':''}" data-act="going" data-v="${i}">${S.going[i]?'Going':'Join'}</button></div>`).join('')}</div>`}
-function renderWallet(){return `<div class="wal"><div class="wal-l">Balance</div><div class="wal-b">${eur(S.balance)}</div><div class="wal-acts"><button data-act="payQR">${I('qr')}Pay</button><button data-act="topup">${I('add')}Top up</button></div></div>
- <div class="sec-h">Activity</div><div class="card">${S.tx.map(t=>`<div class="tx"><div class="tm"><b>${t.t}</b><span>${t.s}</span></div><span class="ta ${t.a>0?'plus':''}">${t.a>0?'+':'−'}${eur(t.a)}</span></div>`).join('')}</div>`}
+/* WeFarm Coin */
+const fmtF=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:2});
+const farmBal=()=>Math.max(0,S.farm.bal-S.farm.local.reduce((s,x)=>s+x.amt,0));
+const keyName=k=>{for(const n in FA)if(FA[n]===k)return FARM.who[n]||n;return k.slice(0,4)+'…'+k.slice(-4)};
+const txUrl=h=>`${FARM.explorer}/tx/${h}`;
+const extA=(href,inner,cls='')=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener">${inner}</a>`;
+const rome=at=>{const d=new Date(at),o={timeZone:'Europe/Rome'};return d.toLocaleDateString('en-GB',{...o,day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('en-GB',{...o,hour:'2-digit',minute:'2-digit'})};
+const RCP=[['kenji','Kenji'],['irene','Irene'],['giulia_new','Giulia'],['outsider','Outside wallet']];
+const ldot=()=>`<i class="ldot ${S.farm.status==='live'?'':S.farm.status==='loading'?'wait':'off'}"></i>`;
+const shSet=(sh,html)=>{if(sh)sh.innerHTML='<div class="grab"></div>'+html};
+function farmLoad(force){const F=S.farm;if(F.busy||(!force&&F.at&&Date.now()-F.at<30000))return;F.busy=true;
+ const get=u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);return fetch(u,{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error('Horizon '+r.status);return r.json()})};
+ const base=`${FARM.horizon}/accounts/${FA.mattia}`;
+ Promise.all([get(base),get(base+'/payments?order=desc&limit=10&join=transactions')]).then(([a,p])=>{
+  const b=a.balances.find(x=>x.asset_code===FARM.code&&x.asset_issuer===FA.issuer);F.bal=b?+b.balance:0;
+  F.pay=p._embedded.records.filter(r=>r.type==='payment'&&r.asset_code===FARM.code&&r.asset_issuer===FA.issuer)
+   .map(r=>({from:r.from,to:r.to,amt:+r.amount,memo:String((r.transaction&&r.transaction.memo)||''),at:r.created_at,hash:r.transaction_hash}));
+  F.status='live'}).catch(()=>{if(F.status!=='live')F.status='offline'}).finally(()=>{F.busy=false;F.at=Date.now();farmRefresh()})}
+function farmRefresh(){const w=stack.find(e=>e.dataset.id==='wallet');
+ if(w&&w.querySelector('.sheet')){clearTimeout(farmRefresh.h);farmRefresh.h=setTimeout(farmRefresh,600);return}
+ refresh('wallet');refresh('security');renderTabs()}
+function renderWallet(){const F=S.farm,T=FARM.txt;
+ const coin=`<div class="farm"><div class="farm-coin">${I('coin')}</div><div class="farm-top"><span class="wal-l">${FARM.name}</span><span class="farm-net">${ldot()}${FARM.net}</span></div>
+ <div class="wal-b">${fmtF(farmBal())}<span>FARM</span></div>${F.frozen?`<div class="farm-frz">${I('snow')}${T.frozen}</div>`:''}
+ <div class="wal-acts"><button data-act="farmSend">${I('send')}${T.send}</button>${extA(`${FARM.explorer}/account/${FA.mattia}`,I('chain')+T.verify)}</div></div>`;
+ const rows=`<div class="card" style="margin-top:12px"><div class="row" data-open="security" style="--c:${MP.security.color}"><span class="ri">${I('shield')}</span><span class="rm">${SEC.title}<small>${F.frozen?SEC.frozen:SEC.status}</small></span>${I('chevR','chev')}</div>
+ <div class="row" data-act="${F.frozen?'unfreeze':'lostPhone'}" style="--c:#3E7BD6"><span class="ri">${I(F.frozen?'snow':'phone')}</span><span class="rm">${F.frozen?T.foundH:T.lostH}<small>${F.frozen?T.unfreeze:T.lostSub}</small></span>${I('chevR','chev')}</div></div>`;
+ const local=F.local.map(x=>`<div class="tx"><div class="tm"><b>${x.name}</b><span>${T.protoRow}</span></div><span class="ta">−${fmtF(x.amt)} FARM</span></div>`).join('');
+ const chain=F.pay.map(p=>{const out=p.from===FA.mattia;
+  return extA(txUrl(p.hash),`<div class="tm"><b>${esc(keyName(out?p.to:p.from))}</b><span>${p.memo?esc(p.memo)+' · ':''}${rome(p.at)}</span></div><span class="ta ${out?'':'plus'}">${out?'−':'+'}${fmtF(p.amt)} FARM</span>${I('ext','ext')}`,'tx')}).join('');
+ return coin+`<div class="wal"><div class="wal-l">Balance</div><div class="wal-b">${eur(S.balance)}</div><div class="wal-acts"><button data-act="payQR">${I('qr')}Pay</button><button data-act="topup">${I('add')}Top up</button></div></div>`+rows+
+ `<div class="sec-h split"><span>FARM activity</span><span class="lstat">${ldot()}${F.status==='live'?T.live:F.status==='loading'?T.loading:T.saved}</span></div><div class="card">${local+chain||`<div class="tx"><div class="tm"><span>${T.none}</span></div></div>`}</div>
+ <div class="sec-h">Euro activity</div><div class="card">${S.tx.map(t=>`<div class="tx"><div class="tm"><b>${t.t}</b><span>${t.s}</span></div><span class="ta ${t.a>0?'plus':''}">${t.a>0?'+':'−'}${eur(t.a)}</span></div>`).join('')}</div><div style="height:24px"></div>`}
+function farmSendHtml(){const F=S.farm,T=FARM.txt;
+ return `<div class="pay-h">${LOGO}${T.sendH}</div>
+ <div class="rcps">${RCP.map(([k,n])=>`<button class="rcp ${F.to===k?'on':''}" data-act="farmTo" data-v="${k}">${k==='outsider'?`<span class="av out">${I('globe')}</span>`:`<span class="av" style="background:${COL[n]}">${n[0]}</span>`}${n}</button>`).join('')}</div>
+ <div class="amt"><button data-act="farmAmt" data-d="-1" aria-label="Less">−</button><div class="amt-v">${fmtF(F.amt)}<span>FARM</span></div><button data-act="farmAmt" data-d="1" aria-label="More">+</button></div>
+ <div class="pay-row"><span>Balance</span><b>${fmtF(farmBal())} FARM</b></div>
+ <button class="btn green" data-act="farmGo">${I('face')}${T.send} ${fmtF(F.amt)} FARM</button>`}
+function farmGo(sh){const F=S.farm,T=FARM.txt,[k,n]=RCP.find(r=>r[0]===F.to),amt=F.amt,out=k==='outsider',fail={1:out,2:!out&&F.sent+amt>FARM.limit};
+ const alive=()=>sh.isConnected&&sh.classList.contains('in');
+ shSet(sh,`<div class="pay-h">${LOGO}${T.sendH}</div><div class="fid">${I('face')}</div><div class="fid-l">${T.face}</div>`);
+ setTimeout(()=>{if(alive())sh.querySelector('.fid').innerHTML=`<div class="res-ic">${I('check')}</div>`},1100);
+ setTimeout(()=>{if(!alive())return;
+  shSet(sh,`<div class="pay-h">${LOGO}${fmtF(amt)} FARM to ${n}</div><ul class="checks"><li class="wait" data-c="1">${chk}<span class="cl">${out?T.memberAsk:T.member(n)}</span></li><li class="idle" data-c="2">${chk}<span class="cl">${T.limit(FARM.limit)}</span></li><li class="idle" data-c="3">${chk}<span class="cl">${T.signed}</span></li></ul><div id="fres"></div>`);
+  let i=1;const step=()=>{if(!alive())return;const li=sh.querySelector(`[data-c="${i}"]`);
+   if(fail[i]){li.className='no';li.querySelector('.cl').textContent=i===1?T.notMember:T.overLimit(FARM.limit);sh.querySelectorAll('.checks li.idle').forEach(x=>x.className='skip');return farmResult(sh,null,i===1?'member':'limit')}
+   li.className='ok';i++;if(i<=3){sh.querySelector(`[data-c="${i}"]`).className='wait';setTimeout(step,650)}else setTimeout(()=>farmResult(sh,{n,amt}),350)};
+  setTimeout(step,750)},1700)}
+function farmResult(sh,ok,why){const T=FARM.txt,box=sh.querySelector('#fres');if(!box)return;
+ if(ok){S.farm.local.unshift({name:ok.n,amt:ok.amt});S.farm.sent+=ok.amt;
+  box.innerHTML=`<div class="done-mini sh"><div class="res-ic">${I('check')}</div><div><b>${T.sent(fmtF(ok.amt),ok.n)}</b><span>${T.proto}</span></div></div><button class="btn green" data-act="farmDone">${T.done}</button>`;farmRefresh();return}
+ box.innerHTML=`<div class="done-mini sh bad"><div class="res-ic">${I('x')}</div><div><b>${T.blocked}</b><span>${why==='member'?T.notMember+'. '+T.refused:T.overLimit(FARM.limit)}</span></div></div>
+ ${why==='member'?extA(txUrl(FARM.tx.failed),T.realTry+I('ext'),'lk'):''}<button class="btn soft" data-act="farmDone" style="margin-top:18px">${T.close}</button>`}
+function lostHtml(){const T=FARM.txt;return `<div class="lost-ic">${I('phone')}</div><div class="lost-t">${T.lostH}</div><div class="pay-s">${T.lostS}</div><button class="btn green" data-act="farmFreeze" style="margin-top:24px">${I('snow')}${T.freeze}</button>`}
+function frozenHtml(){const T=FARM.txt;return `<div class="lost-ic on">${I('snow')}</div><div class="lost-t">${T.frozen}</div><div class="pay-s">${T.frozenS}</div>
+ <div class="sec-h" style="margin:22px 2px 8px">${T.realCase}</div><div class="sh-links">${FARM.tx.theft.map(([m,h])=>extA(txUrl(h),`<div class="tm"><b>${m}</b></div>${I('ext','ext')}`,'tx')).join('')}</div><button class="btn soft" data-act="farmDone">${T.done}</button>`}
+function renderSecurity(){const f=S.farm.frozen;
+ const blk=(c,icon,h,body)=>`<div class="card sblk"><div class="sblk-h" style="--c:${c}"><span class="ri">${I(icon)}</span>${h}</div>${body}</div>`;
+ const rws=r=>r.map(([i,t])=>`<div class="sblk-r">${I(i)}<span>${t}</span></div>`).join('');
+ return `<div class="sec-hero ${f?'ice':''}"><div class="shc">${I(f?'snow':'shield')}</div><b>${f?SEC.frozen:SEC.status}</b><span>${f?SEC.frozenSub:SEC.statusSub}</span></div>
+ ${blk('#2A2F34','key',SEC.keys.h,rws(SEC.keys.rows))}
+ ${blk('#F99A2C','coin',SEC.rules.h,`<div class="rules">${SEC.rules.items.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>${extA(`${FARM.explorer}/asset/FARM-${FA.issuer}`,SEC.rules.link+I('ext'),'lk')}`)}
+ ${blk('#3E7BD6','server',SEC.data.h,rws(SEC.data.rows))}<div style="height:24px"></div>`}
 function renderMoments(){return `<div class="mo-cover"><div class="mo-me"><span>Mattia Roncato</span><img class="av" src="avatar.png" alt=""></div></div>${POSTS.map((p,i)=>`<div class="post">${avP(p.n)}<div class="post-m"><div class="post-n">${p.n}</div><div class="post-t">${p.t}</div>${p.imgs.length?`<div class="post-imgs">${p.imgs.map(c=>`<i style="--c1:${c[0]};--c2:${c[1]}"></i>`).join('')}</div>`:''}<div class="post-f"><span>${p.time}</span><button class="${S.liked[i]?'on':''}" data-act="like" data-v="${i}">${I('heart')}${p.likes+(S.liked[i]?1:0)}</button></div></div></div>`).join('')}`}
 function renderMinis(){return `<div class="sec-h">Campus</div><div class="card grid">${GRID.map(k=>`<div class="tile" data-open="${k}"><div class="tile-ic" style="--c:${MP[k].color}">${I(MP[k].icon)}</div>${MP[k].name}</div>`).join('')}</div>`}
 function renderScan(){return `<div class="scanbody"><div class="vf"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div><div class="scan-l">One scanner for the whole campus</div>
@@ -703,7 +876,8 @@ const PAGES={
   const big=el.querySelector('#p1big');if(big)big.firstChild.textContent=S.park.P1})},
  timetable:{render:renderTimetable},
  events:{render:renderEvents},
- wallet:{title:()=>'WeFarm Pay',nocap:true,render:renderWallet},
+ wallet:{title:()=>'WeFarm Pay',nocap:true,render:renderWallet,mount:()=>farmLoad()},
+ security:{title:()=>SEC.title,nocap:true,render:renderSecurity},
  moments:{title:()=>'Moments',nocap:true,render:renderMoments,cls:'chatp'},
  minis:{title:()=>'Mini Programs',nocap:true,render:renderMinis},
  scan:{title:()=>'Scan',nocap:true,cls:'scanp',dark:true,render:renderScan}
@@ -793,6 +967,15 @@ const ACT={
  topup:()=>{S.balance+=20;S.tx.unshift({t:'Top up',s:'Today',a:20});refresh('wallet');renderTabs();toast('+ €20.00')},
  payQR:t=>{sheet(t.closest('.page'),`<div class="pay-h">${LOGO}Pay at any campus till</div><div class="payqr">${qr(Date.now()%7777)}</div><div class="pay-s" style="margin-top:12px">Balance ${eur(S.balance)}</div>`)},
  like:t=>{const i=t.dataset.v;S.liked[i]=!S.liked[i];refresh('moments')},
+ farmSend:t=>{const F=S.farm,max=Math.floor(farmBal());if(F.frozen){toast(FARM.txt.frozen,'snow');return}if(max<1){toast(FARM.txt.empty,'x');return}F.amt=Math.max(1,Math.min(F.amt,max));sheet(t.closest('.page'),farmSendHtml())},
+ farmTo:t=>{S.farm.to=t.dataset.v;shSet(t.closest('.sheet'),farmSendHtml())},
+ farmAmt:t=>{const F=S.farm;F.amt=Math.max(1,Math.min(Math.floor(farmBal()),F.amt+ +t.dataset.d));shSet(t.closest('.sheet'),farmSendHtml())},
+ farmGo:t=>farmGo(t.closest('.sheet')),
+ farmDone:t=>{closeSheet(t.closest('.page'));setTimeout(farmRefresh,340)},
+ lostPhone:t=>sheet(t.closest('.page'),lostHtml()),
+ farmFreeze:t=>{if(t.dataset.busy)return;t.dataset.busy=1;t.innerHTML='<span class="spin"></span>';const sh=t.closest('.sheet');
+  setTimeout(()=>{if(!sh.isConnected||!sh.classList.contains('in'))return;S.farm.frozen=true;shSet(sh,frozenHtml());farmRefresh()},1300)},
+ unfreeze:()=>{S.farm.frozen=false;farmRefresh();toast(FARM.txt.unfrozen)},
  send:t=>send(t.dataset.v),
  scanDemo:t=>{const v=t.dataset.v;
   if(v==='friend'){toast('Kenji added');return}
@@ -817,10 +1000,10 @@ document.addEventListener('keydown',e=>{const inp=e.target.closest&&e.target.clo
  if(inp&&e.key==='Enter'){send(inp.dataset.chat);return}if(e.key==='Escape')back()});
 document.addEventListener('input',e=>{const inp=e.target.closest('input[data-chat]');if(inp)inp.closest('.chatbar').classList.toggle('typing',!!inp.value.trim())});
 
-$('#legend').innerHTML='<div class="legend-h">Inside WeFarm</div>'+[...GRID.filter(k=>k!=='events'),'wallet'].map(k=>`<button data-legend="${k}"><span class="tile-ic" style="--c:${MP[k].color}">${I(MP[k].icon)}</span><span><b>${MP[k].name}</b><small>${MP[k].leg}</small></span></button>`).join('');
+$('#legend').innerHTML='<div class="legend-h">Inside WeFarm</div>'+[...GRID.filter(k=>k!=='events'),'wallet','security'].map(k=>`<button data-legend="${k}"><span class="tile-ic" style="--c:${MP[k].color}">${I(MP[k].icon)}</span><span><b>${MP[k].name}</b><small>${MP[k].leg}</small></span></button>`).join('');
 function fit(){const w=$('#wrap'),ph=$('#phone');if(innerWidth<=500){w.style.width=w.style.height='';ph.style.transform='';SCALE=1;return}
  const s=Math.min(1,(innerHeight-40)/868);SCALE=s;w.style.width=414*s+'px';w.style.height=868*s+'px';ph.style.transform=`scale(${s})`}
-addEventListener('resize',fit);fit();renderTabs();
+addEventListener('resize',fit);fit();renderTabs();farmLoad();
 setTimeout(()=>banner('scooter','Rain from 13:00','Scooter A27 is 1 min from you, under cover at P1.',()=>open('scooter')),2200);
 </script>
 </body>
