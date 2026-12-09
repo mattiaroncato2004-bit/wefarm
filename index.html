@@ -740,7 +740,7 @@ const PEOPLE={
 };
 const TABLE=[['Mattia','College'],['Irene','Startup Center'],['Elena','H-FARM team'],['Kenji','College']];
 const WEEK=[['Mon',7],['Tue',8],['Wed',9],['Thu',10],['Fri',11]];
-const TT={0:[['10:00','12:00','Ethics and Sustainability','B4']],1:[['14:30','16:30','Consumer Insight','B2']],2:[['09:30','12:30','AI Video Production','Lab 1']],3:[['10:00','12:00','Ethics and Sustainability','B4']],4:[['10:00','12:00','Consumer Insight','B2'],['14:30','18:00','The Future of Digital Business','B3']]};
+const TT={0:[['10:00','12:00','Ethics and Sustainability','B4']],1:[['14:30','16:30','Consumer Insight','B2']],2:[['09:30','12:30','AI Video Production','Lab 1']],3:[['11:30','13:00','Ethics and Sustainability','B5'],['14:00','18:00','Ethics and Sustainability','B5']],4:[['14:30','18:00','The Future of Digital Business','B3']]};
 const EVENTS=[['FRI','11','Startup demo night','18:30 · Main hall'],['MON','14','Lunch with founders','13:00 · Bistrot'],['WED','16','Internship fair','10:00 · Auditorium']];
 const POSTS=[
  {n:'Giulia',t:'Lunch Match put me at a table with two founders and a designer. Recommend.',imgs:[['#F6D365','#FDA085']],time:'1 h ago',likes:14},
@@ -787,7 +787,7 @@ function tabCampus(){
  ${T(4,'green','data-open="events"','Events','Startup demo night, tonight at 18:30','cal','<div class="bt-dots"><i></i><i></i><i></i></div><div class="bt-badge">2</div>')}
  ${T(2,'teal','data-open="scooter"','Scooter',S.ride?`Riding ${S.ride.id}`:'4 scooters near you','scooter')}
  ${T(2,'blue','data-open="parking"','Parking',`P1 has ${S.park.P1} free spots`,'parking')}
- ${T(2,'lime','data-open="timetable"','Timetable','2 lessons today','book')}
+ ${T(2,'lime','data-open="timetable"','Timetable','1 lesson today','book')}
  ${T(2,'orange','data-open="wallet"','WeFarm Pay',`Balance ${eur(S.balance)}`,'wallet')}
  ${T(4,'sky','data-open="scooter"','Weather','Rain from 18:00, when class ends','rain')}
  ${T(2,'green','data-open="parcels"','Parcels','1 to collect','package')}
