@@ -481,7 +481,9 @@ a.tx{color:inherit;text-decoration:none}
 .bt-prog{position:absolute;left:16px;right:16px;bottom:62px;height:4px;border-radius:2px;background:rgba(255,255,255,.16)}.bt-prog i{display:block;width:40%;height:100%;border-radius:2px;background:#fff}
 .bt[data-gr="dark"] .bt-pill{left:16px;bottom:16px}
 .farm-coin{right:22px;top:46px;width:66px;height:66px;border-radius:50%;opacity:1;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#FFF0B8 0%,#E9BE4A 42%,#B07F14 100%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.22),inset 0 0 0 6px rgba(120,82,8,.35),0 0 0 1px rgba(0,0,0,.25)}
-.farm-coin{background:none;box-shadow:0 1px 3px rgba(0,0,0,.35)}.farm-coin svg{width:100%;height:100%;display:block}
+.farm-coin{background:none;box-shadow:0 1px 3px rgba(0,0,0,.35);border:0;padding:0;cursor:pointer;transition:transform .15s}.farm-coin:active{transform:scale(.94)}.farm-coin svg{width:100%;height:100%;display:block}
+.tile-ic.coin,.ri.coin{background:none;padding:0}.tile-ic.coin svg,.ri.coin svg{width:100%;height:100%;display:block}
+.memep .body{overflow:hidden;display:flex}.memeframe{flex:1;width:100%;border:0;display:block;background:#F5F5F3}
 /* feature map: small home tiles, a smaller icon so two-line titles clear it */
 .bt.w2 .bt-i .i{width:64px;height:64px}
 /* feature map: attendance report, lessons deadlines and grades */
@@ -669,9 +671,10 @@ const MP={
  events:{name:'Events',icon:'star',color:'#27A862',leg:'new · campus events'},
  wallet:{name:'WeFarm Pay',icon:'wallet',color:'#F99A2C',leg:'new · euros + WeFarm Coin'},
  security:{name:'Security',icon:'shield',color:'#1FA35B',leg:'new · keys, coin rules, data'},
- parcels:{name:'Parcels',icon:'package',color:'#2BAA66',leg:'replaces H-FARM app parcels'}
+ parcels:{name:'Parcels',icon:'package',color:'#2BAA66',leg:'replaces H-FARM app parcels'},
+ memes:{name:'Cash Cow',icon:'smile',color:'#C9961A',coin:true,leg:'new · FARM mascot, meme maker'}
 };
-const GRID=['pass','lessons','food','scooter','match','parking','timetable','events','parcels'];
+const GRID=['pass','lessons','food','scooter','match','parking','timetable','events','parcels','memes'];
 /* demo clock: fixed, so the demo behaves the same whenever it runs */
 const CLOCK='15:20',DEMO_DATE='Friday 11 December',TODAY=4;
 const NOW={course:'The Future of Digital Business',time:'14:30 – 18:00',room:'B3'};
@@ -777,6 +780,8 @@ function tabChats(){
 const TRACTOR='<svg viewBox="0 0 44 26" aria-hidden="true"><path fill="#111" d="M6 1.5h10.5l3 8.5H39a2 2 0 0 1 2 2v6.2h-3.6a5.6 5.6 0 0 0-10.8 0h-6.4A9.3 9.3 0 0 0 4 12.4V3.5a2 2 0 0 1 2-2zm2.5 3v5.6h8.2l-2-5.6z"/><rect x="31" y="2.5" width="2.6" height="7.5" rx="1.2" fill="#111"/><circle cx="11" cy="17" r="6.6" fill="none" stroke="#111" stroke-width="3"/><circle cx="11" cy="17" r="1.9" fill="#111"/><circle cx="32" cy="20.2" r="3.7" fill="none" stroke="#111" stroke-width="2.6"/></svg>';
 /* FARM coin: Cash Cow, the campus mascot (meme maker: meme.html) */
 const COWCOIN='<svg viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="cowg" gradientUnits="userSpaceOnUse" cx="186" cy="150" r="420"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".45" stop-color="#E9BE4A"/><stop offset="1" stop-color="#B07F14"/></radialGradient></defs><circle cx="256" cy="256" r="252" fill="url(#cowg)"/><circle cx="256" cy="256" r="226" fill="none" stroke="#8A6309" stroke-width="10" opacity=".5"/><g transform="translate(256 274) scale(1.04) translate(-256 -218)" stroke="#5E3F04" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" fill="url(#cowg)"><ellipse cx="146" cy="182" rx="58" ry="27" transform="rotate(-18 146 182)" fill="#A87A12"/><ellipse cx="366" cy="182" rx="58" ry="27" transform="rotate(18 366 182)"/><ellipse cx="370" cy="184" rx="34" ry="12" transform="rotate(18 370 184)" fill="#F6D985" stroke="none"/><path d="M204,122 C190,98 178,84 158,80 C168,98 176,116 184,134 Z" fill="#FFF3C4"/><path d="M308,122 C322,98 334,84 354,80 C344,98 336,116 328,134 Z" fill="#FFF3C4"/><ellipse cx="256" cy="212" rx="118" ry="112"/><path d="M296,128 C340,126 368,160 366,202 C364,238 338,256 312,252 C290,248 282,224 286,200 C290,174 278,150 296,128 Z" fill="#A87A12" stroke="none"/><circle cx="240" cy="106" r="10" fill="#A87A12" stroke="none"/><circle cx="256" cy="100" r="11" fill="#A87A12" stroke="none"/><circle cx="272" cy="106" r="10" fill="#A87A12" stroke="none"/><ellipse cx="210" cy="208" rx="27" ry="22" fill="#FFF3C4" stroke-width="7"/><circle cx="224" cy="214" r="11" fill="#5E3F04" stroke="none"/><path d="M182,208 A28,23 0 0 1 238,204 Z" fill="#E9BE4A" stroke="none"/><path d="M183,207 L238,202" stroke-width="8"/><ellipse cx="304" cy="208" rx="27" ry="22" fill="#FFF3C4" stroke="none"/><circle cx="318" cy="214" r="11" fill="#5E3F04" stroke="none"/><path d="M276,206 A28,23 0 0 1 332,204 Z" fill="#A87A12" stroke="none"/><path d="M277,205 L332,202" stroke-width="8"/><path d="M186,170 Q210,156 238,166" stroke-width="8" fill="none"/><ellipse cx="256" cy="294" rx="100" ry="62" fill="#F6D985"/><ellipse cx="222" cy="288" rx="11" ry="16" transform="rotate(-14 222 288)" fill="#5E3F04" stroke="none"/><ellipse cx="290" cy="288" rx="11" ry="16" transform="rotate(14 290 288)" fill="#5E3F04" stroke="none"/><path d="M224,326 Q258,340 296,318" fill="none" stroke-width="8"/><path d="M296,318 Q304,314 306,305" fill="none" stroke-width="8"/></g></svg>';
+let cowN=0;const cowCoin=()=>COWCOIN.replace(/cowg/g,'cowg'+(++cowN));
+const mpIc=k=>MP[k].coin?`<span class="tile-ic coin">${cowCoin()}</span>`:`<span class="tile-ic" style="--c:${MP[k].color}">${I(MP[k].icon)}</span>`;
 function tabCampus(){
  const T=(span,gr,act,label,title,icon,extra='')=>`<div class="bt w${span}" data-gr="${gr}" style="background:var(--gr-${gr})" ${act}>${extra}<div class="bt-l">${label}</div><div class="bt-t">${title}</div>${icon?`<div class="bt-i">${I(icon)}</div>`:''}</div>`;
  const present=S.att==='present';
@@ -932,10 +937,11 @@ function farmRefresh(){const w=stack.find(e=>e.dataset.id==='wallet');
  if(w&&w.querySelector('.sheet')){clearTimeout(farmRefresh.h);farmRefresh.h=setTimeout(farmRefresh,600);return}
  refresh('wallet');refresh('security');renderTabs()}
 function renderWallet(){const F=S.farm,T=FARM.txt;
- const coin=`<div class="farm"><div class="farm-coin">${COWCOIN}</div><div class="farm-top"><span class="wal-l">${FARM.name}</span><span class="farm-net">${ldot()}${FARM.net}</span></div>
+ const coin=`<div class="farm"><button class="farm-coin" data-open="memes" aria-label="Cash Cow memes">${cowCoin()}</button><div class="farm-top"><span class="wal-l">${FARM.name}</span><span class="farm-net">${ldot()}${FARM.net}</span></div>
  <div class="wal-b">${fmtF(farmBal())}<span>FARM</span></div>${F.frozen?`<div class="farm-frz">${I('snow')}${T.frozen}</div>`:''}
  <div class="wal-acts"><button data-act="farmSend">${I('send')}${T.send}</button>${extA(`${FARM.explorer}/account/${FA.mattia}`,I('chain')+T.verify)}</div></div>`;
  const rows=`<div class="card" style="margin-top:12px"><div class="row" data-open="security" style="--c:${MP.security.color}"><span class="ri">${I('shield')}</span><span class="rm">${SEC.title}<small>${F.frozen?SEC.frozen:SEC.status}</small></span>${I('chevR','chev')}</div>
+ <div class="row" data-open="memes" style="--c:${MP.memes.color}"><span class="ri coin">${cowCoin()}</span><span class="rm">Cash Cow<small>Make a FARM meme</small></span>${I('chevR','chev')}</div>
  <div class="row" data-act="${F.frozen?'unfreeze':'lostPhone'}" style="--c:#3E7BD6"><span class="ri">${I(F.frozen?'snow':'phone')}</span><span class="rm">${F.frozen?T.foundH:T.lostH}<small>${F.frozen?T.unfreeze:T.lostSub}</small></span>${I('chevR','chev')}</div></div>`;
  const local=F.local.map(x=>`<div class="tx"><div class="tm"><b>${x.name}</b><span>${T.protoRow}</span></div><span class="ta">−${fmtF(x.amt)} FARM</span></div>`).join('');
  const chain=F.pay.map(p=>{const out=p.from===FA.mattia;
@@ -976,7 +982,7 @@ function renderSecurity(){const f=S.farm.frozen;
  ${blk('#F99A2C','coin',SEC.rules.h,`<div class="rules">${SEC.rules.items.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>${extA(`${FARM.explorer}/asset/FARM-${FA.issuer}`,SEC.rules.link+I('ext'),'lk')}`)}
  ${blk('#3E7BD6','server',SEC.data.h+lt,rws(SEC.data.rows))}<div style="height:24px"></div>`}
 function renderMoments(){return `<div class="mo-cover"><div class="mo-me"><span>Mattia Roncato</span><img class="av" src="avatar.png" alt=""></div></div>${POSTS.map((p,i)=>`<div class="post">${avP(p.n)}<div class="post-m"><div class="post-n">${p.n}</div><div class="post-t">${p.t}</div>${p.imgs.length?`<div class="post-imgs">${p.imgs.map(c=>`<i style="--c1:${c[0]};--c2:${c[1]}"></i>`).join('')}</div>`:''}<div class="post-f"><span>${p.time}</span><button class="${S.liked[i]?'on':''}" data-act="like" data-v="${i}">${I('heart')}${p.likes+(S.liked[i]?1:0)}</button></div></div></div>`).join('')}`}
-function renderMinis(){return `<div class="sec-h">Campus</div><div class="card grid">${GRID.map(k=>`<div class="tile" data-open="${k}"><div class="tile-ic" style="--c:${MP[k].color}">${I(MP[k].icon)}</div>${MP[k].name}</div>`).join('')}</div>`}
+function renderMinis(){return `<div class="sec-h">Campus</div><div class="card grid">${GRID.map(k=>`<div class="tile" data-open="${k}">${mpIc(k)}${MP[k].name}</div>`).join('')}</div>`}
 function renderScan(){return `<div class="scanbody"><div class="vf"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div><div class="scan-l">One scanner for the whole campus</div>
  <div class="scan-demo"><button data-act="scanDemo" data-v="class">${I('book')}Class code</button><button data-act="scanDemo" data-v="scooter">${I('scooter')}Scooter</button><button data-act="scanDemo" data-v="gate">${I('id')}Gate</button><button data-act="scanDemo" data-v="friend">${I('user2')}Friend</button></div></div>`}
 
@@ -1000,6 +1006,7 @@ const PAGES={
  security:{title:()=>SEC.title,nocap:true,render:renderSecurity},
  moments:{title:()=>'Moments',nocap:true,render:renderMoments,cls:'chatp'},
  minis:{title:()=>'Mini Programs',nocap:true,render:renderMinis},
+ memes:{title:()=>'Cash Cow',nocap:true,cls:'memep',render:()=>`<iframe class="memeframe" src="meme.html?in=app" title="Cash Cow meme maker" allow="web-share"></iframe>`},
  scan:{title:()=>'Scan',nocap:true,cls:'scanp',dark:true,render:renderScan}
 };
 const stack=[];
@@ -1123,7 +1130,7 @@ document.addEventListener('keydown',e=>{const inp=e.target.closest&&e.target.clo
  if(inp&&e.key==='Enter'){send(inp.dataset.chat);return}if(e.key==='Escape')back()});
 document.addEventListener('input',e=>{const inp=e.target.closest('input[data-chat]');if(inp)inp.closest('.chatbar').classList.toggle('typing',!!inp.value.trim())});
 
-$('#legend').innerHTML='<div class="legend-h">Inside WeFarm</div>'+[...GRID.filter(k=>k!=='events'),'wallet','security'].map(k=>`<button data-legend="${k}"><span class="tile-ic" style="--c:${MP[k].color}">${I(MP[k].icon)}</span><span><b>${MP[k].name}</b><small>${MP[k].leg}</small></span></button>`).join('');
+$('#legend').innerHTML='<div class="legend-h">Inside WeFarm</div>'+[...GRID.filter(k=>k!=='events'),'wallet','security'].map(k=>`<button data-legend="${k}">${mpIc(k)}<span><b>${MP[k].name}</b><small>${MP[k].leg}</small></span></button>`).join('');
 function fit(){const w=$('#wrap'),ph=$('#phone');if(innerWidth<=500){w.style.width=w.style.height='';ph.style.transform='';SCALE=1;return}
  const s=Math.min(1,(innerHeight-40)/868);SCALE=s;w.style.width=414*s+'px';w.style.height=868*s+'px';ph.style.transform=`scale(${s})`}
 $('#clock').textContent=CLOCK;
