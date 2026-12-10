@@ -483,7 +483,10 @@ a.tx{color:inherit;text-decoration:none}
 .farm-coin{right:22px;top:46px;width:66px;height:66px;border-radius:50%;opacity:1;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#FFF0B8 0%,#E9BE4A 42%,#B07F14 100%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.22),inset 0 0 0 6px rgba(120,82,8,.35),0 0 0 1px rgba(0,0,0,.25)}
 .farm-coin{background:none;box-shadow:0 1px 3px rgba(0,0,0,.35);border:0;padding:0;cursor:pointer;transition:transform .15s}.farm-coin:active{transform:scale(.94)}.farm-coin svg{width:100%;height:100%;display:block}
 .tile-ic.coin,.ri.coin{background:none;padding:0}.tile-ic.coin svg,.ri.coin svg{width:100%;height:100%;display:block}
-.memep .body{overflow:hidden;display:flex}.memeframe{flex:1;width:100%;border:0;display:block;background:#F5F5F3}
+.memep .body{overflow:hidden;display:flex}
+.mimg{display:block;width:180px;height:auto;border-radius:6px;background:#fff}.mimg.story{width:135px}.mimg.sticker{width:140px;background:none}
+.mto-img{display:block;width:120px;margin:16px auto 4px;border-radius:8px;background:#F2F2F0}.mto-img.story{width:84px}.mto-img.sticker{background:repeating-conic-gradient(#EFEFEC 0 25%,#fff 0 50%) 0 0/16px 16px}
+.mto{margin-top:12px;max-height:40vh;overflow-y:auto}.mto .ci{width:100%;text-align:left;padding:10px 4px;border-radius:12px;font:inherit}.mto .ci:active{background:#F2F2F0}.memeframe{flex:1;width:100%;border:0;display:block;background:#F5F5F3}
 /* feature map: small home tiles, a smaller icon so two-line titles clear it */
 .bt.w2 .bt-i .i{width:64px;height:64px}
 /* feature map: attendance report, lessons deadlines and grades */
@@ -775,7 +778,7 @@ function tabChats(){
  const unread=ORDER.reduce((s,k)=>s+(CHATS[k].badge||0),0);
  return `<div class="nav"><div></div><div class="nav-t">WeFarm${unread?` (${unread})`:''}</div><div class="nav-r"><button class="nav-btn" data-act="plus">${I('plus')}</button></div></div>
  <div class="scroll"><div class="search">${I('search')}Search</div><div class="chatlist">${ORDER.map(k=>{const c=CHATS[k],m=c.msgs[c.msgs.length-1];
-  const p=m.card?`[Mini Program] ${MP[m.card].name}`:(m.f==='r'?'':(c.group&&m.who?m.who+': ':''))+(m.text||'');
+  const p=m.img?'[Cash Cow meme]':m.card?`[Mini Program] ${MP[m.card].name}`:(m.f==='r'?'':(c.group&&m.who?m.who+': ':''))+(m.text||'');
   return `<div class="ci" data-open="chat" data-arg="${k}">${avChat(c)}${c.badge?`<span class="badge">${c.badge}</span>`:''}<div class="ci-m"><div class="ci-top"><span class="ci-n">${c.name}</span><span class="ci-t">${c.time}</span></div><div class="ci-p">${esc(p)}</div></div></div>`}).join('')}</div></div>`}
 const TRACTOR='<svg viewBox="0 0 44 26" aria-hidden="true"><path fill="#111" d="M6 1.5h10.5l3 8.5H39a2 2 0 0 1 2 2v6.2h-3.6a5.6 5.6 0 0 0-10.8 0h-6.4A9.3 9.3 0 0 0 4 12.4V3.5a2 2 0 0 1 2-2zm2.5 3v5.6h8.2l-2-5.6z"/><rect x="31" y="2.5" width="2.6" height="7.5" rx="1.2" fill="#111"/><circle cx="11" cy="17" r="6.6" fill="none" stroke="#111" stroke-width="3"/><circle cx="11" cy="17" r="1.9" fill="#111"/><circle cx="32" cy="20.2" r="3.7" fill="none" stroke="#111" stroke-width="2.6"/></svg>';
 /* FARM coin: Cash Cow, the campus mascot (meme maker: meme.html) */
@@ -822,7 +825,7 @@ function renderChat(a){const c=CHATS[a];
  return `<div class="chatbody"><div class="stamp">Today ${c.time==='now'?'':c.time}</div>${c.msgs.map(m=>{
   if(m.f==='sys')return `<div class="sys">${m.text}</div>`;
   const r=m.f==='r',av=r?avP('Mattia'):(m.who?avP(m.who):avChat(c));
-  const body=m.card?`<div class="mpcard" data-open="${m.card==='match'?'match':m.card}"><div class="mpc-h"><span class="dot" style="background:${MP[m.card].color}">${I(MP[m.card].icon)}</span>${MP[m.card].name}</div><div class="mpc-t">${CARD[m.card]}</div><div class="mpc-img" style="--c:${MP[m.card].color}">${I(MP[m.card].icon)}</div><div class="mpc-f">${LOGO}Mini Program</div></div>`:`<div class="bub">${esc(m.text)}</div>`;
+  const body=m.img?`<img class="mimg ${m.fmt}" src="${m.img}" alt="Cash Cow meme: ${esc(m.cap||'')}">`:m.card?`<div class="mpcard" data-open="${m.card==='match'?'match':m.card}"><div class="mpc-h"><span class="dot" style="background:${MP[m.card].color}">${I(MP[m.card].icon)}</span>${MP[m.card].name}</div><div class="mpc-t">${CARD[m.card]}</div><div class="mpc-img" style="--c:${MP[m.card].color}">${I(MP[m.card].icon)}</div><div class="mpc-f">${LOGO}Mini Program</div></div>`:`<div class="bub">${esc(m.text)}</div>`;
   return `<div class="msg ${r?'r':'l'}">${av}<div class="msg-c">${!r&&c.group&&m.who?`<div class="who">${m.who}</div>`:''}${body}</div></div>`}).join('')}</div>`}
 function renderPass(){return `<div class="pass"><div class="pass-h"><img class="av" src="avatar.png" alt=""><div><div class="pass-n">Mattia Roncato</div><div class="pass-r">College · Marketing & Global Commerce</div></div></div>
  <div class="qrbox" id="passqr">${qr(Math.floor(Date.now()/15000))}</div><div class="qbar"><span id="qbar"></span></div>
@@ -989,7 +992,7 @@ function renderScan(){return `<div class="scanbody"><div class="vf"><span class=
 const PAGES={
  chat:{title:a=>CHATS[a].name,cls:'chatp',render:renderChat,right:()=>`<button class="nav-btn">${I('more')}</button>`,
   foot:a=>`<div class="chatbar">${I('mic')}<input data-chat="${a}" enterkeyhint="send">${I('smile')}<span class="plusb">${I('plus')}</span><button class="sendb" data-act="send" data-v="${a}">Send</button></div>`,
-  mount:el=>{const b=el.querySelector('.body');b.scrollTop=b.scrollHeight}},
+  mount:el=>{const b=el.querySelector('.body'),down=()=>b.scrollTop=b.scrollHeight;down();el.querySelectorAll('.mimg').forEach(i=>i.complete||(i.onload=down))}},
  pass:{render:renderPass,mount:el=>{const tick=()=>{const b=el.querySelector('#qbar');if(!b)return;b.style.width=((Date.now()%15000)/150)+'%';const seed=Math.floor(Date.now()/15000);if(el._seed!==seed){el._seed=seed;el.querySelector('#passqr').innerHTML=qr(seed)}};tick();every(el,200,tick)}},
  lessons:{render:renderLessons},
  attendance:{title:()=>'Attendance',nocap:true,render:renderAttendance},
@@ -1046,6 +1049,17 @@ function fly(el,c,d){c.style.transition='transform .3s ease';c.style.transform=`
  setTimeout(()=>{const p=PEOPLE[S.mode][S.deck[S.mode]];S.deck[S.mode]++;refresh('match');if(d>0&&p&&p.likes)matchOv(el,p)},280)}
 function matchOv(el,p){const o=document.createElement('div');o.className='match-ov';
  o.innerHTML=`<div class="mo-t">It's a match</div><div class="mo-avs">${avP('Mattia')}${avP(p.n)}</div><div class="mo-s">You and ${p.n} liked each other.${S.mode==='meet'?'<br>Lunch tomorrow at 13:00?':''}</div><button class="btn white" data-act="sayHi" data-v="${p.n}">Say hi</button><button class="btn clear" data-act="closeOv">Keep swiping</button>`;el.appendChild(o)}
+/* Cash Cow: a meme made in the meme maker goes into a chat */
+const MEME_REPLY={class:['Giulia','ahahah, I want this one as a sticker'],luca:[null,'ahahah send it to Kenji']};
+window.addEventListener('message',e=>{const d=e.data;if(e.origin!==location.origin||!d||d.type!=='wefarm-meme'||!/^data:image\/png;base64,/.test(d.img))return;
+ const el=stack[stack.length-1];if(!el||el.dataset.id!=='memes')return;S.meme=d;
+ const ks=ORDER.filter(k=>!CHATS[k].av);
+ sheet(el,`<div class="pay-h">${LOGO}Send to</div><img class="mto-img ${d.fmt}" src="${d.img}" alt=""><div class="mto">${ks.map(k=>`<button class="ci" data-act="memeTo" data-v="${k}">${avChat(CHATS[k])}<span class="ci-n">${CHATS[k].name}</span></button>`).join('')}</div>`)});
+function memeTo(k){const c=CHATS[k],d=S.meme,el=stack[stack.length-1];if(!c||!d)return;
+ c.msgs.push({f:'r',img:d.img,fmt:d.fmt,cap:d.cap});c.time='now';ORDER=[k,...ORDER.filter(x=>x!==k)];S.meme=null;el&&closeSheet(el);
+ const r=k.startsWith('p_')?[null,'ahahah ok, you win']:MEME_REPLY[k];
+ if(r&&!c.memeR){c.memeR=1;setTimeout(()=>{c.msgs.push({f:'l',who:r[0]||undefined,text:r[1]});refresh('chat');renderTabs()},1400)}
+ setTimeout(()=>open('chat',k),280)}
 /* sheets */
 function sheet(el,html){const bg=document.createElement('div');bg.className='sheet-bg';const sh=document.createElement('div');sh.className='sheet';sh.innerHTML='<div class="grab"></div>'+html;el.append(bg,sh);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{bg.classList.add('in');sh.classList.add('in')}));bg.onclick=()=>closeSheet(el);return sh}
@@ -1085,6 +1099,7 @@ const ACT={
  swipe:t=>{const el=t.closest('.page'),c=el.querySelector('.pcard.top');if(!c)return;const d=+t.dataset.d;c.querySelector(d>0?'.like':'.nope').style.opacity=1;fly(el,c,d)},
  deckReset:()=>{S.deck[S.mode]=0;refresh('match')},
  closeOv:t=>t.closest('.match-ov').remove(),
+ memeTo:t=>memeTo(t.dataset.v),
  sayHi:t=>{const n=t.dataset.v,k='p_'+n;t.closest('.match-ov').remove();
   if(!CHATS[k]){CHATS[k]={name:n,time:'now',msgs:[{f:'sys',text:'You matched on WeFarm Match'}],reply:'hey! lunch tomorrow at 13?'};ORDER.unshift(k)}open('chat',k)},
  joinTable:()=>{if(S.table)return;S.table='finding';refresh('food');
