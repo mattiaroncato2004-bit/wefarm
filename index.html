@@ -277,6 +277,30 @@ input{font:inherit;border:0;outline:0}
 .mo-avs .av{width:100px;height:100px;border-radius:50%;border:4px solid #fff;font-size:36px}.mo-avs .av+.av{margin-left:-18px}
 .mo-s{font-size:16px;opacity:.95;margin-bottom:30px;text-align:center}
 .match-ov .btn{max-width:280px}
+/* match: opt-in, rule-based "why", settings, report/block */
+.m-in{padding:12px 16px 24px}
+.m-ic{width:72px;height:72px;border-radius:50%;margin:6px auto 0;display:grid;place-items:center;color:#fff;background:#B279EA}.m-ic .i{width:36px;height:36px}
+.m-t{text-align:center;font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:14px}
+.m-s{text-align:center;color:var(--tx2);font-size:15px;margin-top:4px}
+.card.m-opt{margin:22px 0 0}
+.m-rd{width:22px;height:22px;border-radius:50%;border:2px solid #D6D6D6;display:grid;place-items:center;color:#fff;flex:none}.m-rd .i{width:14px;height:14px;stroke-width:3;display:none}
+.row.on .m-rd{background:var(--acc);border-color:var(--acc)}.row.on .m-rd .i{display:block}
+.m-h{font-size:13px;color:var(--tx2);font-weight:600;margin:20px 0 8px}
+.chips.m-chips{flex-wrap:wrap;overflow:visible;padding:0}.sheet .m-chips .chip:not(.on){background:#F2F2F0}
+.m-in .btn{margin-top:24px}
+.m-top{display:flex;align-items:center;gap:8px;margin:4px 16px 0;min-height:38px}
+.m-top .seg{flex:1;margin:0}
+.m-set{width:38px;height:38px;border-radius:10px;background:#E6E6E3;color:#444;display:grid;place-items:center;margin-left:auto;flex:none}.m-set .i{width:20px;height:20px}
+.pc-top{display:flex;align-items:center;justify-content:space-between}
+.pc-more{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;flex:none}.pc-more .i{width:20px;height:20px}
+.pc-why{margin-top:12px;padding-top:10px;border-top:.5px solid rgba(255,255,255,.35);font-size:13px;line-height:1.35}
+.pc-why b{display:block;font-size:12px;font-weight:600;opacity:.75;margin-bottom:1px}
+.sheet .seg{margin:0}
+.sh-links.m-sh{margin:16px 0 4px}
+.btn.soft.m-del{margin-top:22px;color:var(--red)}
+.lost-ic.m-red{color:var(--red);background:#FDE7E5}
+.m-btns{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.btn.m-redb{background:var(--red);color:#fff}
 .tbl{position:relative;width:250px;height:250px;margin:24px auto 0}
 .tbl .table{position:absolute;inset:64px;border-radius:50%;background:#EFE8DB;box-shadow:inset 0 0 0 1px #E2D8C6}
 .seat{position:absolute;width:58px;height:58px;border-radius:50%;border:2px dashed #CDCDCD;display:grid;place-items:center;font-weight:600;color:#fff;font-size:18px}
@@ -668,7 +692,7 @@ const MP={
  lessons:{name:'Lessons',icon:'book',color:'#2A2F34',leg:'replaces Pronote'},
  food:{name:'Food',icon:'food',color:'#E85555',leg:'replaces H-FARM app food orders'},
  scooter:{name:'Scooter',icon:'scooter',color:'#0FAFB8',leg:'replaces Bit'},
- match:{name:'Match',icon:'flame',color:'#B279EA',leg:'Tinder-style, campus only'},
+ match:{name:'Match',icon:'flame',color:'#B279EA',leg:'opt-in · meet people, date 18+'},
  parking:{name:'Parking',icon:'parking',color:'#6F84D2',leg:'new · live free spots'},
  timetable:{name:'Timetable',icon:'cal',color:'#8DB81B',leg:'replaces the schedule app'},
  events:{name:'Events',icon:'star',color:'#27A862',leg:'new · campus events'},
@@ -691,6 +715,7 @@ const S={tab:'campus',balance:23.40,tx:[{t:'Top up',s:'Yesterday',a:20},{t:'Food
  ride:null,rideDone:null,sel:'A27',pos:{A27:.05,B12:.33,C04:.6,D19:.93},ins:true,
  mode:'meet',deck:{meet:0,date:0},table:null,going:{},day:TODAY,notifyP2:false,park:{P1:14,P4:52},liked:{},
  grades:{},parcHist:false,
+ mt:{on:false,date:false,paused:false,vis:'college',comms:['College','Startup Center','H-FARM team'],ints:['Fintech','AI','Padel'],gone:[]},
  farm:{status:'loading',bal:FARM.snap.balance,pay:FARM.snap.pay,local:[],sent:0,to:'kenji',amt:5,frozen:false,at:0,busy:false}};
 
 const CHATS={
@@ -734,15 +759,15 @@ const GRADES=[{c:'Consumer Insight',a:'Mid-term quiz',v:72},{c:'Ethics and Susta
 const PARCELS=[['Thu 26 Nov','12:40'],['Mon 16 Nov','17:05'],['Wed 4 Nov','13:20']];
 const PEOPLE={
  meet:[
-  {n:'Irene',r:'Startup Center · UX designer',t:['Fintech','Figma','Climbing'],c:['#B794F4','#F6AD55'],likes:true},
-  {n:'Tommaso',r:'College · Business Creation, year 2',t:['Pitching','Padel','Looking for a co-founder'],c:['#F6AD55','#F56565']},
-  {n:'Elena',r:'H-FARM team · Innovation',t:['Retail','AI','Running'],c:['#4FD1C5','#3182CE']},
-  {n:'Kenji',r:'College · Exchange student',t:['Data science','Photography'],c:['#63B3ED','#9F7AEA'],likes:true}],
+  {n:'Irene',r:'Startup Center · UX designer',t:['Fintech','Figma','Climbing'],c:['#B794F4','#F6AD55'],likes:true,l:'13:00'},
+  {n:'Tommaso',r:'College · Business Creation, year 2',t:['Pitching','Padel','Looking for a co-founder'],c:['#F6AD55','#F56565'],l:'13:00'},
+  {n:'Elena',r:'H-FARM team · Innovation',t:['Retail','AI','Running'],c:['#4FD1C5','#3182CE'],l:'12:30'},
+  {n:'Kenji',r:'College · Exchange student',t:['Data science','Photography'],c:['#63B3ED','#9F7AEA'],likes:true,l:'13:00'}],
  date:[
-  {n:'Giulia',r:'College · Digital Management',t:['Vinyl','Venice','Sushi'],c:['#F687B3','#F6AD55'],likes:true},
-  {n:'Andrea',r:'Startup Center · Developer',t:['Climbing','Synths'],c:['#68D391','#319795']},
-  {n:'Chiara',r:'College · Design, year 3',t:['Film photography','Tennis'],c:['#FC8181','#B794F4'],likes:true},
-  {n:'Leo',r:'H-FARM team · Events',t:['Cooking','Jazz'],c:['#7F9CF5','#4FD1C5']}]
+  {n:'Giulia',r:'College · Digital Management',t:['Vinyl','Venice','Sushi'],c:['#F687B3','#F6AD55'],likes:true,l:'13:00'},
+  {n:'Andrea',r:'Startup Center · Developer',t:['Climbing','Synths'],c:['#68D391','#319795'],l:'12:30'},
+  {n:'Chiara',r:'College · Design, year 3',t:['Film photography','Tennis'],c:['#FC8181','#B794F4'],likes:true,l:'13:00'},
+  {n:'Leo',r:'H-FARM team · Events',t:['Cooking','Jazz'],c:['#7F9CF5','#4FD1C5'],l:'13:30'}]
 };
 const TABLE=[['Mattia','College'],['Irene','Startup Center'],['Elena','H-FARM team'],['Kenji','College']];
 const WEEK=[['Mon',7],['Tue',8],['Wed',9],['Thu',10],['Fri',11]];
@@ -900,11 +925,47 @@ function lunchHtml(){
   if(S.table==='done')return `<div class="tbl"><div class="table"></div>${seatHtml(4)}</div><div class="lunch-t">Table 6 · tomorrow 13:00</div><div class="lunch-s">Bistrot · 3 communities</div>
    <div class="card" style="padding:4px 0">${TABLE.map(([n,c])=>`<div class="member">${avP(n)}<b>${n==='Mattia'?'You':n}</b><span class="tag">${c}</span></div>`).join('')}</div><div class="pad"><button class="btn green" data-act="tableChat">${I('chat')}Open group chat</button></div>`;
   return `<div class="tbl" id="tbl"><div class="table"></div>${seatHtml(S.table==='finding'?1:0)}</div><div class="lunch-t">Tomorrow's lunch table</div><div class="lunch-s">${S.table==='finding'?'Matching people from other communities…':'13:00 · 4 seats · people you don\'t know yet'}</div><div class="pad"><button class="btn green" data-act="joinTable" ${S.table?'disabled style="opacity:.5"':''}>Join</button></div>`}
+/* Match: opt-in, no AI profiling. Suggestions follow three visible rules: another community, the same lunch hour, a shared interest */
+Object.assign(ic,{/* lucide (ISC) */
+ mset:'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',
+ mflag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>',
+ mban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+ mtrash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'});
+const MATCH_COMMS=['College','Startup Center','H-FARM team'],MATCH_INTS=['Fintech','AI','Padel','Climbing','Photography','Running','Cooking','Jazz'];
+const MATCH_ME={comm:'College',lunch:'13:00'};/* community from the Campus Pass, free lunch hour from the timetable */
+const MATCH0=JSON.stringify(S.mt);/* defaults, restored when you delete your Match data */
+const matchComm=p=>p.r.split(' · ')[0];
+const matchList=()=>PEOPLE[S.mode].filter(p=>!S.mt.gone.includes(p.n)&&S.mt.comms.includes(matchComm(p)));
+function matchWhy(p){const w=[],sh=p.t.filter(t=>S.mt.ints.some(x=>t.toLowerCase().split(' ').includes(x.toLowerCase())));
+ if(matchComm(p)!==MATCH_ME.comm)w.push('Different community');
+ if(p.l===MATCH_ME.lunch)w.push(`Lunch at ${p.l} too`);
+ if(sh.length)w.push('Both like '+sh.join(', '));return w.join(' · ')}
+const matchChips=(all,on,act)=>`<div class="chips m-chips">${all.map(x=>`<button class="chip ${on.includes(x)?'on':''}" data-act="${act}" data-v="${x}">${x}</button>`).join('')}</div>`;
+function matchOptIn(){const o=(k,icon,l,s)=>`<div class="row ${S.mt.date===(k==='date')?'on':''}" data-act="matchPick" data-v="${k}"><span class="ri" style="--c:#B279EA">${I(icon)}</span><span class="rm">${l}<small>${s}</small></span><span class="m-rd">${I('check')}</span></div>`;
+ return `<div class="m-in"><div class="m-ic">${I('flame')}</div><div class="m-t">Meet people across the campus</div><div class="m-s">Match is off until you turn it on.</div>
+ <div class="card m-opt">${o('meet','users','Meet','Friends, lunch, co-founders')}${o('date','heart','Meet and Date','18+ · checked by your Campus Pass')}</div>
+ <div class="m-h">Your interests</div>${matchChips(MATCH_INTS,S.mt.ints,'matchInt')}
+ <button class="btn green" data-act="matchOn">Turn on Match</button><div class="hint">Simple rules, no AI profiling. Pause or delete anytime.</div></div>`}
+function matchSetHtml(){const m=S.mt,sw=(act,l,s,on)=>`<div class="row" data-act="${act}"><span class="rm">${l}<small>${s}</small></span><span class="sw ${on?'on':''}"></span></div>`;
+ return `<div class="pay-h">Match settings</div><div class="sh-links m-sh">${sw('matchPause','Pause Match','Nobody sees you',m.paused)}${sw('matchDate','Date','18+ · checked by your Campus Pass',m.date)}</div>
+ <div class="m-h">Who can see you</div><div class="seg">${[['college','College only'],['campus','Whole campus']].map(([k,l])=>`<button class="${m.vis===k?'on':''}" data-act="matchVis" data-v="${k}">${l}</button>`).join('')}</div>
+ <div class="m-h">Show me people from</div>${matchChips(MATCH_COMMS,m.comms,'matchComm')}
+ <div class="m-h">Your interests</div>${matchChips(MATCH_INTS,m.ints,'matchInt')}
+ <button class="btn soft m-del" data-act="matchDel">${I('mtrash')}Delete my Match data</button>`}
+const matchDelHtml=()=>`<div class="lost-ic m-red">${I('mtrash')}</div><div class="lost-t">Delete your Match data?</div><div class="pay-s">Profile, interests and likes are erased.</div><div class="m-btns"><button class="btn m-redb" data-act="matchDelGo">Delete</button><button class="btn soft" data-act="matchSetBack">Cancel</button></div>`;
+const matchMoreHtml=n=>`<div class="pay-h">${n}</div><div class="sh-links m-sh"><div class="row" data-act="matchBlock" data-v="${n}"><span class="ri" style="--c:#808080">${I('mban')}</span><span class="rm">Block<small>You stop seeing each other</small></span></div><div class="row" data-act="matchReport" data-v="${n}"><span class="ri" style="--c:#E5484D">${I('mflag')}</span><span class="rm">Report<small>${n} isn't told</small></span></div></div>`;
+const matchReportHtml=n=>`<div class="pay-h">Report ${n}</div><div class="sh-links m-sh">${['Fake profile','Inappropriate messages','Seems under 18','Something else'].map(r=>`<div class="row" data-act="matchReported" data-v="${n}"><span class="rm">${r}</span>${I('chevR','chev')}</div>`).join('')}</div><div class="hint">A person on the campus team reviews every report.</div>`;
+function matchRe(el){el.querySelector('.body').innerHTML=renderMatch();mountDeck(el)}
+function matchSync(t){const sh=t.closest('.sheet'),el=t.closest('.page');if(sh)shSet(sh,matchSetHtml());matchRe(el)}
+function matchGone(t,msg){const el=t.closest('.page');S.mt.gone.push(t.dataset.v);closeSheet(el);matchRe(el);toast(msg)}
 function renderMatch(){
- const seg=`<div class="seg">${[['meet','Meet'],['date','Date']].map(([k,l])=>`<button class="${S.mode===k?'on':''}" data-act="mode" data-v="${k}">${l}</button>`).join('')}</div>`;
- const list=PEOPLE[S.mode],i=S.deck[S.mode];
- if(i>=list.length)return seg+`<div class="empty">That's everyone for now.<button class="btn ghost" data-act="deckReset">Start over</button></div>`;
- return seg+`<div class="deck">${list.slice(i,i+2).reverse().map((p,k,a)=>`<div class="pcard ${k===a.length-1?'top':''}" style="--c1:${p.c[0]};--c2:${p.c[1]}"><div class="pc-art"><span>${p.n[0]}</span></div><div class="pc-stamp like">LIKE</div><div class="pc-stamp nope">NOPE</div><div class="pc-info"><div class="pc-name">${p.n}</div><div class="pc-role">${p.r}</div><div class="pc-tags">${p.t.map(t=>`<span>${t}</span>`).join('')}</div></div></div>`).join('')}</div>
+ const m=S.mt;if(!m.on)return matchOptIn();
+ if(!m.date)S.mode='meet';
+ const seg=`<div class="m-top">${m.date?`<div class="seg">${[['meet','Meet'],['date','Date']].map(([k,l])=>`<button class="${S.mode===k?'on':''}" data-act="mode" data-v="${k}">${l}</button>`).join('')}</div>`:''}<button class="m-set" data-act="matchSet" aria-label="Match settings">${I('mset')}</button></div>`;
+ if(m.paused)return seg+`<div class="empty">Match is paused. Nobody sees you.<button class="btn ghost" data-act="matchPause">Resume</button></div>`;
+ const list=matchList(),i=S.deck[S.mode];
+ if(i>=list.length)return seg+`<div class="empty">That's everyone for now.<button class="btn ghost" data-act="deckReset">Start over</button><button class="linkbtn" data-act="openLunch">Tomorrow's lunch table</button></div>`;
+ return seg+`<div class="deck">${list.slice(i,i+2).reverse().map((p,k,a)=>{const w=matchWhy(p);return `<div class="pcard ${k===a.length-1?'top':''}" style="--c1:${p.c[0]};--c2:${p.c[1]}"><div class="pc-art"><span>${p.n[0]}</span></div><div class="pc-stamp like">LIKE</div><div class="pc-stamp nope">NOPE</div><div class="pc-info"><div class="pc-top"><div class="pc-name">${p.n}</div><button class="pc-more" data-act="matchMore" data-v="${p.n}" aria-label="Report or block ${p.n}">${I('more')}</button></div><div class="pc-role">${p.r}</div><div class="pc-tags">${p.t.map(t=>`<span>${t}</span>`).join('')}</div>${w?`<div class="pc-why"><b>Why you see this</b>${w}</div>`:''}</div></div>`}).join('')}</div>
  <div class="deck-btns"><button class="db no" data-act="swipe" data-d="-1">${I('x')}</button><button class="db yes" data-act="swipe" data-d="1">${I('heart')}</button></div>`}
 const LOTS=[{id:'P1',n:'P1 · College',cap:180,s:'1 km to College · 3 min by scooter'},{id:'P2',n:'P2 · Main entrance',cap:120,s:'Full since 9:12'},{id:'P3',n:'P3 · Events',cap:90,res:true,s:'Reserved for visitors today'},{id:'P4',n:'P4 · Overflow',cap:150,s:'1.6 km to College · 5 min by scooter'}];
 const lotFree=id=>({P1:S.park.P1,P2:0,P3:0,P4:S.park.P4}[id]);
@@ -1042,11 +1103,11 @@ function startRide(){S.ride={id:S.sel,t0:Date.now(),f0:S.pos[S.sel],ins:S.ins};S
 /* deck */
 let SCALE=1;
 function mountDeck(el){const c=el.querySelector('.pcard.top');if(!c)return;let sx=0,dx=0,dy=0,sy=0,drag=false;
- c.onpointerdown=e=>{drag=true;sx=e.clientX;sy=e.clientY;dx=dy=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+ c.onpointerdown=e=>{if(e.target.closest('button'))return;drag=true;sx=e.clientX;sy=e.clientY;dx=dy=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
  c.onpointermove=e=>{if(!drag)return;dx=(e.clientX-sx)/SCALE;dy=(e.clientY-sy)/SCALE;c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/16}deg)`;c.querySelector('.like').style.opacity=Math.max(0,dx/90);c.querySelector('.nope').style.opacity=Math.max(0,-dx/90)};
  c.onpointerup=c.onpointercancel=()=>{if(!drag)return;drag=false;c.style.transition='';if(Math.abs(dx)>90)fly(el,c,Math.sign(dx));else{c.style.transform='';c.querySelectorAll('.pc-stamp').forEach(s=>s.style.opacity=0)}}}
 function fly(el,c,d){c.style.transition='transform .3s ease';c.style.transform=`translate(${d*520}px,-30px) rotate(${d*28}deg)`;
- setTimeout(()=>{const p=PEOPLE[S.mode][S.deck[S.mode]];S.deck[S.mode]++;refresh('match');if(d>0&&p&&p.likes)matchOv(el,p)},280)}
+ setTimeout(()=>{const p=matchList()[S.deck[S.mode]];S.deck[S.mode]++;refresh('match');if(d>0&&p&&p.likes)matchOv(el,p)},280)}
 function matchOv(el,p){const o=document.createElement('div');o.className='match-ov';
  o.innerHTML=`<div class="mo-t">It's a match</div><div class="mo-avs">${avP('Mattia')}${avP(p.n)}</div><div class="mo-s">You and ${p.n} liked each other.${S.mode==='meet'?'<br>Lunch tomorrow at 13:00?':''}</div><button class="btn white" data-act="sayHi" data-v="${p.n}">Say hi</button><button class="btn clear" data-act="closeOv">Keep swiping</button>`;el.appendChild(o)}
 /* Cash Cow: a meme made in the meme maker goes into a chat */
@@ -1098,6 +1159,22 @@ const ACT={
  mode:t=>{S.mode=t.dataset.v;refresh('match')},
  swipe:t=>{const el=t.closest('.page'),c=el.querySelector('.pcard.top');if(!c)return;const d=+t.dataset.d;c.querySelector(d>0?'.like':'.nope').style.opacity=1;fly(el,c,d)},
  deckReset:()=>{S.deck[S.mode]=0;refresh('match')},
+ matchPick:t=>{S.mt.date=t.dataset.v==='date';matchRe(t.closest('.page'))},
+ matchOn:t=>{if(t.dataset.busy)return;const el=t.closest('.page'),go=()=>{S.mt.on=true;S.mode='meet';matchRe(el)};if(!S.mt.date){go();return}
+  t.dataset.busy=1;t.innerHTML='<span class="spin"></span>';setTimeout(()=>{go();toast('Age checked by Campus Pass','id')},700)},
+ matchSet:t=>sheet(t.closest('.page'),matchSetHtml()),
+ matchSetBack:t=>shSet(t.closest('.sheet'),matchSetHtml()),
+ matchPause:t=>{S.mt.paused=!S.mt.paused;matchSync(t)},
+ matchDate:t=>{S.mt.date=!S.mt.date;if(S.mt.date)toast('Age checked by Campus Pass','id');matchSync(t)},
+ matchVis:t=>{S.mt.vis=t.dataset.v;matchSync(t)},
+ matchComm:t=>{const a=S.mt.comms,v=t.dataset.v;S.mt.comms=a.includes(v)?a.filter(x=>x!==v):[...a,v];matchSync(t)},
+ matchInt:t=>{const a=S.mt.ints,v=t.dataset.v;S.mt.ints=a.includes(v)?a.filter(x=>x!==v):[...a,v];matchSync(t)},
+ matchDel:t=>shSet(t.closest('.sheet'),matchDelHtml()),
+ matchDelGo:t=>{const el=t.closest('.page');S.mt=JSON.parse(MATCH0);S.mode='meet';S.deck={meet:0,date:0};closeSheet(el);matchRe(el);toast('Match data deleted')},
+ matchMore:t=>sheet(t.closest('.page'),matchMoreHtml(t.dataset.v)),
+ matchBlock:t=>matchGone(t,'Blocked'),
+ matchReport:t=>shSet(t.closest('.sheet'),matchReportHtml(t.dataset.v)),
+ matchReported:t=>matchGone(t,'Reported'),
  closeOv:t=>t.closest('.match-ov').remove(),
  memeTo:t=>memeTo(t.dataset.v),
  sayHi:t=>{const n=t.dataset.v,k='p_'+n;t.closest('.match-ov').remove();
