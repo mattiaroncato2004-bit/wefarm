@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="WeFarm">
 <title>WeFarm · every campus app, inside one</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -601,6 +604,7 @@ a.tx{color:inherit;text-decoration:none}
 .si-list .row{cursor:default}
 .body.si-note{padding-top:calc(var(--sb) + 12px)}
 .cell.si-out{justify-content:center;color:var(--tx2);font-weight:500}
+.cell.si-out+.cell.si-out::before{left:0}
 </style>
 </head>
 <body>
@@ -739,7 +743,8 @@ key:'<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M13.5 9.
 package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="M3.29 7 12 12l8.71-5"/><path d="m7.5 4.27 9 5.15"/>',
 eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
 chevD:'<path d="m6 9 6 6 6-6"/>',
-chevU:'<path d="m18 15-6-6-6 6"/>'
+chevU:'<path d="m18 15-6-6-6 6"/>',
+reset:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
 };
 const I=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
 const LOGO='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#E8352B"/><path d="M32 13.5c-10.8 0-19.5 7.4-19.5 16.6 0 5.1 2.7 9.7 7 12.7l-1.4 7.3 8.3-4.2c1.8.5 3.7.7 5.6.7 10.8 0 19.5-7.4 19.5-16.5S42.8 13.5 32 13.5z" fill="#fff"/><path d="M32 40.5V30.5" stroke="#E8352B" stroke-width="2.6" stroke-linecap="round"/><path d="M32 31.5c0-4.3 3.1-7 7.4-7 0 4.3-3.1 7-7.4 7z" fill="#E8352B"/><path d="M32 34c0-3.5-2.6-5.7-6.1-5.7 0 3.5 2.6 5.7 6.1 5.7z" fill="#E8352B"/></svg>';
@@ -794,6 +799,24 @@ const CHATS={
 };
 let ORDER=['class','ops','luca','college'];
 const CARD={food:'Order for the break · pick-up 16:00',parking:'Live parking · P1 has 14 free spots',timetable:'Your week at H-FARM',match:'Join tomorrow\'s lunch table'};
+/* memory on the phone: what the user did is kept in localStorage under one versioned key and restored at boot.
+   Not kept: UI selections, timers, rides in progress, the live FARM balance (it comes from the chain). */
+const MEM='wefarm.state.v1';
+const MEM_KEYS=['balance','tx','cart','order','orderN','att','attTime','randomOk','passIn','passWallet','guests','parcTo','parcFriend','ins','deck','table','going','notifyP2','liked','mt','pk'];
+const MEM_NULL={order:'object',table:'string',parcFriend:'string'};
+function memLoad(){try{
+ Object.keys(localStorage).filter(k=>k.startsWith('wefarm.state.')&&k!==MEM).forEach(k=>localStorage.removeItem(k));
+ const d=JSON.parse(localStorage.getItem(MEM)||'null');if(!d||typeof d.S!=='object'||!d.S)return;
+ const fit=(k,v)=>v===null?k in MEM_NULL:typeof v===(MEM_NULL[k]||typeof S[k])&&Array.isArray(v)===Array.isArray(S[k]);
+ MEM_KEYS.forEach(k=>{if(k in d.S&&fit(k,d.S[k]))S[k]=d.S[k]});
+ if(d.chats&&typeof d.chats==='object')for(const k in d.chats){const c=d.chats[k];if(c&&typeof c.name==='string'&&Array.isArray(c.msgs))CHATS[k]=c}
+ if(Array.isArray(d.chatOrder))ORDER=d.chatOrder.filter(k=>CHATS[k]);
+ }catch(e){try{localStorage.removeItem(MEM)}catch(_){}}
+ /* anything still in progress settles: a check-in starts over, a table still being matched is dropped */
+ if(S.att!=='present')S.att='idle';if(S.table!=='done')S.table=null;if(S.order&&!Array.isArray(S.order.items))S.order=null}
+function memSave(){if(memSave.off)return;try{const s={};MEM_KEYS.forEach(k=>s[k]=S[k]);localStorage.setItem(MEM,JSON.stringify({S:s,chats:CHATS,chatOrder:ORDER}))}catch(e){}}
+function saveSoon(){clearTimeout(saveSoon.h);saveSoon.h=setTimeout(memSave,400)}
+memLoad();document.addEventListener('click',saveSoon);addEventListener('pagehide',memSave);
 
 const MENU={
  'Café':[['Espresso',1.1,'d-coffee'],['Cappuccino',1.5,'d-coffee'],['Croissant',1.3,'d-croissant'],['Muffin',2,'d-cake'],['Cake slice',3,'d-cake-slice'],['Sandwich',4.5,'d-sandwich'],['Orange juice',3,'d-citrus'],['Water',1,'d-glass-water']],
@@ -898,8 +921,8 @@ function tabMe(){
  return `<div class="scroll" style="padding-top:var(--sb)"><div class="me-h" data-open="pass"><img class="av" src="avatar.png" alt=""><div style="flex:1"><div class="me-n">Mattia Roncato</div><div class="me-id">College · Marketing & Global Commerce</div></div>${I('qr')}${I('chevR')}</div>
  <div class="cells"><div class="cell" data-open="wallet" style="--c:#E8352B">${I('wallet','ci2')}<span class="cm">WeFarm Pay</span><span class="cv">${eur(S.balance)}</span>${I('chevR','chev')}</div><div class="cell" data-open="security" style="--c:${MP.security.color}">${I('shield','ci2')}<span class="cm">${SEC.title}</span><span class="cv">${S.farm.frozen?SEC.frozen:SEC.status}</span>${I('chevR','chev')}</div></div>
  <div class="cells"><div class="cell" data-open="pass" style="--c:#E8352B">${I('id','ci2')}<span class="cm">Campus Pass</span>${I('chevR','chev')}</div><div class="cell" data-open="parcels" style="--c:${MP.parcels.color}">${I('package','ci2')}<span class="cm">Parcels</span><span class="cv">1 to collect</span>${I('chevR','chev')}</div><div class="cell" data-open="timetable" style="--c:#8A4FD8">${I('cal','ci2')}<span class="cm">Timetable</span>${I('chevR','chev')}</div><div class="cell" data-open="attendance" style="--c:#2F6FEB">${I('book','ci2')}<span class="cm">Attendance</span><span class="cv">${attPct()}%</span>${I('chevR','chev')}</div></div>
- <div class="cells"><div class="cell si-out" data-act="signOut">Sign out</div></div></div>`}
-function renderTabs(){
+ <div class="cells">${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':'<div class="cell si-out" data-act="install">Install WeFarm</div>'}<div class="cell si-out" data-act="reset">Reset demo</div><div class="cell si-out" data-act="signOut">Sign out</div></div></div>`}
+function renderTabs(){saveSoon();
  for(const t of ['chats','campus','discover','me']){const el=$('#tab-'+t),sc=el.querySelector('.scroll'),st=sc?sc.scrollTop:0;
   el.innerHTML={chats:tabChats,campus:tabCampus,discover:tabDiscover,me:tabMe}[t]();const n=el.querySelector('.scroll');if(n)n.scrollTop=st}
  const unread=ORDER.reduce((s,k)=>s+(CHATS[k].badge||0),0);
@@ -1281,7 +1304,7 @@ function renderPage(el){const id=el.dataset.id,a=el.dataset.arg,P=PAGES[id];clea
  const title=P.title?P.title(a):MP[id].name,right=P.right?P.right(a):(MP[id]&&!P.nocap?`<div class="capsule"><button aria-label="More">${I('more')}</button><i></i><button data-close aria-label="Close">${I('target')}</button></div>`:'');
  el.innerHTML=`<div class="nav ${P.dark?'dark':''}"><div class="nav-l"><button class="nav-btn" data-back aria-label="Back">${I('chevL')}</button></div><div class="nav-t">${title}</div><div class="nav-r">${right}</div></div><div class="body">${P.render(a)}</div>${P.foot?P.foot(a):''}`;
  P.mount&&P.mount(el,a)}
-function refresh(id){stack.filter(e=>!id||e.dataset.id===id).forEach(el=>{const b=el.querySelector('.body'),st=b?b.scrollTop:0;el.querySelectorAll('.sheet,.sheet-bg').length||renderPage(el);const nb=el.querySelector('.body');if(nb&&el.dataset.id!=='chat')nb.scrollTop=st})}
+function refresh(id){saveSoon();stack.filter(e=>!id||e.dataset.id===id).forEach(el=>{const b=el.querySelector('.body'),st=b?b.scrollTop:0;el.querySelectorAll('.sheet,.sheet-bg').length||renderPage(el);const nb=el.querySelector('.body');if(nb&&el.dataset.id!=='chat')nb.scrollTop=st})}
 function chrome(){const top=stack[stack.length-1];$('#screen').classList.toggle('dark',!!(top&&PAGES[top.dataset.id].dark))}
 function open(id,arg=''){if(id==='chat'&&CHATS[arg])CHATS[arg].badge=0;
  const el=document.createElement('div');el.className='page '+(PAGES[id].cls||'');el.dataset.id=id;el.dataset.arg=arg;$('#screen').insertBefore(el,$('.homebar'));
@@ -1388,6 +1411,12 @@ const ACT={
  siAccount:()=>signIn('account'),siBack:()=>signIn('start'),siPasskey:passkey,
  siDone:()=>{store(SI.seen,'1');signedIn()},
  signOut:()=>{store(SI.key,'');closeAll();setTab('campus');signIn()},
+ /* Me: reset the demo for the next person, install the app */
+ reset:()=>sheet($('#screen'),`<div class="lost-ic m-red">${I('reset')}</div><div class="lost-t">Reset the demo?</div><div class="pay-s">Orders, tickets, chats and settings start over.</div><div class="m-btns"><button class="btn m-redb" data-act="resetGo">Reset</button><button class="btn soft" data-act="sheetNo">Cancel</button></div>`),
+ resetGo:()=>{memSave.off=1;try{[localStorage,sessionStorage].forEach(s=>Object.keys(s).filter(k=>k.startsWith('wefarm.')).forEach(k=>s.removeItem(k)))}catch(e){}location.reload()},
+ sheetNo:()=>closeSheet($('#screen')),
+ install:()=>sheet($('#screen'),`<div class="pay-h">${LOGO}Install WeFarm</div><div class="wbox"><div class="row" style="--c:#2A2F34"><span class="ri">${I('phone')}</span><span class="rm">iPhone<small>Share, then Add to Home Screen</small></span></div><div class="row" style="--c:${MP.security.color}"><span class="ri">${I('grid')}</span><span class="rm">Android<small>Menu, then Install app</small></span></div></div>${installEvt?'<button class="btn green" data-act="installGo" style="margin-top:14px">Install</button>':''}`),
+ installGo:()=>{const e=installEvt;installEvt=null;closeSheet($('#screen'));e&&e.prompt()},
  plus:t=>{const p=$('#pop');if(p){p.remove();return}const d=document.createElement('div');d.className='pop';d.id='pop';
   d.innerHTML=`<button data-act="popGo" data-v="scan">${I('scan')}Scan</button><button data-act="popGo" data-v="pass">${I('id')}Campus Pass</button><button data-act="popGo" data-v="wallet">${I('wallet')}Pay</button>`;$('#screen').appendChild(d)},
  popGo:t=>{$('#pop')?.remove();open(t.dataset.v)},
@@ -1517,6 +1546,9 @@ function fit(){const w=$('#wrap'),ph=$('#phone');if(innerWidth<=500){w.style.wid
 $('#clock').textContent=CLOCK;
 addEventListener('resize',fit);fit();renderTabs();farmLoad();
 if(store(SI.key))welcome();else signIn();
+/* installable app: network-first service worker, see sw.js */
+let installEvt=null;addEventListener('beforeinstallprompt',e=>{installEvt=e});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
