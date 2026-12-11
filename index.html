@@ -327,6 +327,19 @@ input{font:inherit;border:0;outline:0}
 .lot-h{display:flex;justify-content:space-between;align-items:baseline}.lot-h b{font-size:16px;font-weight:600}.lot-h span{font-size:15px;font-weight:600}
 .lot-bar{height:6px;border-radius:3px;background:#EEE;margin-top:9px;overflow:hidden}.lot-bar i{display:block;height:100%;border-radius:3px;transition:width .6s}
 .lot-s{font-size:13px;color:var(--tx2);margin-top:6px}
+.pk-map{height:320px;overflow:hidden}.pk-map text{font-size:inherit}
+.pk-map svg.pkz{animation:pkz .45s cubic-bezier(.2,.8,.2,1)}.pk-map svg.pkzo{animation:pkzo .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pkz{from{transform:scale(.45);opacity:.2}to{transform:none;opacity:1}}@keyframes pkzo{from{transform:scale(1.8);opacity:.2}to{transform:none;opacity:1}}
+.ps{transition:fill .6s}.ps.f{fill:var(--g)}.ps.v{fill:var(--amber)}.ps.t{fill:#C4BFB5}.ps.sel{fill:#111}
+.zl .pkf{background:var(--g)}.zl .pkf.v{background:var(--amber)}.zl .pkt{background:#C4BFB5}.zl .pkc{border:1.5px dashed #5B5BD6;background:#E8E8F8}
+.zl .pke{display:grid;place-items:center;background:var(--g)}.zl .pke svg{width:9px;height:9px}
+.zl.pk-r{left:auto;right:12px}
+.pk-back{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:2px;height:28px;padding:0 12px 0 6px;border-radius:14px;background:rgba(255,255,255,.92);font-size:13px;font-weight:600}.pk-back .i{width:16px;height:16px}
+.pk-src{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.92);font-size:12px;font-weight:500;color:#444}
+.pk-osm{position:absolute;right:8px;bottom:6px;font-size:9px;color:#777;background:rgba(255,255,255,.7);padding:1px 4px;border-radius:4px}
+.pk-map+.best{margin-top:12px}.pk-hint{margin:10px 0 12px}
+.lot[data-act]{cursor:pointer}.lot[data-act].on{background:#F6F6F4}.lot[data-act]:first-child{border-radius:16px 16px 0 0}.lot[data-act]:last-child{border-radius:0 0 16px 16px}
+.pk-sh{display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;font-weight:600}.pk-go{margin-top:20px;text-decoration:none}
 .sw{width:50px;height:30px;border-radius:15px;background:#E3E3E3;position:relative;transition:background .2s;flex:none}
 .sw::after{content:'';position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
 .sw.on{background:var(--g)}.sw.on::after{transform:translateX(20px)}
@@ -744,6 +757,7 @@ const S={tab:'campus',balance:23.40,tx:[{t:'Top up · Apple Pay',s:'Yesterday',a
  mode:'meet',deck:{meet:0,date:0},table:null,going:{},day:TODAY,notifyP2:false,park:{P1:14,P4:52},liked:{},
  grades:{},parcHist:false,
  mt:{on:false,date:false,paused:false,vis:'college',comms:['College','Startup Center','H-FARM team'],ints:['Fintech','AI','Padel'],gone:[]},
+ pk:{lot:null,sel:null},
  farm:{status:'loading',bal:FARM.snap.balance,pay:FARM.snap.pay,local:[],sent:0,to:'kenji',amt:5,frozen:false,at:0,busy:false}};
 
 const CHATS={
@@ -1021,13 +1035,93 @@ function renderMatch(){
  if(i>=list.length)return seg+`<div class="empty">That's everyone for now.<button class="btn ghost" data-act="deckReset">Start over</button><button class="linkbtn" data-act="openLunch">Tomorrow's lunch table</button></div>`;
  return seg+`<div class="deck">${list.slice(i,i+2).reverse().map((p,k,a)=>{const w=matchWhy(p);return `<div class="pcard ${k===a.length-1?'top':''}" style="--c1:${p.c[0]};--c2:${p.c[1]}"><div class="pc-art"><span>${p.n[0]}</span></div><div class="pc-stamp like">LIKE</div><div class="pc-stamp nope">NOPE</div><div class="pc-info"><div class="pc-top"><div class="pc-name">${p.n}</div><button class="pc-more" data-act="matchMore" data-v="${p.n}" aria-label="Report or block ${p.n}">${I('more')}</button></div><div class="pc-role">${p.r}</div><div class="pc-tags">${p.t.map(t=>`<span>${t}</span>`).join('')}</div>${w?`<div class="pc-why"><b>Why you see this</b>${w}</div>`:''}</div></div>`}).join('')}</div>
  <div class="deck-btns"><button class="db no" data-act="swipe" data-d="-1">${I('x')}</button><button class="db yes" data-act="swipe" data-d="1">${I('heart')}</button></div>`}
-const LOTS=[{id:'P1',n:'P1 · College',cap:180,s:'1 km to College · 3 min by scooter'},{id:'P2',n:'P2 · Main entrance',cap:120,s:'Full since 9:12'},{id:'P3',n:'P3 · Events',cap:90,res:true,s:'Reserved for visitors today'},{id:'P4',n:'P4 · Overflow',cap:150,s:'1.6 km to College · 5 min by scooter'}];
+/* parking: the real H-FARM car parks seen from above, in metres from 45.5646 N 12.4280 E (y points south).
+   Campus, river, roads, buildings and the P1 / P2-P3 asphalt come from OpenStreetMap (ways 258461152, 1021831747).
+   Traced from aerial imagery: the College, the Donut, the Hill, the round building, the P4 extension and the row angles.
+   EV bays: Open Charge Map (Enel X and Ewiva, Via Adriano Olivetti). Space counts and occupancy are illustrative. */
+const PKG={door:[20,-275],
+ camp:'M-211 149 -74 -94 -203 -155 -32 -462 78 -409 806 -184 756 -112 744 -110 735 -99 738 -85 636 60 428 33 295 26 128 63 98 76 -53 81 -199 139 -211 149Z',
+ water:'M-851 -334 -780 -318 -731 -294 -721 -276 -729 -186 -730 10 -704 108 -679 153 -540 199 -466 239 -279 379 -238 393 -209 389 -194 381 -9 122 19 105 71 98 109 104 163 151 190 201 315 364 345 374 371 370 410 325 460 197 501 122 541 90 564 84 612 89 656 120 675 156 674 274 654 427 661 500 687 551 741 592 777 603 840 607 893 602 858 561 878 549 924 600 957 585 958 568 937 551 930 534 950 521 963 535 967 557 984 573 1052 551 1150 544 1175 544 1234 563 1266 598 1330 743 1435 834 1436 864 1385 853 1376 826 1309 768 1272 701 1236 612 1194 581 1175 575 1044 581 957 621 897 636 790 632 733 615 683 583 644 529 633 502 625 441 646 202 633 155 609 127 572 123 522 151 498 189 425 361 384 419 353 441 337 441 307 418 187 242 150 178 109 142 63 127 27 135 -6 169 -124 331 -155 397 -168 412 -186 424 -235 434 -281 420 -443 293 -583 217 -677 193 -721 155 -765 26 -768 1 -763 -251 -770 -273 -781 -282 -877 -305 -903 -318 -851 -334Z',
+ roads:'M22 398 -206 446 -239 447 -266 442 -305 425 -535 262 -597 228 -1209 90 M-1951 -339 -1877 -257 -1821 -211 -1671 -130 -1597 -108 -1558 -107 -1476 -113 -1342 -158 -1289 -198 -1234 -254 -1116 -325 -1044 -380 -995 -392 -943 -387 -864 -352 -762 -324 -725 -303 -680 -259 -645 -210 -624 -174 -597 -86 -574 -39 -534 12 -481 58 -268 167 -252 169 -238 165 -59 87 -22 83 85 85 258 42 316 36 M811 -183 818 -193 M631 77 666 27 M451 517 570 271 M570 271 555 263 M175 402 137 392 89 387 22 398 M800 -233 144 -436 -506 -713 -645 -778 -681 -802 M800 -233 821 -215 M826 -234 800 -233 M855 -225 845 -237 831 -237 823 -230 821 -215 M846 -205 863 -211 876 -209 M876 -209 855 -225 M823 -212 818 -193 M818 -193 840 -204 M821 -215 834 -204 846 -205 854 -214 855 -225 M666 27 811 -183 M631 77 961 318 M316 36 366 37 601 65 631 77',
+ bld:'M665 59 674 47 693 60 694 57 702 67 696 76 681 65 678 69 665 59Z M3 23 15 29 28 1 17 -5 3 23Z M15 -47 28 -41 -3 22 -16 15 15 -47Z M-6 43 16 48 18 40 29 43 24 63 0 56 -1 61 -10 59 -6 43Z M8 39 14 37 17 40 16 45 13 47 9 46 7 42 4 42 5 38 8 39Z M-32 6 -21 12 -6 -16 -18 -22 -32 6Z M37 -45 23 -17 34 -12 48 -40 37 -45Z M-12 -35 -1 -29 13 -57 2 -63 -12 -35Z M-35 -74 -37 -70 -31 -67 -29 -71 -35 -74Z M-20 -67 -22 -62 -17 -60 -15 -64 -20 -67Z M-17 -56 -20 -50 -15 -48 -12 -54 -17 -56Z M-35 -57 -38 -53 -32 -50 -30 -54 -35 -57Z M-49 -67 -51 -61 -47 -59 -44 -64 -49 -67Z M-28 -47 -31 -41 -27 -39 -24 -45 -28 -47Z M-50 -53 -52 -50 -46 -47 -44 -51 -50 -53Z M-36 -32 -38 -27 -32 -24 -30 -29 -36 -32Z M-48 -40 -51 -34 -47 -31 -44 -37 -48 -40Z M-39 -17 -42 -12 -36 -8 -33 -14 -39 -17Z M-58 -31 -61 -25 -56 -23 -54 -29 -58 -31Z M-59 -19 -61 -14 -55 -11 -53 -16 -59 -19Z M-49 -9 -52 -4 -47 -2 -45 -7 -49 -9Z M-65 28 -67 34 -57 37 -55 31 -65 28Z M209 -328 195 -297 183 -303 197 -334 209 -328Z M334 -277 342 -273 341 -270 344 -269 345 -272 357 -268 347 -247 338 -251 337 -249 343 -244 334 -228 328 -230 326 -226 331 -222 321 -199 300 -208 303 -219 307 -220 309 -223 306 -222 257 -247 256 -245 262 -242 263 -239 253 -216 243 -219 245 -222 238 -225 237 -222 229 -226 240 -250 246 -249 249 -256 243 -260 254 -282 256 -283 264 -280 265 -283 259 -285 258 -288 269 -311 277 -308 276 -305 282 -302 284 -305 292 -299 283 -279 281 -280 278 -273 275 -274 272 -269 275 -269 324 -244 330 -255 325 -258 325 -260 334 -277Z M343 -115 318 -63 352 -47 357 -49 364 -64 362 -66 377 -99 343 -115Z M259 -82 243 -47 262 -38 278 -73 259 -82Z M209 -66 155 -92 136 -53 150 -46 163 -72 203 -53 209 -66Z M187 -24 181 -12 234 14 249 -17 236 -23 227 -4 187 -24Z M460 -97 467 -81 511 -101 504 -117 460 -97Z M457 -126 460 -128 469 -108 466 -106 457 -126Z M71 -29 83 -23 67 7 56 1 71 -29Z M-37 30 -18 35 -20 41 -10 43 -11 48 -40 41 -37 30Z M734 -100 735 -99 743 -109 741 -110 734 -100Z M627 60 625 63 628 65 630 62 627 60Z'};
+const LOTS=[{id:'P1',n:'P1 · College',cap:180,ang:14,d:7,poly:[[-196,124],[-185,129],[-101,95],[-91,72],[-63,-56],[-89,-63]],bx:[-92,162]},
+ {id:'P2',n:'P2 · Main entrance',cap:120,s:'Full since 9:12',ang:15.5,d:9,ev:[575,19],bx:[515,22]},
+ {id:'P3',n:'P3 · Events',cap:90,res:true,s:'Reserved for visitors today',ang:15.5,d:9,ev:[699,-77],bx:[556,-86]},
+ {id:'P4',n:'P4 · Overflow',cap:150,ang:-24,d:5,poly:[[627,-116],[645,-196],[770,-170],[736,-163]],bx:[722,-214]}];
+const EAST=[[551,13],[609,-108],[734,-162],[768,-147],[635,42],[552,19]];
 const lotFree=id=>({P1:S.park.P1,P2:0,P3:0,P4:S.park.P4}[id]);
-function renderParking(){
- return `<div class="best"><div class="best-l">Best right now</div><div class="best-n" id="p1big">${S.park.P1}<span>free at P1</span></div><div class="best-s">3 min by scooter to College</div></div>
- <div class="card">${LOTS.map(l=>{const f=lotFree(l.id),occ=l.res?100:Math.round((1-f/l.cap)*100),col=l.res?'var(--amber)':f===0?'var(--red)':'var(--g)';
-  return `<div class="lot"><div class="lot-h"><b>${l.n}</b><span style="color:${col}" id="lf-${l.id}">${l.res?'Visitors':f===0?'Full':f+' free'}</span></div><div class="lot-bar"><i id="lb-${l.id}" style="width:${occ}%;background:${col}"></i></div><div class="lot-s">${l.s}</div></div>`}).join('')}</div>
- <div class="card row" data-act="notifyP2" style="cursor:pointer"><span class="rm">Tell me when P2 frees up</span><span class="sw ${S.notifyP2?'on':''}"></span></div>`}
+/* rows of spaces that fill a lot polygon: facing rows across an aisle, then a tree strip, as in the aerial photos */
+function pkBands(poly,ang,d){const r=ang*Math.PI/180,U=[Math.cos(r),Math.sin(r)],V=[Math.sin(r),-Math.cos(r)],dot=(p,a)=>p[0]*a[0]+p[1]*a[1];
+ const ts=poly.map(p=>dot(p,V)),tmax=Math.max(...ts),st=d>8?9:4,out=[];
+ const cut=t=>{const us=[];poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length],a=dot(p,V),b=dot(q,V);if(a!==b&&(a-t)*(b-t)<=0)us.push(dot(p,U)+(t-a)/(b-a)*(dot(q,U)-dot(p,U)))});return us.length>1?[Math.min(...us),Math.max(...us)]:null};
+ for(let t=Math.min(...ts)+2;t+d<tmax-1;t+=2*d+7+st)[[t,t+d],[t+d+7,t+2*d+7]].forEach(([a,b],k)=>{if(b>tmax-1)return;const x=cut(a),y=cut(b);if(!x||!y)return;
+  const lo=Math.max(x[0],y[0])+2,hi=Math.min(x[1],y[1])-2;if(hi-lo>8)out.push({t0:a,t1:b,lo,hi,st:k?st:0})});
+ return{U,V,bands:out}}
+let PKL=null;const PKO={};
+function pkLayout(){if(PKL)return PKL;PKL={};
+ const east=pkBands(EAST,15.5,9),tot=east.bands.reduce((s,b)=>s+b.hi-b.lo,0);let acc=0;const P2b=[],P3b=[];
+ east.bands.forEach(b=>{(acc/tot<120/210?P2b:P3b).push(b);acc+=b.hi-b.lo});
+ LOTS.forEach(L=>{const B=L.poly?pkBands(L.poly,L.ang,L.d):{...east,bands:L.id==='P2'?P2b:P3b},bands=B.bands;
+  let w=bands.reduce((s,b)=>s+b.hi-b.lo,0)/L.cap,n;
+  for(;;){n=bands.map(b=>Math.floor((b.hi-b.lo)/w));if(n.reduce((a,c)=>a+c,0)>=L.cap)break;w*=.98}
+  const sp=[];bands.forEach((b,i)=>{const pad=(b.hi-b.lo-n[i]*w)/2;for(let j=0;j<n[i]&&sp.length<L.cap;j++){const u=b.lo+pad+(j+.5)*w,t=(b.t0+b.t1)/2;
+   sp.push({u,t,b:i,x:u*B.U[0]+t*B.V[0],y:u*B.U[1]+t*B.V[1]})}});
+  if(L.id==='P1'){const last=bands.length-2;sp.forEach(s=>s.cov=s.b>=last)}
+  if(L.ev)sp.map((s,i)=>[Math.hypot(s.x-L.ev[0],s.y-L.ev[1]),i]).sort((a,b)=>a[0]-b[0]).slice(0,10).forEach(([,i])=>sp[i].ev=1);
+  const cx=sp.reduce((a,s)=>a+s.x,0)/sp.length,cy=sp.reduce((a,s)=>a+s.y,0)/sp.length;
+  PKL[L.id]={B,bands,w,sp,c:[cx,cy],walk:Math.round(Math.hypot(cx-PKG.door[0],cy-PKG.door[1])*1.15/80),
+   box:[Math.min(...sp.map(s=>s.x)),Math.min(...sp.map(s=>s.y)),Math.max(...sp.map(s=>s.x)),Math.max(...sp.map(s=>s.y))]};
+  /* demo occupancy: a fixed pattern, so every run starts the same; free spaces sit in the far rows */
+  let seed=L.cap*7+3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,free=L.id==='P3'?24:lotFree(L.id);
+  const o=PKO[L.id]=sp.map(()=>1);sp.map((s,i)=>[rnd()+(L.id==='P1'?s.b/bands.length:-s.b/bands.length)*.6,i]).sort((a,b)=>b[0]-a[0]).slice(0,free).forEach(([,i])=>o[i]=0)});
+ return PKL}
+const pkFree=id=>PKO[id].filter(v=>!v).length;
+const pkCls=(L,i)=>'ps '+(PKO[L.id][i]?'t':L.res?'v':'f')+(S.pk.sel===L.id+'-'+i?' sel':'');
+function pkSync(id){const o=PKO[id],want=lotFree(id);let f=pkFree(id);const el=stack.find(e=>e.dataset.id==='parking'),L=LOTS.find(l=>l.id===id);
+ while(f!==want){const pick=o.map((v,i)=>[v,i]).filter(([v,i])=>(f>want?!v:v)&&S.pk.sel!==id+'-'+i);if(!pick.length)break;const i=pick[Math.floor(Math.random()*pick.length)][1];o[i]=f>want?1:0;f+=f>want?-1:1;
+  const r=el&&el.querySelector(`#ps-${id}-${i}`);if(r)r.setAttribute('class',pkCls(L,i))}}
+function pkBest(){const G=pkLayout();return LOTS.filter(l=>!l.res&&lotFree(l.id)>0).sort((a,b)=>G[a.id].walk-G[b.id].walk)[0]}
+const pkSub=L=>{const G=pkLayout()[L.id];if(L.s)return L.s;if(L.id==='P1')return `${G.sp.filter((s,i)=>s.cov&&!PKO.P1[i]).length} covered free · ${G.walk} min walk`;return `${G.walk} min walk to College`};
+let pkAnim=null;
+function pkMap(){const G=pkLayout(),z=S.pk.lot,best=pkBest();let vb=[-235,-520,1040,853];
+ /* zoom: fit the lot between the top chips (48 px) and the bottom chip (36 px) of the 390 x 320 map */
+ if(z){const b=G[z].box,cw=b[2]-b[0]+16,ch=b[3]-b[1]+16,h=Math.max(ch*320/236,cw*320/390),w=h*390/320;vb=[(b[0]+b[2]-w)/2,(b[1]+b[3]-ch)/2-(48+(236-ch*320/h)/2)/320*h,w,h]}
+ const k=vb[2]/390,ns='vector-effect="non-scaling-stroke"';
+ const lots=LOTS.map(L=>{const g=G[L.id],B=g.B,a=L.ang;
+  const strips=g.bands.filter(b=>b.st).map(b=>`<rect x="${b.lo}" y="${-(b.t1+b.st-1)}" width="${b.hi-b.lo}" height="${b.st-2}" rx="${Math.min(3,b.st/2)}" fill="#C9DDB4"/>`).join('');
+  const cov=L.id==='P1'?(()=>{const bs=g.bands.slice(-2),t0=Math.min(...bs.map(b=>b.t0)),t1=Math.max(...bs.map(b=>b.t1)),lo=Math.min(...bs.map(b=>b.lo)),hi=Math.max(...bs.map(b=>b.hi));
+   return `<rect x="${lo-1.5}" y="${-(t1+1.5)}" width="${hi-lo+3}" height="${t1-t0+3}" rx="2" fill="#5B5BD6" fill-opacity=".1" stroke="#5B5BD6" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="${z?'4 3':'0'}" ${ns}/>`})():'';
+  const sps=g.sp.map((s,i)=>{const bd=g.bands[s.b];return `<rect class="${pkCls(L,i)}" id="ps-${L.id}-${i}" x="${(s.u-g.w/2+Math.max(.25,g.w*.1)).toFixed(1)}" y="${(-bd.t1+.4).toFixed(1)}" width="${(g.w-Math.max(.5,g.w*.2)).toFixed(1)}" height="${(bd.t1-bd.t0-.8).toFixed(1)}" rx=".8"/>`+
+   (z&&s.ev?`<path d="M${(s.u+.6).toFixed(1)} ${(-s.t-2.6).toFixed(1)}l-2.2 3h1.8l-.6 2.4 2.2-3h-1.8z" fill="#fff"/>`:'')}).join('');
+  return `<g data-act="${z?'pkTap':'pkLot'}" data-v="${L.id}" style="cursor:pointer">${L.poly?`<path d="M${L.poly.join('L')}Z" fill="#E9E6DF" stroke="#D9D5CC" stroke-width="1" ${ns}/>`:''}<g transform="rotate(${a})">${strips}${sps}${cov}</g></g>`}).join('');
+ const badge=L=>{const b=best&&best.id===L.id,g=G[L.id],[x,y]=z?[g.c[0],g.c[1]]:L.bx;if(z===L.id)return '';
+  const t=b?`${L.id} · <tspan id="pb-${L.id}">${lotFree(L.id)}</tspan> free`:L.id,w=b?84:30;
+  return `<g transform="translate(${x} ${y}) scale(${k})" data-act="pkLot" data-v="${L.id}" style="cursor:pointer">${b?`<circle class="pulse" r="20" fill="#5B5BD6" opacity=".3"/>`:''}<rect x="${-w/2}" y="-13" width="${w}" height="26" rx="8" fill="#5B5BD6"/><text y="4.5" text-anchor="middle" style="fill:#fff;font-weight:600;font-size:13px">${t}</text></g>`};
+ const route=!z&&best?`<path d="M${best.id==='P1'?'-78 -66 -42 -160':'560 -28 267 -102 -36 -235'} ${PKG.door.join(' ')}" fill="none" stroke="#5B5BD6" stroke-width="2.2" stroke-dasharray="${5*k} ${4*k}" stroke-linecap="round" ${ns}/>`:'';
+ const L=z&&LOTS.find(l=>l.id===z),leg=`<span><i class="pkf ${L&&L.res?'v':''}"></i>${L&&L.res?'Visitors':'Free'}</span><span><i class="pkt"></i>Taken</span>${!z?'<span><i class="pkf v"></i>Visitors</span>':z==='P1'?'<span><i class="pkc"></i>Covered</span>':L.ev?'<span><i class="pke"><svg viewBox="0 0 10 10"><path d="M6 .5 1.8 5.6h2.8L3.8 9.5 8.2 4.3H5.4z" fill="#fff"/></svg></i>EV</span>':''}`;
+ const org=z?`${((G[z].c[0]+235)/1040*100).toFixed(1)}% ${((G[z].c[1]+520)/853*100).toFixed(1)}%`:'50% 50%';
+ return `<div class="map pk-map"><svg viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid slice" class="${pkAnim||''}" style="transform-origin:${org}">
+ <rect x="-600" y="-900" width="2200" height="1800" fill="#D8E6CA"/>
+ <g stroke="#C9DAB6" stroke-width="3">${Array.from({length:30},(_,i)=>`<path d="M${-700+i*70} 700L${-400+i*70} -900"/>`).join('')}</g>
+ <path d="${PKG.camp}" fill="#E5EDDB"/><path d="${PKG.water}" fill="#C3DAE8"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${PKG.roads}" stroke="#D6D2C8" stroke-width="12"/><path d="${PKG.roads}" stroke="#fff" stroke-width="9"/>
+ <path d="M577 -27 267 -102 -36 -235 20 -275M-78 -66 -42 -160 20 -275" stroke="#F4F2EC" stroke-width="5"/></g>
+ <g fill="#fff" stroke="#D9D5CC" stroke-width="1" ${ns}><path d="${PKG.bld}"/><circle cx="-95" cy="-165" r="34"/><circle cx="-95" cy="-165" r="19" fill="#E5EDDB"/><circle cx="548" cy="-176" r="42"/>
+ <rect x="-60" y="-25" width="120" height="50" rx="6" transform="translate(-13 -137) rotate(18)"/><rect x="-62" y="-13" width="125" height="26" rx="6" transform="translate(193 -177) rotate(14)"/>
+ <g transform="translate(8 -339) rotate(18)"><rect x="-62" y="-62" width="124" height="124" rx="8"/><rect x="-26" y="-26" width="52" height="52" rx="4" fill="#E5EDDB"/></g></g>
+ <text x="${8+80+6*k}" y="${-339+4*k}" style="font-size:${12*k}px">College</text>
+ ${lots}${route}${LOTS.map(badge).join('')}
+ </svg>${z?`<button class="pk-back" data-act="pkAll">${I('chevL')}All lots</button>`:''}<div class="zl ${z?'pk-r':''}">${leg}</div>
+ <div class="pk-src"><i class="live"></i>Space sensors · live</div><div class="pk-osm">© OpenStreetMap contributors</div></div>`}
+function renderParking(){const z=S.pk.lot,best=pkBest(),G=pkLayout(),m=pkMap();pkAnim=null;
+ return m+(z?'<div class="hint pk-hint">Tap a free space</div>':`<div class="best"><div class="best-l">Best right now</div><div class="best-n" id="p1big">${lotFree(best.id)}<span>free at ${best.id}</span></div><div class="best-s">${G[best.id].walk} min walk to College</div></div>`)+`
+ <div class="card">${LOTS.map(l=>{const f=lotFree(l.id),col=l.res?'var(--amber)':f===0?'var(--red)':'var(--g)';
+  return `<div class="lot ${z===l.id?'on':''}" data-act="pkLot" data-v="${l.id}"><div class="lot-h"><b>${l.n}</b><span style="color:${col}" id="lf-${l.id}">${l.res?'Visitors':f===0?'Full':f+' free'}</span></div><div class="lot-s" id="ls-${l.id}">${pkSub(l)}</div></div>`}).join('')}</div>
+ <div class="card row" data-act="notifyP2" style="cursor:pointer"><span class="rm">Tell me when P2 frees up</span><span class="sw ${S.notifyP2?'on':''}"></span></div><div style="height:24px"></div>`}
+function pkSheet(el,id,i){const L=LOTS.find(l=>l.id===id),s=pkLayout()[id].sp[i],k=111320*Math.cos(45.5646*Math.PI/180);
+ const lat=(45.5646-s.y/111320).toFixed(6),lon=(12.4280+s.x/k).toFixed(6);
+ sheet(el,`<div class="pk-sh"><b>${id} · Space ${i+1}</b><span class="pill ok">Free</span></div><div class="pay-s">${[s.cov&&'Covered',s.ev&&'EV charger',pkLayout()[id].walk+' min walk to College'].filter(Boolean).join(' · ')}</div>
+ <a class="btn green pk-go" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving" target="_blank" rel="noopener">${I('pin')}Take me there</a>`)}
 function renderTimetable(){
  const list=TT[S.day];
  return `<div class="week">${WEEK.map(([d,n],i)=>`<button class="${i===S.day?'on':''}" data-act="day" data-v="${i}">${d}<b>${n}</b></button>`).join('')}</div>
@@ -1152,8 +1246,8 @@ const PAGES={
  scooter:{render:renderScooter,mount:mountScooter},
  match:{render:renderMatch,mount:mountDeck},
  parking:{render:renderParking,mount:el=>every(el,3500,()=>{S.park.P1=Math.max(8,Math.min(18,S.park.P1+(Math.random()<.5?-1:1)));S.park.P4=Math.max(40,Math.min(60,S.park.P4+(Math.random()<.5?-1:1)));
-  const s=(id,v)=>{const n=el.querySelector('#lf-'+id);if(n)n.textContent=v+' free';const b=el.querySelector('#lb-'+id);if(b)b.style.width=Math.round((1-v/LOTS.find(l=>l.id===id).cap)*100)+'%'};s('P1',S.park.P1);s('P4',S.park.P4);
-  const big=el.querySelector('#p1big');if(big)big.firstChild.textContent=S.park.P1})},
+  ['P1','P4'].forEach(id=>{pkSync(id);const L=LOTS.find(l=>l.id===id),n=el.querySelector('#lf-'+id);if(n)n.textContent=S.park[id]+' free';const sb=el.querySelector('#ls-'+id);if(sb)sb.textContent=pkSub(L);const pb=el.querySelector('#pb-'+id);if(pb)pb.textContent=S.park[id]});
+  const big=el.querySelector('#p1big');if(big)big.firstChild.textContent=lotFree(pkBest().id)})},
  timetable:{render:renderTimetable},
  events:{render:renderEvents},
  wallet:{title:()=>'WeFarm Pay',nocap:true,render:renderWallet,mount:()=>farmLoad()},
@@ -1279,6 +1373,16 @@ const ACT={
   setTimeout(()=>{S.table='done';if(!CHATS.lunch){CHATS.lunch={name:'Lunch · Table 6',group:['Mattia','Irene','Elena','Kenji'],time:'now',badge:1,msgs:[{f:'sys',text:'WeFarm made this table for tomorrow: 4 people, 3 communities'},{f:'l',who:'Irene',text:'Hi all! I work on a fintech startup in the Startup Center'},{f:'l',who:'Elena',text:'Innovation team here. See you tomorrow at 13:00'}],reply:'see you there'};ORDER.unshift('lunch')}refresh('food');renderTabs()},2900)},
  tableChat:()=>open('chat','lunch'),
  notifyP2:()=>{S.notifyP2=!S.notifyP2;refresh('parking');if(S.notifyP2)toast('We\'ll tell you','check')},
+ pkLot:t=>{const v=t.dataset.v;if(S.pk.lot===v)return;pkAnim='pkz';S.pk.lot=v;S.pk.sel=null;refresh('parking')},
+ pkAll:()=>{pkAnim='pkzo';S.pk.lot=null;S.pk.sel=null;refresh('parking')},
+ pkTap:(t,e)=>{const svg=t.ownerSVGElement||t.closest('svg'),m=svg.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m),G=pkLayout();
+  let hit=null;LOTS.forEach(L=>G[L.id].sp.forEach((s,i)=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(!hit||d<hit.d)hit={L,i,d}}));
+  if(!hit||hit.d>40)return;const{L}=hit;if(L.id!==S.pk.lot){ACT.pkLot({dataset:{v:L.id}});return}
+  if(L.res){toast('Visitors only today','x');return}
+  const free=G[L.id].sp.map((s,i)=>[Math.hypot(s.x-p.x,s.y-p.y),i]).filter(([,i])=>!PKO[L.id][i]).sort((a,b)=>a[0]-b[0])[0];
+  if(!free){toast(L.id+' is full','x');return}
+  const prev=S.pk.sel;S.pk.sel=L.id+'-'+free[1];const pg=t.closest('.page');
+  if(prev){const r=pg.querySelector('#ps-'+prev);if(r)r.classList.remove('sel')}pg.querySelector('#ps-'+S.pk.sel).classList.add('sel');pkSheet(pg,L.id,free[1])},
  day:t=>{S.day=+t.dataset.v;refresh('timetable')},
  going:t=>{const el=t.closest('.page'),i=t.dataset.v;if(!S.going[i]){S.going[i]=true;refresh('events')}sheetR(el,evHtml(i))},
  evOpen:t=>sheetR(t.closest('.page'),evHtml(t.dataset.v)),
