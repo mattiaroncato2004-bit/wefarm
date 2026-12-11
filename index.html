@@ -404,6 +404,11 @@ input{font:inherit;border:0;outline:0}
 .scan-demo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:auto;padding:0 20px calc(26px + var(--hb))}
 .scan-demo button{height:38px;padding:0 16px;border-radius:19px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;display:flex;align-items:center;gap:6px}
 .scan-demo .i{width:17px;height:17px}
+.scan-sim{flex-basis:100%;text-align:center;font-size:13px;color:rgba(255,255,255,.45);margin:18px 0 2px}
+.vf video.cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.vf.live video.cam{opacity:1}
+.scanp .sheet{color:var(--tx)}
+.scantxt{margin:16px 0 18px;padding:12px 14px;background:#F2F2F0;border-radius:12px;font-size:15px;line-height:1.4;overflow-wrap:anywhere;max-height:160px;overflow:auto}
+.leg-x{display:flex;gap:16px;margin-top:18px;font-size:13px}.leg-x a{color:#999;text-decoration:none}.leg-x a:hover{color:#111}
 /* chrome */
 .pop{position:absolute;top:calc(var(--sb) + 40px);right:10px;z-index:45;background:#4C4C4C;border-radius:8px;padding:2px 0;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:fade .15s}
 .pop::before{content:'';position:absolute;top:-6px;right:18px;border:6px solid transparent;border-top:0;border-bottom-color:#4C4C4C}
@@ -610,7 +615,8 @@ a.tx{color:inherit;text-decoration:none}
   </div></div></div>
   <aside class="side legend" id="legend"></aside>
 </main>
-
+<script src="vendor/qrcode.js"></script>
+<script src="wfqr.js"></script>
 <script>
 /* ===== Security page copy: edit the words here ===== */
 const SEC={
@@ -825,12 +831,6 @@ const POSTS=[
  {n:'Irene',t:'Demo night tonight, come by the Startup Center at 18:30.',imgs:[],time:'2 h ago',likes:9}];
 
 /* helpers */
-function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function qr(seed,n=25,logo=true){const r=rng(seed);let d='';const c=n/2;
- const inF=(x,y)=>(x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8),inL=(x,y)=>logo&&Math.abs(x+.5-c)<3.6&&Math.abs(y+.5-c)<3.6;
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(inF(x,y)||inL(x,y))continue;if(r()<.48)d+=`M${x} ${y}h1v1h-1z`}
- const f=(x,y)=>`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;
- return `<svg viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges"><path fill="#111" fill-rule="evenodd" d="${f(0,0)}${f(n-7,0)}${f(0,n-7)}"/><path fill="#111" d="${d}"/>${logo?`<g transform="translate(${c-3} ${c-3})" shape-rendering="auto"><rect width="6" height="6" rx="1.3" fill="#E8352B"/><path d="M3 4.6V3M3 3.2c0-.9.6-1.4 1.4-1.4 0 .9-.6 1.4-1.4 1.4z" stroke="#fff" stroke-width=".55" fill="#fff" stroke-linecap="round"/></g>`:''}</svg>`}
 const avP=(n,cls='')=>n==='Mattia'?`<img class="av ${cls}" src="avatar.png" alt="Mattia">`:`<div class="av ${cls}" style="background:${COL[n]||'#999'}">${n[0]}</div>`;
 function avChat(c){
  if(c.group)return `<div class="avg">${c.group.slice(0,4).map(n=>`<span style="background:${COL[n]}">${n[0]}</span>`).join('')}</div>`;
@@ -899,7 +899,7 @@ function renderChat(a){const c=CHATS[a];
   const body=m.img?`<img class="mimg ${m.fmt}" src="${m.img}" alt="Cash Cow meme: ${esc(m.cap||'')}">`:m.card?`<div class="mpcard" data-open="${m.card==='match'?'match':m.card}"><div class="mpc-h"><span class="dot" style="background:${MP[m.card].color}">${I(MP[m.card].icon)}</span>${MP[m.card].name}</div><div class="mpc-t">${CARD[m.card]}</div><div class="mpc-img" style="--c:${MP[m.card].color}">${I(MP[m.card].icon)}</div><div class="mpc-f">${LOGO}Mini Program</div></div>`:`<div class="bub">${esc(m.text)}</div>`;
   return `<div class="msg ${r?'r':'l'}">${av}<div class="msg-c">${!r&&c.group&&m.who?`<div class="who">${m.who}</div>`:''}${body}</div></div>`}).join('')}</div>`}
 function renderPass(){return `<div class="pass"><div class="pass-h"><img class="av" src="avatar.png" alt=""><div><div class="pass-n">Mattia Roncato</div><div class="pass-r">College · Marketing & Global Commerce</div></div></div>
- <div class="qrbox" id="passqr">${qr(Math.floor(Date.now()/15000))}</div><div class="qbar"><span id="qbar"></span></div>
+ <div class="qrbox" id="passqr">${qr('PASS',WF.ME)}</div><div class="qbar"><span id="qbar"></span></div>
  <div class="pass-st">${I('check')}Checked in · Main gate · ${S.passIn}</div></div><div class="hint">Show it at the gate. It refreshes every 15 s.</div>
  <div class="card" style="margin-top:20px"><div class="row" data-act="guestNew" style="--c:${MP.pass.color}"><span class="ri">${I('user2')}</span><span class="rm">Invite a guest<small>Day pass for a visitor</small></span>${I('chevR','chev')}</div>
  <div class="row" data-act="passWallet" style="--c:#2A2F34"><span class="ri">${I('wallet')}</span><span class="rm">${S.passWallet?'In your Wallet':'Add to Wallet'}<small>Tap your phone at the gates</small></span>${S.passWallet?I('check','ok-ic'):I('chevR','chev')}</div></div>
@@ -914,14 +914,15 @@ const gSeed=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,11);
 function guestHtml(){return `<div class="pay-h">Invite a guest</div><input class="gname" value="Luca" maxlength="24" placeholder="Guest name" aria-label="Guest name" autocomplete="off">
  <div class="chips gdays">${GDAYS.map(d=>`<button class="chip ${d===S.gDay?'on':''}" data-act="gDay" data-v="${d}">${d}</button>`).join('')}</div>
  <button class="btn green" data-act="guestGo" style="margin-top:22px">Create day pass</button>`}
-function guestPassHtml(i){const g=S.guests[i];return `<div class="pay-h">Day pass</div><div class="shq">${qr(gSeed(g.n+g.d))}</div><div class="shn">${g.n}</div><div class="pay-s">${g.d} · Main gate · 8:00 – 20:00</div>
+function guestPassHtml(i){const g=S.guests[i];return `<div class="pay-h">Day pass</div><div class="shq">${qr('GUEST',(gSeed(g.n+g.d)>>>0).toString(36).toUpperCase())}</div><div class="shn">${g.n}</div><div class="pay-s">${g.d} · Main gate · 8:00 – 20:00</div>
  <div class="gpark">${I('parking')}Visitors park in the visitors' lot</div><button class="btn green" data-act="guestSend" data-v="${i}">${I('send')}Send to ${g.n}</button>`}
 function lessonHead(){return `<div class="card lcard" style="margin-top:6px"><div class="tile-ic" style="--c:${MP.lessons.color}">${I('book')}</div><div><div class="lc-t">${NOW.course}</div><div class="lc-s">${NOW.time} · Room ${NOW.room}</div></div></div>`}
 const chk=`<span class="chk">${I('check','i-ok')}${I('x','i-no')}</span>`;
 function renderLessons(){return lessonHead()+lessonCheck()+lessonMore()}
 function lessonCheck(){const R=NOW.room;
  if(S.att==='idle')return `<div class="scan-cta"><button class="bigscan" data-act="attScan">${I('scan')}</button><div class="cta-l">Scan the class code</div><div class="cta-s">The code on the screen changes every 10 s</div></div><button class="linkbtn" data-act="attAway">Try it from outside the room</button>`;
- if(S.att==='scanning')return `<div class="vf"><div class="vf-qr">${qr(Date.now()%9999,21,false)}</div><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div>
+ if(S.att==='camera')return `<div class="vf"><video class="cam" playsinline muted></video><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div><button class="linkbtn" data-act="attSim">Simulate</button>`;
+ if(S.att==='scanning')return `<div class="vf"><div class="vf-qr">${qr('CLASS',NOW.room,false)}</div><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div>
   <ul class="checks"><li class="wait" data-chk="1">${chk}Class code<em>valid · 7 s left</em></li><li class="wait" data-chk="2">${chk}Room beacon<em>${S.attAway?'not found':R}</em></li></ul>`;
  if(S.att==='refused')return `<div class="result bad"><div class="res-ic">${I('x')}</div><div class="res-t">Not in ${R}</div><div class="res-s">Check-in works only inside the room</div></div><div class="pad" style="margin-top:30px"><button class="btn ghost" data-act="attReset">Try again</button></div>`;
  return `<div class="result"><div class="res-ic">${I('check')}</div><div class="res-t">Present</div><div class="res-s">${S.attTime} · Room ${R}</div><button class="lk quiet" data-open="attendance">Attendance ${attPct()}%${I('chevR')}</button></div>
@@ -939,7 +940,7 @@ function renderAttendance(){const plan=ATT.reduce((s,x)=>s+x.plan,0),miss=ATT.re
  <div class="card">${ATT.map(x=>{const p=pctOf(x.plan,x.miss);return `<div class="lot"><div class="lot-h"><b>${x.c}</b><span>${p}%</span></div><div class="lot-bar"><i style="width:${p}%;background:var(--g)"></i></div><div class="lot-s">${x.miss} of ${x.plan} h missed${x.late?` · ${x.late} late`:''}</div></div>`}).join('')}</div><div style="height:24px"></div>`}
 const PFR=['Kenji','Irene','Giulia','Luca'];
 function renderParcels(){const f=S.parcFriend,c=MP.parcels.color;
- return `<div class="pass"><div class="pass-h"><div class="tile-ic" style="--c:${c}">${I('package')}</div><div><div class="pass-n">1 parcel to collect</div><div class="pass-r">Reception, Building A</div></div></div><div class="qrbox">${qr(40917)}</div></div><div class="hint">Show this code at reception</div>
+ return `<div class="pass"><div class="pass-h"><div class="tile-ic" style="--c:${c}">${I('package')}</div><div><div class="pass-n">1 parcel to collect</div><div class="pass-r">Reception, Building A</div></div></div><div class="qrbox">${qr('PARCEL','40917')}</div></div><div class="hint">Show this code at reception</div>
  <ul class="checks"><li class="ok">${chk}Arrived at reception<em>11:42</em></li><li class="ok">${chk}Ready to collect<em>11:50</em></li><li class="idle">${chk}Collected</li></ul>
  <div class="card" style="margin-top:12px"><div class="row" style="--c:${c};cursor:default"><span class="ri">${I('cal')}</span><span class="rm">Reception hours<small>Mon–Fri · 8:30 – 19:00</small></span><span class="parc-open">Open</span></div>
  ${f?`<div class="row" style="cursor:default">${avP(f,'sm')}<span class="rm">${f} can collect it<small>One-time code sent · valid today</small></span><button class="parc-x" data-act="parcCancel">Cancel</button></div>`
@@ -949,7 +950,7 @@ function renderParcels(){const f=S.parcFriend,c=MP.parcels.color;
 function parcFriendHtml(){return `<div class="pay-h">Let a friend collect it</div><div class="rcps">${PFR.map(n=>`<button class="rcp ${n===S.parcTo?'on':''}" data-act="parcTo" data-v="${n}">${avP(n)}${n}</button>`).join('')}</div>
  <button class="btn green" data-act="parcSend" style="margin-top:24px">Send code to ${S.parcTo}</button>`}
 function renderFood(){
- if(S.order){const o=S.order;return `<div class="done"><div class="res-ic">${I('check')}</div><div class="done-n">${o.pre?'Pre-order':'Order'} #${o.n} · ${o.place}</div><div class="done-t">${o.pre?'Tomorrow at':'Ready at'} ${o.slot}</div><div class="done-qr">${qr(o.n*7,21,false)}</div>
+ if(S.order){const o=S.order;return `<div class="done"><div class="res-ic">${I('check')}</div><div class="done-n">${o.pre?'Pre-order':'Order'} #${o.n} · ${o.place}</div><div class="done-t">${o.pre?'Tomorrow at':'Ready at'} ${o.slot}</div><div class="done-qr">${qr('ORDER',String(o.n),false)}</div>
   <div class="done-items">${o.items.map(([n,q,p])=>`<div><span>${q} × ${n}</span><span>${eur(p)}</span></div>`).join('')}<div style="font-weight:600;color:#111"><span>Paid with WeFarm Pay</span><span>${eur(o.total)}</span></div></div></div><div class="pad"><button class="btn ghost" data-act="newOrder">New order</button></div><div class="lunchsec" id="lunchsec">${lunchHtml()}</div><div style="height:24px"></div>`}
  const pre=preOrder(S.place),slot=slotOf(S.place);
  return `<div class="venues">${Object.keys(MENU).map(p=>{const v=venueState(p);return `<button class="venue" data-act="place" data-v="${p}"><span class="chip ${p===S.place?'on':''}">${p}</span><small>${VENUE[p].join(' – ')}</small><small class="vs ${v.cls}">${v.st}</small></button>`}).join('')}</div>${pre?`<div class="pre">${I('cal')}Pre-order for tomorrow</div>`:''}
@@ -1135,7 +1136,7 @@ function renderEvents(){return `<div class="chips">${KINDS.map(k=>`<button class
  <div class="card" style="margin-top:12px">${EVENTS.map((e,i)=>S.evKind!=='All'&&e.kind!==S.evKind?'':`<div class="ev" data-act="evOpen" data-v="${i}"><div class="ev-d">${e.d}<b>${e.n}</b></div><div class="ev-m"><b>${e.t}</b><span>${e.tm} · ${e.at}</span></div><button class="go ${S.going[i]?'on':''}" data-act="going" data-v="${i}">${S.going[i]?'Going':'Join'}</button></div>`).join('')}</div>`}
 /* detail sheet before joining, entrance ticket after */
 function evHtml(i){const e=EVENTS[i],on=S.going[i],n=e.go+(on?1:0),left=e.cap-n;
- if(on)return `<div class="pay-h">${e.t}</div><div class="shq">${qr(4100+ +i)}</div><div class="pay-s">${evDay(e)} · ${e.tm} · ${e.at}</div><div class="hint" style="margin-top:6px">Show it at the entrance</div>
+ if(on)return `<div class="pay-h">${e.t}</div><div class="shq">${qr('TICKET','T'+(4100+ +i))}</div><div class="pay-s">${evDay(e)} · ${e.tm} · ${e.at}</div><div class="hint" style="margin-top:6px">Show it at the entrance</div>
   <div class="evl">${evWeek(e)>=0?`<button class="lk" data-act="evTT" data-v="${i}">${I('cal')}In your timetable</button>`:''}<button class="lk q" data-act="evLeave" data-v="${i}">Not going</button></div>`;
  return `<div class="evh"><div class="ev-d">${e.d}<b>${e.n}</b></div><div><b>${e.t}</b><span>${e.kind}</span></div></div>
  <div class="evr">${I('pin')}${e.pl||e.at}<small>${e.walk}</small></div>
@@ -1231,15 +1232,15 @@ function renderSecurity(){const f=S.farm.frozen;
  ${blk('#3E7BD6','server',SEC.data.h+lt,rws(SEC.data.rows))}<div style="height:24px"></div>`}
 function renderMoments(){return `<div class="mo-cover"><div class="mo-me"><span>Mattia Roncato</span><img class="av" src="avatar.png" alt=""></div></div>${POSTS.map((p,i)=>`<div class="post">${avP(p.n)}<div class="post-m"><div class="post-n">${p.n}</div><div class="post-t">${p.t}</div>${p.imgs.length?`<div class="post-imgs">${p.imgs.map(c=>`<i style="--c1:${c[0]};--c2:${c[1]}"></i>`).join('')}</div>`:''}<div class="post-f"><span>${p.time}</span><button class="${S.liked[i]?'on':''}" data-act="like" data-v="${i}">${I('heart')}${p.likes+(S.liked[i]?1:0)}</button></div></div></div>`).join('')}`}
 function renderMinis(){return `<div class="sec-h">Campus</div><div class="card grid">${GRID.map(k=>`<div class="tile" data-open="${k}">${mpIc(k)}${MP[k].name}</div>`).join('')}</div>`}
-function renderScan(){return `<div class="scanbody"><div class="vf"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div><div class="scan-l">One scanner for the whole campus</div>
- <div class="scan-demo"><button data-act="scanDemo" data-v="class">${I('book')}Class code</button><button data-act="scanDemo" data-v="scooter">${I('scooter')}Scooter</button><button data-act="scanDemo" data-v="gate">${I('id')}Gate</button><button data-act="scanDemo" data-v="friend">${I('user2')}Friend</button></div></div>`}
+function renderScan(){return `<div class="scanbody"><div class="vf"><video class="cam" playsinline muted></video><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div><div class="scan-l">One scanner for the whole campus</div>
+ <div class="scan-demo"><div class="scan-sim">Simulate</div><button data-act="scanDemo" data-v="class">${I('book')}Class code</button><button data-act="scanDemo" data-v="scooter">${I('scooter')}Scooter</button><button data-act="scanDemo" data-v="gate">${I('id')}Gate</button><button data-act="scanDemo" data-v="friend">${I('user2')}Friend</button></div></div>`}
 
 const PAGES={
  chat:{title:a=>CHATS[a].name,cls:'chatp',render:renderChat,right:()=>`<button class="nav-btn">${I('more')}</button>`,
   foot:a=>`<div class="chatbar">${I('mic')}<input data-chat="${a}" enterkeyhint="send">${I('smile')}<span class="plusb">${I('plus')}</span><button class="sendb" data-act="send" data-v="${a}">Send</button></div>`,
   mount:el=>{const b=el.querySelector('.body'),down=()=>b.scrollTop=b.scrollHeight;down();el.querySelectorAll('.mimg').forEach(i=>i.complete||(i.onload=down))}},
- pass:{render:renderPass,mount:el=>{const tick=()=>{const b=el.querySelector('#qbar');if(!b)return;b.style.width=((Date.now()%15000)/150)+'%';const seed=Math.floor(Date.now()/15000);if(el._seed!==seed){el._seed=seed;el.querySelector('#passqr').innerHTML=qr(seed)}};tick();every(el,200,tick)}},
- lessons:{render:renderLessons},
+ pass:{render:renderPass,mount:el=>{const tick=()=>{const b=el.querySelector('#qbar');if(!b)return;b.style.width=((Date.now()%15000)/150)+'%';const w=wfWin('PASS');if(el._seed!==w){el._seed=w;qrFill(el.querySelector('#passqr'),'PASS',WF.ME)}};tick();every(el,200,tick)}},
+ lessons:{render:renderLessons,mount:el=>{if(S.att==='camera')camMount(el,t=>attCode(t),()=>{if(S.att==='camera')attScan(false,Date.now()-S.camT)})}},
  attendance:{title:()=>'Attendance',nocap:true,render:renderAttendance},
  parcels:{render:renderParcels},
  food:{render:renderFood,foot:footFood},
@@ -1255,11 +1256,11 @@ const PAGES={
  moments:{title:()=>'Moments',nocap:true,render:renderMoments,cls:'chatp'},
  minis:{title:()=>'Mini Programs',nocap:true,render:renderMinis},
  memes:{title:()=>'Cash Cow',nocap:true,cls:'memep',render:()=>`<iframe class="memeframe" src="meme.html?in=app" title="Cash Cow meme maker" allow="web-share"></iframe>`},
- scan:{title:()=>'Scan',nocap:true,cls:'scanp',dark:true,render:renderScan}
+ scan:{title:()=>'Scan',nocap:true,cls:'scanp',dark:true,render:renderScan,mount:el=>camMount(el,t=>scanCode(el,t))}
 };
 const stack=[];
 function every(el,ms,fn){(el._t||(el._t=[])).push(setInterval(fn,ms))}
-function clearT(el){(el._t||[]).forEach(clearInterval);el._t=[]}
+function clearT(el){(el._t||[]).forEach(clearInterval);el._t=[];(el._stop||[]).forEach(f=>f());el._stop=[]}
 function renderPage(el){const id=el.dataset.id,a=el.dataset.arg,P=PAGES[id];clearT(el);
  const title=P.title?P.title(a):MP[id].name,right=P.right?P.right(a):(MP[id]&&!P.nocap?`<div class="capsule"><button aria-label="More">${I('more')}</button><i></i><button data-close aria-label="Close">${I('target')}</button></div>`:'');
  el.innerHTML=`<div class="nav ${P.dark?'dark':''}"><div class="nav-l"><button class="nav-btn" data-back aria-label="Back">${I('chevL')}</button></div><div class="nav-t">${title}</div><div class="nav-r">${right}</div></div><div class="body">${P.render(a)}</div>${P.foot?P.foot(a):''}`;
@@ -1310,10 +1311,30 @@ function sheet(el,html){const bg=document.createElement('div');bg.className='she
  requestAnimationFrame(()=>requestAnimationFrame(()=>{bg.classList.add('in');sh.classList.add('in')}));bg.onclick=()=>closeSheet(el);return sh}
 function closeSheet(el){el.querySelectorAll('.sheet,.sheet-bg').forEach(n=>{n.classList.remove('in');setTimeout(()=>n.remove(),320)})}
 /* lessons */
-function attScan(away){S.att='scanning';S.attAway=!!away;refresh('lessons');
- setTimeout(()=>document.querySelectorAll('[data-chk="1"]').forEach(n=>n.className='ok'),1300);
- setTimeout(()=>document.querySelectorAll('[data-chk="2"]').forEach(n=>n.className=away?'no':'ok'),2100);
- setTimeout(()=>{S.att=away?'refused':'present';if(!away)S.attTime='14:31';refresh('lessons');refresh('timetable');renderTabs()},2900)}
+function attScan(away,spent=0){S.att='scanning';S.attAway=!!away;refresh('lessons');const k=Math.min(spent,900);
+ setTimeout(()=>document.querySelectorAll('[data-chk="1"]').forEach(n=>n.className='ok'),1300-k);
+ setTimeout(()=>document.querySelectorAll('[data-chk="2"]').forEach(n=>n.className=away?'no':'ok'),2100-k);
+ setTimeout(()=>{S.att=away?'refused':'present';if(!away)S.attTime='14:31';refresh('lessons');refresh('timetable');renderTabs()},2900-k)}
+/* real check-in: the rear camera reads the class code on the room screen (classcode.html); the room beacon stays simulated */
+function attCam(){if(!wfCamOk())return attScan(false);S.att='camera';S.camT=Date.now();refresh('lessons')}
+async function attCode(t){const r=await wfCheck(t);if(S.att!=='camera')return;
+ if(r.ok&&r.type==='CLASS'&&r.id===NOW.room){attScan(false);return}
+ toast(r.expired?'Code expired, scan the new one':'Not the class code','x')}
+/* camera inside a page's viewfinder; it stops with the page (clearT) */
+function camMount(el,on,fail){const v=el.querySelector('video.cam');if(!v)return;
+ wfCam(v,on).then(stop=>{if(!stop){fail&&fail();return}if(!v.isConnected){stop();return}(el._stop||(el._stop=[])).push(stop);v.parentNode.classList.add('live')})}
+/* what a scan on the Scan page does */
+async function scanCode(el,t){if(el.querySelector('.sheet'))return;const r=await wfCheck(t);if(!el.isConnected||el.querySelector('.sheet'))return;
+ if(!r.wf){S.scanUrl=/^https?:\/\//i.test(t)?t:'';sheet(el,`<div class="pay-h">Not a WeFarm code</div><div class="scantxt">${esc(t)}</div>${S.scanUrl?`<button class="btn soft" data-act="scanLink">${I('ext')}Open link</button>`:''}`);return}
+ if(r.expired){toast('Code expired, scan the new one','x');return}
+ if(!r.ok){toast('Not a valid WeFarm code','x');return}
+ const OK={PASS:'Valid pass',GUEST:'Valid day pass',PAY:'Valid pay code'};
+ if(OK[r.type]){sheet(el,`<div class="done-mini sh"><div class="res-ic">${I('check')}</div><div><b>${OK[r.type]}</b><span>ID ${r.id}${r.left?` · ${r.left} s left`:''}</span></div></div><button class="btn soft" data-act="scanOk">Done</button>`);return}
+ const go=f=>{stack.splice(0).forEach(p=>{clearT(p);p.remove()});chrome();f()};
+ if(r.type==='CLASS')go(()=>{open('lessons');if(S.att!=='present')setTimeout(()=>attScan(false),500)});
+ if(r.type==='PARCEL')go(()=>open('parcels'));
+ if(r.type==='ORDER')go(()=>open('food'));
+ if(r.type==='TICKET'){const i=+r.id.slice(1)-4100;go(()=>{open('events');if(EVENTS[i])setTimeout(()=>{const p=stack[stack.length-1];p&&sheetR(p,evHtml(i))},450)})}}
 
 const ACT={
  plus:t=>{const p=$('#pop');if(p){p.remove();return}const d=document.createElement('div');d.className='pop';d.id='pop';
@@ -1321,7 +1342,7 @@ const ACT={
  popGo:t=>{$('#pop')?.remove();open(t.dataset.v)},
  openMatch:t=>{S.mode=t.dataset.v;open('match')},
  openLunch:()=>{open('food');setTimeout(()=>{const n=document.querySelector('#lunchsec');n&&n.scrollIntoView({behavior:'smooth'})},450)},
- attScan:()=>attScan(false),attAway:()=>attScan(true),attReset:()=>{S.att='idle';refresh('lessons')},
+ attScan:()=>attCam(),attSim:()=>attScan(false),attAway:()=>attScan(true),attReset:()=>{S.att='idle';refresh('lessons')},
  randomCheck:()=>banner('lessons','Random check · '+NOW.room,'Still in class? Tap to confirm.',()=>{S.randomOk=true;refresh('lessons');toast('Confirmed')},9000),
  place:t=>{S.place=t.dataset.v;refresh('food')},
  slot:t=>{S[preOrder(S.place)?'slotT':'slot']=t.dataset.v;refresh('food')},
@@ -1402,7 +1423,7 @@ const ACT={
  walRules:t=>sheet(t.closest('.page'),rulesHtml()),
  family:t=>sheet(t.closest('.page'),famHtml()),famView:t=>{S.famView=t.dataset.v;shSet(t.closest('.sheet'),famHtml())},
  rcpt:t=>sheet(t.closest('.page'),rcptHtml(+t.dataset.i)),
- payQR:t=>{sheet(t.closest('.page'),`<div class="pay-h">${LOGO}Pay at any campus till</div><div class="payqr">${qr(Date.now()%7777)}</div><div class="pay-s" style="margin-top:12px">Balance ${eur(S.balance)}</div>`)},
+ payQR:t=>{sheet(t.closest('.page'),`<div class="pay-h">${LOGO}Pay at any campus till</div><div class="payqr">${qr('PAY',WF.ME)}</div><div class="pay-s" style="margin-top:12px">Balance ${eur(S.balance)}</div>`)},
  like:t=>{const i=t.dataset.v;S.liked[i]=!S.liked[i];refresh('moments')},
  farmSend:t=>{const F=S.farm,max=Math.floor(farmBal());if(F.frozen){toast(FARM.txt.frozen,'snow');return}if(max<1){toast(FARM.txt.empty,'x');return}F.amt=Math.max(1,Math.min(F.amt,max));sheet(t.closest('.page'),farmSendHtml())},
  farmTo:t=>{S.farm.to=t.dataset.v;shSet(t.closest('.sheet'),farmSendHtml())},
@@ -1414,6 +1435,8 @@ const ACT={
   setTimeout(()=>{if(!sh.isConnected||!sh.classList.contains('in'))return;S.farm.frozen=true;shSet(sh,frozenHtml());farmRefresh()},1300)},
  unfreeze:()=>{S.farm.frozen=false;farmRefresh();toast(FARM.txt.unfrozen)},
  send:t=>send(t.dataset.v),
+ scanOk:t=>closeSheet(t.closest('.page')),
+ scanLink:()=>{if(!/^https?:\/\//i.test(S.scanUrl))return;const a=document.createElement('a');a.href=S.scanUrl;a.target='_blank';a.rel='noopener noreferrer';a.click()},
  scanDemo:t=>{const v=t.dataset.v;
   if(v==='friend'){toast('Kenji added');return}
   stack.splice(0).forEach(el=>{clearT(el);el.remove()});chrome();
@@ -1437,7 +1460,7 @@ document.addEventListener('keydown',e=>{const inp=e.target.closest&&e.target.clo
  if(inp&&e.key==='Enter'){send(inp.dataset.chat);return}if(e.key==='Escape')back()});
 document.addEventListener('input',e=>{const inp=e.target.closest('input[data-chat]');if(inp)inp.closest('.chatbar').classList.toggle('typing',!!inp.value.trim())});
 
-$('#legend').innerHTML='<div class="legend-h">Inside WeFarm</div>'+[...GRID.filter(k=>k!=='events'),'wallet','security'].map(k=>`<button data-legend="${k}">${mpIc(k)}<span><b>${MP[k].name}</b><small>${MP[k].leg}</small></span></button>`).join('');
+$('#legend').innerHTML='<div class="legend-h">Inside WeFarm</div>'+[...GRID.filter(k=>k!=='events'),'wallet','security'].map(k=>`<button data-legend="${k}">${mpIc(k)}<span><b>${MP[k].name}</b><small>${MP[k].leg}</small></span></button>`).join('')+'<div class="leg-x"><a href="classcode.html" target="_blank" rel="noopener">Classroom screen</a><a href="gate.html" target="_blank" rel="noopener">Gate scanner</a></div>';
 function fit(){const w=$('#wrap'),ph=$('#phone');if(innerWidth<=500){w.style.width=w.style.height='';ph.style.transform='';SCALE=1;return}
  const s=Math.min(1,(innerHeight-40)/868);SCALE=s;w.style.width=414*s+'px';w.style.height=868*s+'px';ph.style.transform=`scale(${s})`}
 $('#clock').textContent=CLOCK;
