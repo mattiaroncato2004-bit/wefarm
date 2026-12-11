@@ -647,7 +647,7 @@ const SEC={
  frozenSub:'Your coins come back on your new phone',
  keys:{h:'Your keys',rows:[['chip','Key stays on this phone\'s secure chip'],['face','Every payment is signed with Face ID']]},
  rules:{h:'Coin rules',items:[['Approval','Campus wallets only'],['Freeze','Stops a stolen wallet'],['Clawback','Takes stolen coins back']],link:'Check them on the blockchain'},
- data:{h:'Your data',rows:[['pin','Stored in the EU (Milan)'],['chain','Only wallet addresses go on the blockchain'],['users','Names stay on WeFarm servers']]}
+ data:{h:'Your data',rows:[['pin','Stored in the EU (Milan)'],['book','Room beacon read only during your lessons'],['chain','Only wallet addresses go on the blockchain'],['users','Names stay on WeFarm servers']]}
 };
 /* ===== WeFarm Coin (FARM): real token on the Stellar test network, see coin/wefarm-coin.json ===== */
 const FA={
@@ -753,17 +753,17 @@ const eur=n=>'€'+Math.abs(n).toFixed(2);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const MP={
- pass:{name:'Campus Pass',icon:'id',color:'#E8352B',leg:'replaces H-FARM app gate check-in'},
- lessons:{name:'Lessons',icon:'book',color:'#2A2F34',leg:'replaces Pronote'},
- food:{name:'Food',icon:'food',color:'#E85555',leg:'replaces H-FARM app food orders'},
- scooter:{name:'Scooter',icon:'scooter',color:'#0FAFB8',leg:'replaces Bit'},
+ pass:{name:'Campus Pass',icon:'id',color:'#E8352B',leg:'from the H-FARM App gate check-in'},
+ lessons:{name:'Lessons',icon:'book',color:'#2A2F34',leg:'from Pronote'},
+ food:{name:'Food',icon:'food',color:'#E85555',leg:'from the H-FARM App food orders'},
+ scooter:{name:'Scooter',icon:'scooter',color:'#0FAFB8',leg:'BIT runs it, WeFarm shows it'},
  match:{name:'Match',icon:'flame',color:'#B279EA',leg:'opt-in · meet people, date 18+'},
  parking:{name:'Parking',icon:'parking',color:'#6F84D2',leg:'new · live free spots'},
- timetable:{name:'Timetable',icon:'cal',color:'#8DB81B',leg:'replaces the schedule app'},
+ timetable:{name:'Timetable',icon:'cal',color:'#8DB81B',leg:'from the official timetable'},
  events:{name:'Events',icon:'star',color:'#27A862',leg:'new · campus events'},
  wallet:{name:'WeFarm Pay',icon:'wallet',color:'#F99A2C',leg:'new · euros + WeFarm Coin'},
  security:{name:'Security',icon:'shield',color:'#1FA35B',leg:'new · keys, coin rules, data'},
- parcels:{name:'Parcels',icon:'package',color:'#2BAA66',leg:'replaces H-FARM app parcels'},
+ parcels:{name:'Parcels',icon:'package',color:'#2BAA66',leg:'from the H-FARM App parcels'},
  memes:{name:'Cash Cow',icon:'smile',color:'#C9961A',coin:true,leg:'new · FARM mascot, meme maker'}
 };
 const GRID=['pass','lessons','food','scooter','match','parking','timetable','events','parcels','memes'];
@@ -1008,7 +1008,7 @@ function renderScooter(){
  let card;
  if(S.ride)card=`<div class="ride-top"><span class="live"></span>Riding ${S.ride.id}</div><div class="ride-time" id="rt">00:00</div><div class="ride-meta"><span id="rc">€0.00</span> · ${SCOOT[S.ride.id].b}% battery${S.ride.ins?' · Insured':''}</div><div class="sc-rule"><i class="zp">P</i>End your ride inside a P bay</div><button class="btn dark" data-act="endRide">End ride</button>`;
  else if(S.rideDone)card=`<div class="done-mini"><div class="res-ic">${I('check')}</div><div><b>Ride ended · ${S.rideDone.mins} min</b><span>${eur(S.rideDone.cost)} · WeFarm Pay</span></div></div><button class="btn ghost" style="background:#F2F2F0;color:#111" data-act="rideOk">Done</button>`;
- else card=`<div class="scc-h"><div><div class="scc-t">Scooter ${s}</div><div class="scc-s">${d.b}% · ${d.w} walk</div></div><div class="scc-p">€0.25<span>/min</span></div></div><div class="sc-ins" data-act="insurance">${I('shield')}Insurance<small>+€0.04/min</small><span class="sw ${S.ins?'on':''}"></span></div><button class="btn teal" data-act="unlock">Unlock</button>`;
+ else card=`<div class="scc-h"><div><div class="scc-t">Scooter ${s}</div><div class="scc-s">BIT · ${d.b}% · ${d.w} walk</div></div><div class="scc-p">€0.25<span>/min</span></div></div><div class="sc-ins" data-act="insurance">${I('shield')}Insurance<small>+€0.04/min</small><span class="sw ${S.ins?'on':''}"></span></div><button class="btn teal" data-act="unlock">Unlock</button>`;
  return `<div class="map"><svg viewBox="0 0 390 440" preserveAspectRatio="xMidYMid slice">
  <rect width="390" height="440" fill="#E5EDDB"/>
  <path d="M0 0H175L140 112 0 150Z" fill="#D8E6CA"/><path d="M205 270L390 205V440H240Z" fill="#D6E5C6"/><path d="M0 235L112 208 70 440H0Z" fill="#DDE9D0"/>
@@ -1362,7 +1362,7 @@ const store=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v?sess
 const SI_USES=[['book',MP.lessons.color,'Attendance','Class code and room beacon, never your face<br>Part of your studies'],
  ['wallet',MP.wallet.color,'Payments','Euros through a licensed partner, spent only on campus'],
  ['flame',MP.match.color,'Match','Only if you turn it on'],
- ['pin',MP.scooter.color,'Location','Only during a scooter ride'],
+ ['pin',MP.scooter.color,'Location','Only during a scooter ride<br>The room beacon only in class'],
  ['server','#3E7BD6','Storage','In the EU'],
  ['id',MP.pass.color,'Age','From your college account<br>Date is 18+, parents top up for under-18s']];
 const SIGNIN={
