@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WeFarm · Gate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* the gate: scans a Campus Pass and says Valid or Expired. Frames stay on this device */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(circle at 40% 30%,#24302A,#0B0D0C 70%);display:flex;flex-direction:column;align-items:center;padding:6vh 20px calc(26px + env(safe-area-inset-bottom));min-height:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.h{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}.h svg{width:28px;height:28px}
+.vf{width:min(300px,80vw);aspect-ratio:1;margin-top:5vh;position:relative;border-radius:22px;overflow:hidden}
+.vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.vf.live video{opacity:1}
+.vf .c{position:absolute;width:34px;height:34px;border:3px solid #1FA35B}
+.tl{top:14px;left:14px;border-right:0!important;border-bottom:0!important;border-radius:9px 0 0 0}.tr{top:14px;right:14px;border-left:0!important;border-bottom:0!important;border-radius:0 9px 0 0}
+.bl{bottom:14px;left:14px;border-right:0!important;border-top:0!important;border-radius:0 0 0 9px}.br{bottom:14px;right:14px;border-left:0!important;border-top:0!important;border-radius:0 0 9px 0}
+.line{position:absolute;left:20px;right:20px;height:2px;background:linear-gradient(90deg,transparent,#4ADE80,transparent);box-shadow:0 0 14px #4ADE80;animation:scanl 1.6s ease-in-out infinite}
+@keyframes scanl{0%,100%{top:16%}50%{top:82%}}
+.res{margin-top:4vh;min-height:150px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.res .ic{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+.res .ic svg{width:40px;height:40px}
+.res.ok .ic{background:#1FA35B}.res.no .ic{background:#E5484D}
+.res b{display:block;font-size:26px;font-weight:700;margin-top:14px;letter-spacing:-.02em}
+.res span{color:rgba(255,255,255,.6);font-size:15px;margin-top:4px}
+.res.idle span{font-size:16px;color:rgba(255,255,255,.75)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.sim{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:auto;padding-top:24px}
+.sim div{flex-basis:100%;text-align:center;font-size:13px;color:rgba(255,255,255,.45);margin-bottom:2px}
+.sim button{height:38px;padding:0 16px;border-radius:19px;background:rgba(255,255,255,.14);font-size:15px}
+</style>
+</head>
+<body>
+<div class="h"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#E8352B"/><path d="M32 13.5c-10.8 0-19.5 7.4-19.5 16.6 0 5.1 2.7 9.7 7 12.7l-1.4 7.3 8.3-4.2c1.8.5 3.7.7 5.6.7 10.8 0 19.5-7.4 19.5-16.5S42.8 13.5 32 13.5z" fill="#fff"/><path d="M32 40.5V30.5" stroke="#E8352B" stroke-width="2.6" stroke-linecap="round"/><path d="M32 31.5c0-4.3 3.1-7 7.4-7 0 4.3-3.1 7-7.4 7z" fill="#E8352B"/><path d="M32 34c0-3.5-2.6-5.7-6.1-5.7 0 3.5 2.6 5.7 6.1 5.7z" fill="#E8352B"/></svg>Main gate</div>
+<div class="vf" id="vf"><video playsinline muted></video><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div>
+<div class="res idle" id="res" aria-live="polite"><span>Scan a Campus Pass</span></div>
+<div class="sim"><div>Simulate</div><button data-sim="now">Valid pass</button><button data-sim="old">Old pass</button></div>
+<script src="vendor/qrcode.js"></script>
+<script src="wfqr.js"></script>
+<script>
+const res=document.getElementById('res'),vf=document.getElementById('vf');
+const ICON={ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',no:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'};
+const ic=k=>`<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></div>`;
+let reset;
+function show(cls,html){res.className='res '+cls;res.innerHTML=html;clearTimeout(reset);reset=setTimeout(()=>{res.className='res idle';res.innerHTML='<span>Scan a Campus Pass</span>'},4000)}
+async function check(text){const r=await wfCheck(text);
+ if(r.ok&&r.type==='PASS')show('ok',`${ic('ok')}<b>Valid</b><span>${r.left} s left · ID ${r.id}</span>`);
+ else if(r.expired&&r.type==='PASS')show('no',`${ic('no')}<b>Expired</b>`);
+ else show('no',`${ic('no')}<b>Not a Campus Pass</b>`)}
+document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=async()=>
+ check(await wfToken('PASS',WF.ME,wfWin('PASS')-(b.dataset.sim==='old'?3:0))));
+wfCam(vf.querySelector('video'),check).then(stop=>{if(stop)vf.classList.add('live')});
+</script>
+</body>
+</html>
