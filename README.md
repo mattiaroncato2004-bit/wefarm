@@ -1,6 +1,14 @@
 # WeFarm
 
-Clickable prototype of a campus super app for H-FARM: every campus app inside one (Campus Pass, Lessons, Food, Scooter, Match, Parking, Timetable, Events, Pay, Chats, Moments).
+Clickable prototype of a campus super app for H-FARM: one entry point for the campus day, as mini programs.
+
+- Higher education: Lessons, Attendance, Timetable
+- Mobility: Scooter, Parking
+- Campus life: Campus Pass, Food, Match, Events, Parcels
+- Payments: WeFarm Pay, Security, Cash Cow
+
+WeFarm orchestrates the services the campus already has: in the target design the H-FARM App, Pronote and BIT keep running them and WeFarm shows them in one place.
+WeFarm Pay works with euro campus credit. The FARM coin is an experiment on the Stellar test network, with campus-only rules (see `coin/`).
 
 Class project for The Future of Digital Business, H-FARM College, 2026.
 Names, prices, places and numbers are illustrative.
