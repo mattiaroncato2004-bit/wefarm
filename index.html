@@ -369,7 +369,7 @@ input{font:inherit;border:0;outline:0}
 .evg small{margin-left:auto;font-size:14px;font-weight:400;color:var(--tx2)}.evg small.few{color:var(--amber);font-weight:600}
 .evl{display:flex;justify-content:center;gap:28px;margin-top:20px}.evl .lk.q{color:var(--tx2)}
 .wal{margin:6px 16px 0;border-radius:22px;padding:22px;color:#fff;background:linear-gradient(140deg,#E8352B,#118A4A)}
-.wal-l{font-size:14px;opacity:.85}.wal-b{font-size:44px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+.wal-l{font-size:14px;opacity:.85}.wal-b{font-size:44px;font-weight:600;letter-spacing:-.02em;margin-top:4px} .farm-sub{position:relative;font-size:12px;opacity:.65;margin-top:2px}
 .wal-acts{display:flex;gap:10px;margin-top:22px}
 .wal-acts button,.wal-acts a{flex:1;height:64px;border-radius:14px;background:rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;color:#fff;text-decoration:none}
 .tx{display:flex;align-items:center;gap:12px;padding:13px 16px}.tx+.tx{border-top:.5px solid var(--line)}
@@ -408,7 +408,7 @@ input{font:inherit;border:0;outline:0}
 .scan-demo button{height:38px;padding:0 16px;border-radius:19px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;display:flex;align-items:center;gap:6px}
 .scan-demo .i{width:17px;height:17px}
 .scan-sim{flex-basis:100%;text-align:center;font-size:13px;color:rgba(255,255,255,.45);margin:18px 0 2px}
-.vf video.cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.vf.live video.cam{opacity:1}
+.vf video.cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.vf.cam-on video.cam{opacity:1}
 .scanp .sheet{color:var(--tx)}
 .scantxt{margin:16px 0 18px;padding:12px 14px;background:#F2F2F0;border-radius:12px;font-size:15px;line-height:1.4;overflow-wrap:anywhere;max-height:160px;overflow:auto}
 .leg-x{display:flex;gap:16px;margin-top:18px;font-size:13px}.leg-x a{color:#999;text-decoration:none}.leg-x a:hover{color:#111}
@@ -612,7 +612,7 @@ a.tx{color:inherit;text-decoration:none}
   <aside class="side intro">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#E8352B"/><path d="M32 13.5c-10.8 0-19.5 7.4-19.5 16.6 0 5.1 2.7 9.7 7 12.7l-1.4 7.3 8.3-4.2c1.8.5 3.7.7 5.6.7 10.8 0 19.5-7.4 19.5-16.5S42.8 13.5 32 13.5z" fill="#fff"/><path d="M32 40.5V30.5" stroke="#E8352B" stroke-width="2.6" stroke-linecap="round"/><path d="M32 31.5c0-4.3 3.1-7 7.4-7 0 4.3-3.1 7-7.4 7z" fill="#E8352B"/><path d="M32 34c0-3.5-2.6-5.7-6.1-5.7 0 3.5 2.6 5.7 6.1 5.7z" fill="#E8352B"/></svg>
     <h1 class="wordmark">WeFarm</h1>
-    <p class="tagline">Every campus app,<br>inside one.</p>
+    <p class="tagline">One app for campus life<br>at H-FARM.</p>
     <p class="foot">Concept prototype<br>The Future of Digital Business · H-FARM College<br>Names, prices and data are illustrative.<br>WeFarm Coin is real, on the Stellar testnet.</p>
   </aside>
   <div class="phone-wrap" id="wrap"><div class="phone" id="phone"><div class="screen" id="screen">
@@ -782,7 +782,7 @@ const S={tab:'campus',balance:23.40,tx:[{t:'Top up · Apple Pay',s:'Yesterday',a
  ride:null,rideDone:null,sel:'A27',pos:{A27:.05,B12:.33,C04:.6,D19:.93},ins:true,
  mode:'meet',deck:{meet:0,date:0},table:null,going:{},day:TODAY,notifyP2:false,park:{P1:14,P4:52},liked:{},
  grades:{},parcHist:false,
- mt:{on:false,date:false,paused:false,vis:'college',comms:['College','Startup Center','H-FARM team'],ints:['Fintech','AI','Padel'],gone:[]},
+ mt:{on:false,date:false,paused:false,vis:'campus',comms:['College','Startup Center','H-FARM team'],ints:['Fintech','AI','Padel'],gone:[]},
  pk:{lot:null,sel:null},
  farm:{status:'loading',bal:FARM.snap.balance,pay:FARM.snap.pay,local:[],sent:0,to:'kenji',amt:5,frozen:false,at:0,busy:false}};
 
@@ -1030,7 +1030,7 @@ function renderScooter(){
  </svg><div class="zl"><span><i class="za"></i>Allowed</span><span><i class="zn"></i>No-go</span><span><i class="zp">P</i>Park here</span></div></div><div class="sc-card">${card}</div>`}
 function seatHtml(n){return [0,1,2,3].map(i=>i<n?`<div class="seat s${i} f" style="--c:${COL[TABLE[i][0]]}">${i===0?'<img src="avatar.png" alt="">':TABLE[i][0][0]}</div>`:`<div class="seat s${i}"></div>`).join('')}
 function lunchHtml(){
-  if(S.table==='done')return `<div class="tbl"><div class="table"></div>${seatHtml(4)}</div><div class="lunch-t">Table 6 · tomorrow 13:00</div><div class="lunch-s">Bistrot · 3 communities</div>
+  if(S.table==='done')return `<div class="tbl"><div class="table"></div>${seatHtml(4)}</div><div class="lunch-t">Table 6 · tomorrow 13:00</div><div class="lunch-s">${S.order&&S.order.pre?S.order.place:'Bistrot'} · 3 communities</div>
    <div class="card" style="padding:4px 0">${TABLE.map(([n,c])=>`<div class="member">${avP(n)}<b>${n==='Mattia'?'You':n}</b><span class="tag">${c}</span></div>`).join('')}</div><div class="pad"><button class="btn green" data-act="tableChat">${I('chat')}Open group chat</button></div>`;
   return `<div class="tbl" id="tbl"><div class="table"></div>${seatHtml(S.table==='finding'?1:0)}</div><div class="lunch-t">Tomorrow's lunch table</div><div class="lunch-s">${S.table==='finding'?'Matching people from other communities…':'13:00 · 4 seats · people you don\'t know yet'}</div><div class="pad"><button class="btn green" data-act="joinTable" ${S.table?'disabled style="opacity:.5"':''}>Join</button></div>`}
 /* Match: opt-in, no AI profiling. Suggestions follow three visible rules: another community, the same lunch hour, a shared interest */
@@ -1206,7 +1206,7 @@ function farmRefresh(){const w=stack.find(e=>e.dataset.id==='wallet');
  refresh('wallet');refresh('security');renderTabs()}
 function renderWallet(){const F=S.farm,T=FARM.txt;
  const coin=`<div class="farm"><button class="farm-coin" data-open="memes" aria-label="Cash Cow memes">${cowCoin()}</button><div class="farm-top"><span class="wal-l">${FARM.name}</span><span class="farm-net">${ldot()}${FARM.net}</span></div>
- <div class="wal-b">${fmtF(farmBal())}<span>FARM</span></div>${F.frozen?`<div class="farm-frz">${I('snow')}${T.frozen}</div>`:''}
+ <div class="wal-b">${fmtF(farmBal())}<span>FARM</span></div><div class="farm-sub">${F.local.length&&F.status!=='loading'?`On chain: ${fmtF(F.bal)} FARM · sends here are a prototype`:'Opt-in experiment · test coins, no real money'}</div>${F.frozen?`<div class="farm-frz">${I('snow')}${T.frozen}</div>`:''}
  <div class="wal-acts"><button data-act="farmSend">${I('send')}${T.send}</button>${extA(`${FARM.explorer}/account/${FA.mattia}`,I('chain')+T.verify)}</div></div>`;
  const rows=`<div class="card" style="margin-top:12px"><div class="row" data-open="security" style="--c:${MP.security.color}"><span class="ri">${I('shield')}</span><span class="rm">${SEC.title}<small>${F.frozen?SEC.frozen:SEC.status}</small></span>${I('chevR','chev')}</div>
  <div class="row" data-open="memes" style="--c:${MP.memes.color}"><span class="ri coin">${cowCoin()}</span><span class="rm">Cash Cow<small>Make a FARM meme</small></span>${I('chevR','chev')}</div>
@@ -1270,7 +1270,10 @@ function renderSecurity(){const f=S.farm.frozen;
  ${blk('#F99A2C','coin',SEC.rules.h,`<div class="rules">${SEC.rules.items.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>${extA(`${FARM.explorer}/asset/FARM-${FA.issuer}`,SEC.rules.link+I('ext'),'lk')}`)}
  ${blk('#3E7BD6','server',SEC.data.h+lt,rws(SEC.data.rows))}<div style="height:24px"></div>`}
 function renderMoments(){return `<div class="mo-cover"><div class="mo-me"><span>Mattia Roncato</span><img class="av" src="avatar.png" alt=""></div></div>${POSTS.map((p,i)=>`<div class="post">${avP(p.n)}<div class="post-m"><div class="post-n">${p.n}</div><div class="post-t">${p.t}</div>${p.imgs.length?`<div class="post-imgs">${p.imgs.map(c=>`<i style="--c1:${c[0]};--c2:${c[1]}"></i>`).join('')}</div>`:''}<div class="post-f"><span>${p.time}</span><button class="${S.liked[i]?'on':''}" data-act="like" data-v="${i}">${I('heart')}${p.likes+(S.liked[i]?1:0)}</button></div></div></div>`).join('')}`}
-function renderMinis(){return `<div class="sec-h">Campus</div><div class="card grid">${GRID.map(k=>`<div class="tile" data-open="${k}">${mpIc(k)}${MP[k].name}</div>`).join('')}</div>`}
+/* Explore all: the four groups of the deck, slide 4 */
+const MINI_GROUPS=[['Higher education',['lessons','attendance','timetable']],['Mobility',['scooter','parking']],['Campus life',['pass','food','match','events','parcels']],['Payments',['wallet','security','memes']]];
+function renderMinis(){const ic=k=>k==='attendance'?`<span class="tile-ic" style="--c:${MP.lessons.color}">${I('check')}</span>`:mpIc(k),nm=k=>k==='attendance'?'Attendance':MP[k].name;
+ return MINI_GROUPS.map(([h,ks])=>`<div class="sec-h">${h}</div><div class="card grid">${ks.map(k=>`<div class="tile" data-open="${k}">${ic(k)}${nm(k)}</div>`).join('')}</div>`).join('')}
 function renderScan(){return `<div class="scanbody"><div class="vf"><video class="cam" playsinline muted></video><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div><div class="scan-l">One scanner for the whole campus</div>
  <div class="scan-demo"><div class="scan-sim">Simulate</div><button data-act="scanDemo" data-v="class">${I('book')}Class code</button><button data-act="scanDemo" data-v="scooter">${I('scooter')}Scooter</button><button data-act="scanDemo" data-v="gate">${I('id')}Gate</button><button data-act="scanDemo" data-v="friend">${I('user2')}Friend</button></div></div>`}
 
@@ -1362,7 +1365,7 @@ const store=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v?sess
 const SI_USES=[['book',MP.lessons.color,'Attendance','Class code and room beacon, never your face<br>Part of your studies'],
  ['wallet',MP.wallet.color,'Payments','Euros through a licensed partner, spent only on campus'],
  ['flame',MP.match.color,'Match','Only if you turn it on'],
- ['pin',MP.scooter.color,'Location','Only during a scooter ride<br>The room beacon only in class'],
+ ['pin',MP.scooter.color,'Location','Only while the Scooter map is open<br>The room beacon only in class'],
  ['server','#3E7BD6','Storage','In the EU'],
  ['id',MP.pass.color,'Age','From your college account<br>Date is 18+, parents top up for under-18s']];
 const SIGNIN={
@@ -1385,7 +1388,7 @@ function passkey(){const el=$('#signin');if(el.querySelector('.sheet'))return;
  setTimeout(()=>{if(!sh.isConnected)return;sh.querySelector('.fid').innerHTML=`<div class="res-ic">${I('check')}</div>`;sh.querySelector('.fid-l').textContent='Signed in'},800);
  setTimeout(()=>{if(!sh.isConnected)return;if(store(SI.seen))signedIn();else signIn('notice')},1250)}
 function welcome(){if(welcome.done)return;welcome.done=1;
- setTimeout(()=>banner('scooter','Rain from 18:00, when class ends','Scooter A27 is 1 min from you, under cover at P1.',()=>open('scooter')),2200)}
+ setTimeout(()=>banner('scooter','Rain from 18:00, when class ends','Scooter A27 is parked under cover at P1.',()=>open('scooter')),2200)}
 /* real check-in: the rear camera reads the class code on the room screen (classcode.html); the room beacon stays simulated */
 function attCam(){if(!wfCamOk())return attScan(false);S.att='camera';S.camT=Date.now();refresh('lessons')}
 async function attCode(t){const r=await wfCheck(t);if(S.att!=='camera')return;
@@ -1393,7 +1396,7 @@ async function attCode(t){const r=await wfCheck(t);if(S.att!=='camera')return;
  toast(r.expired?'Code expired, scan the new one':'Not the class code','x')}
 /* camera inside a page's viewfinder; it stops with the page (clearT) */
 function camMount(el,on,fail){const v=el.querySelector('video.cam');if(!v)return;
- wfCam(v,on).then(stop=>{if(!stop){fail&&fail();return}if(!v.isConnected){stop();return}(el._stop||(el._stop=[])).push(stop);v.parentNode.classList.add('live')})}
+ wfCam(v,on).then(stop=>{if(!stop){fail&&fail();return}if(!v.isConnected){stop();return}(el._stop||(el._stop=[])).push(stop);v.parentNode.classList.add('cam-on')})}
 /* what a scan on the Scan page does */
 async function scanCode(el,t){if(el.querySelector('.sheet'))return;const r=await wfCheck(t);if(!el.isConnected||el.querySelector('.sheet'))return;
  if(!r.wf){S.scanUrl=/^https?:\/\//i.test(t)?t:'';sheet(el,`<div class="pay-h">Not a WeFarm code</div><div class="scantxt">${esc(t)}</div>${S.scanUrl?`<button class="btn soft" data-act="scanLink">${I('ext')}Open link</button>`:''}`);return}
@@ -1431,7 +1434,7 @@ const ACT={
  foodConfirm:t=>{if(t.dataset.busy)return;t.dataset.busy=1;t.innerHTML='<span class="spin"></span>';
   setTimeout(()=>{t.innerHTML=I('check');setTimeout(()=>{const el=t.closest('.page'),pl=S.place,pre=preOrder(pl),slot=slotOf(pl),tot=cartTotal(pl),its=cartItems(pl),items=its.map(([k,q])=>{const[p,i]=k.split('|');return[MENU[p][i][0],q,MENU[p][i][1]*q]});
    S.balance-=tot;S.tx.unshift({t:'Food · '+pl,s:pre?`Pre-order · tomorrow ${slot}`:'Today '+CLOCK,a:-tot});S.order={n:S.orderN++,total:tot,slot,place:pl,items,pre};its.forEach(([k])=>delete S.cart[k]);
-   closeSheet(el);setTimeout(()=>{refresh('food');renderTabs()},330)},450)},900)},
+   closeSheet(el);setTimeout(()=>{refresh('food');renderTabs();if(pre)setTimeout(()=>{const n=document.querySelector('#lunchsec');n&&n.scrollIntoView({behavior:'smooth',block:'nearest'})},900)},330)},450)},900)},
  newOrder:()=>{S.order=null;refresh('food');renderTabs()},
  selScooter:t=>{if(S.ride)return;S.sel=t.dataset.v;S.rideDone=null;refresh('scooter')},
  unlock:t=>{t.innerHTML='<span class="spin"></span>';setTimeout(startRide,700)},
