@@ -605,6 +605,97 @@ a.tx{color:inherit;text-decoration:none}
 .body.si-note{padding-top:calc(var(--sb) + 12px)}
 .cell.si-out{justify-content:center;color:var(--tx2);font-weight:500}
 .cell.si-out+.cell.si-out::before{left:0}
+/* community: same layout as the H-FARM College app, navy accents */
+:root{--navy:#1A1F55}
+.page.whitep{background:#fff}
+.cm-tabs{display:flex;margin:0 16px;border-bottom:1px solid #E6E6EA}
+.cm-tabs button{flex:1;height:44px;font-size:15px;font-weight:600;color:#8A8B99;position:relative}
+.cm-tabs button.on{color:var(--navy)}
+.cm-tabs button.on::after{content:'';position:absolute;left:12%;right:12%;bottom:-1px;height:3px;border-radius:2px;background:var(--navy)}
+.cm-tools{position:relative;display:flex;gap:8px;padding:14px 16px}
+.cm-q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:42px;border-radius:12px;background:#EEEEF1;padding:0 12px;color:#8A8B99;cursor:text}
+.cm-q .i{width:18px;height:18px}
+.cm-q input{flex:1;min-width:0;background:none;font-size:15px;color:var(--tx)}.cm-q input::placeholder{color:#8A8B99}
+.cm-fb{display:flex;align-items:center;gap:6px;height:42px;padding:0 10px 0 12px;border-radius:12px;background:#EEEEF1;color:#55566A;font-size:15px;flex:none}
+.cm-fb .i{width:18px;height:18px}.cm-fb .cv{width:16px;height:16px;transition:transform .2s}.cm-fb.on .cv{transform:rotate(180deg)}
+.cm-fb b,.cm-sh b{min-width:20px;height:20px;border-radius:10px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 6px}
+.cm-panel{position:absolute;top:62px;left:40px;right:16px;z-index:6;background:#fff;border-radius:16px;box-shadow:0 18px 44px -12px rgba(20,22,60,.38),0 0 0 .5px rgba(0,0,0,.07);overflow:hidden;animation:fade .15s}
+.cm-pscroll{max-height:430px;overflow-y:auto;padding:2px 16px}
+.cm-sec+.cm-sec{border-top:1px solid #EEEEF1}
+.cm-sh{display:flex;align-items:center;gap:8px;width:100%;height:52px;font-size:16px;font-weight:600}
+.cm-sh .i{margin-left:auto;width:18px;height:18px;color:#666}
+.cm-opts{padding-bottom:8px}
+.cm-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:5px 0;text-align:left;font-size:15px;color:#222}
+.cm-opt span{flex:1;line-height:1.3}
+.cm-cb{width:24px;height:24px;border-radius:6px;border:1.5px solid #B9BAC6;display:grid;place-items:center;flex:none;color:#fff;transition:background .12s}
+.cm-cb .i{width:15px;height:15px;stroke-width:3;opacity:0}
+.cm-cb.on{background:var(--navy);border-color:var(--navy)}.cm-cb.on .i{opacity:1}
+.cm-pf{display:flex;gap:10px;padding:12px 14px;border-top:1px solid #EEEEF1}
+.cm-pf button{flex:1;height:44px;border-radius:10px;font-size:15px;font-weight:600}
+.cm-clear{border:1px solid #D6D7DE}.cm-done{background:var(--navy);color:#fff}
+.cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding:4px 16px 28px}
+.cm-card{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+.cm-ph{width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#DDE5D8}
+.cm-ph svg,.cm-ph img,.pp-ph svg,.pp-ph img{width:100%;height:100%;display:block;object-fit:cover}
+.cm-n{font-size:12px;font-weight:700;color:var(--navy);letter-spacing:.02em;text-align:center;line-height:1.3}
+.cm-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:60px 0;color:var(--tx2);font-size:15px}
+.pp-ph img{object-position:center 30%}
+.pp-ph{margin:8px 16px 0;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#DDE5D8}
+.pp-acts{padding:14px 16px 16px;border-bottom:1px solid #EEEEF1}
+.pp-dl{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:17px;background:#EEF0F6;color:var(--navy);font-size:14px}
+.pp-dl .i{width:18px;height:18px}
+.pp-name{text-align:center;font-size:24px;font-weight:700;padding:18px 16px;border-bottom:1px solid #EEEEF1}
+.pp-rows{border-bottom:1px solid #EEEEF1;padding:2px 0}
+.pp-row{display:flex;align-items:center;gap:12px;padding:16px}
+.pp-row>div{flex:1;min-width:0}.pp-row span{display:block;font-size:13px;color:var(--tx2)}.pp-row b{display:block;font-size:15px;font-weight:500;margin-top:3px;word-break:break-word}
+.pp-btn{display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:19px;background:#EEF0F6;color:var(--navy);font-size:14px;font-weight:700;text-decoration:none;flex:none}
+.pp-btn .i{width:18px;height:18px}
+.pp-link{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid #EEEEF1}
+.pp-link.nolink{cursor:default}
+.pp-ic{width:40px;height:40px;border-radius:50%;background:#EEF0F6;color:var(--navy);display:grid;place-items:center;flex:none}.pp-ic .i{width:20px;height:20px}
+.pp-link>div{flex:1;min-width:0}.pp-link b{display:block;font-size:15px;font-weight:600}.pp-link span{font-size:13px;color:var(--tx2)}
+.pp-link .chev{width:16px;height:16px;color:#C4C4C4}
+.pp-me{text-align:center;color:var(--tx2);font-size:14px;margin:22px}
+.pp-msg{margin:20px 16px 28px}
+/* calendar */
+.gc-cta{display:flex;align-items:center;gap:12px;margin:6px 16px 12px;padding:14px;border-radius:16px;background:#fff}
+.gc-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#E6EEFB;color:#2F6FEB;flex:none}.gc-ic .i{width:24px;height:24px}
+.gc-m{flex:1;min-width:0}.gc-m b{display:block;font-size:15px;font-weight:600}.gc-m span{display:block;font-size:13px;color:var(--tx2);margin-top:2px;line-height:1.3}
+.gc-btn{height:34px;padding:0 14px;border-radius:17px;background:#2F6FEB;color:#fff;font-size:14px;font-weight:600;flex:none}
+.gc-on{margin-top:6px}.gc-on .pill{align-self:center;flex:none}.gc-on .rm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-acc{display:flex;align-items:center;gap:12px;margin-top:20px;padding:12px 14px;border-radius:14px;border:1px solid #EAEAE6}
+.gc-acc .av{width:40px;height:40px;border-radius:50%}.gc-acc b{display:block;font-size:15px}.gc-acc span{font-size:13px;color:var(--tx2)}
+.cal-nav{display:flex;align-items:center;gap:4px;padding:4px 12px 10px 20px}
+.cal-nav b{flex:1;font-size:17px;font-weight:600}.cal-nav b small{display:block;font-size:12px;font-weight:500;color:var(--tx2)}
+.cal-nav button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff}
+.cal-nav button:disabled{opacity:.3;cursor:default}
+.cal-nav .i{width:18px;height:18px;stroke-width:2.2}
+.cal-nav .cal-today{width:auto;padding:0 12px;border-radius:17px;font-size:13px;font-weight:600;margin-right:4px;color:var(--acc)}
+.cal-week button{height:72px}
+.cal-dots{display:flex;gap:3px;height:5px;margin-top:5px}.cal-dots i{width:5px;height:5px;border-radius:50%;background:var(--c)}
+.week button.on .cal-dots i{background:#fff}
+.week button.today:not(.on) b{color:var(--acc)}
+.cal-it{display:flex;align-items:center;gap:12px;padding:13px 16px 13px 14px;cursor:pointer;position:relative}
+.cal-it+.cal-it{border-top:.5px solid var(--line)}
+.cal-it::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
+.cal-it .tm{width:46px;padding-left:4px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.cal-it .tm small{display:block;color:var(--tx3);font-weight:400}
+.cal-m{flex:1;min-width:0}.cal-m b{display:block;font-size:15px;font-weight:600;line-height:1.25}.cal-m span{display:block;font-size:13px;color:var(--tx2);margin-top:2px}
+.cal-m em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:600;color:#2F6FEB;margin-top:4px}.cal-m em .i{width:12px;height:12px;stroke-width:2.2}
+.cal-st{font-size:12px;font-weight:600;padding:4px 9px;border-radius:10px;flex:none;white-space:nowrap}
+.cal-st.ok{background:var(--gs);color:var(--g)}.cal-st.late,.cal-st.due{background:#FBEFD2;color:#946500}.cal-st.abs{background:#FDE7E5;color:var(--red)}
+.cal-st.now{background:var(--acc);color:#fff}.cal-st.up{background:#F1F1EF;color:#777}
+.cal-empty{padding:28px 16px;text-align:center;color:var(--tx2);font-size:14px}
+.cal-hint{font-size:12px;color:var(--tx3);text-align:center;margin:4px 28px 24px;line-height:1.4}
+.cs-h{display:flex;gap:12px}
+.cs-bar{width:5px;border-radius:3px;background:var(--c);flex:none}
+.cs-h b{display:block;font-size:20px;font-weight:600;line-height:1.25}.cs-h span{display:block;font-size:14px;color:var(--tx2);margin-top:3px}
+.cs-rows{margin:18px 0;background:#F6F6F4;border-radius:14px}
+.cs-r{display:flex;align-items:center;gap:12px;padding:13px 14px;font-size:15px}
+.cs-r+.cs-r{border-top:.5px solid var(--line)}
+.cs-r>.i{width:20px;height:20px;color:var(--tx2);flex:none}
+.cs-r span{flex:1}.cs-r .chev{width:16px;height:16px;color:#C4C4C4}
+.cs-r.lnk{cursor:pointer}.cs-r.ok>.i:first-child{color:var(--g)}.cs-r.late,.cs-r.abs{color:var(--red)}.cs-r.late>.i,.cs-r.abs>.i{color:var(--red)}
 </style>
 </head>
 <body>
@@ -744,7 +835,12 @@ package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73
 eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
 chevD:'<path d="m6 9 6 6 6-6"/>',
 chevU:'<path d="m18 15-6-6-6 6"/>',
-reset:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
+reset:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+/* community and calendar icons */
+filter:'<path d="M4 7h16M7 12h10M10 17h4"/>',
+cap:'<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8v4c1.4 1.4 3.4 2.2 5.5 2.2s4.1-.8 5.5-2.2v-4M21.5 9.5v5"/>',
+mail:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7.2 8.2 6 8.2-6"/>',
+download:'<path d="M7 17.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.4 3.8 3.8 0 0 1-.3 7.6"/><path d="M12 11.5v8M9 16.5l3 3 3-3"/>'
 };
 const I=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
 const LOGO='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#E8352B"/><path d="M32 13.5c-10.8 0-19.5 7.4-19.5 16.6 0 5.1 2.7 9.7 7 12.7l-1.4 7.3 8.3-4.2c1.8.5 3.7.7 5.6.7 10.8 0 19.5-7.4 19.5-16.5S42.8 13.5 32 13.5z" fill="#fff"/><path d="M32 40.5V30.5" stroke="#E8352B" stroke-width="2.6" stroke-linecap="round"/><path d="M32 31.5c0-4.3 3.1-7 7.4-7 0 4.3-3.1 7-7.4 7z" fill="#E8352B"/><path d="M32 34c0-3.5-2.6-5.7-6.1-5.7 0 3.5 2.6 5.7 6.1 5.7z" fill="#E8352B"/></svg>';
@@ -759,14 +855,15 @@ const MP={
  scooter:{name:'Scooter',icon:'scooter',color:'#0FAFB8',leg:'BIT runs it, WeFarm shows it'},
  match:{name:'Match',icon:'flame',color:'#B279EA',leg:'opt-in · meet people, date 18+'},
  parking:{name:'Parking',icon:'parking',color:'#6F84D2',leg:'new · live free spots'},
- timetable:{name:'Timetable',icon:'cal',color:'#8DB81B',leg:'from the official timetable'},
+ timetable:{name:'Timetable',icon:'cal',color:'#8DB81B',leg:'from the official timetable · Google Calendar sync'},
+ community:{name:'Community',icon:'users',color:'#1A1F55',leg:'from the H-FARM College app Community'},
  events:{name:'Events',icon:'star',color:'#27A862',leg:'new · campus events'},
  wallet:{name:'WeFarm Pay',icon:'wallet',color:'#F99A2C',leg:'new · euros + WeFarm Coin'},
  security:{name:'Security',icon:'shield',color:'#1FA35B',leg:'new · keys, coin rules, data'},
  parcels:{name:'Parcels',icon:'package',color:'#2BAA66',leg:'from the H-FARM App parcels'},
  memes:{name:'Cash Cow',icon:'smile',color:'#C9961A',coin:true,leg:'new · FARM mascot, meme maker'}
 };
-const GRID=['pass','lessons','food','scooter','match','parking','timetable','events','parcels','memes'];
+const GRID=['pass','lessons','timetable','community','food','scooter','match','parking','events','parcels','memes'];
 /* demo clock: fixed, so the demo behaves the same whenever it runs */
 const CLOCK='15:20',DEMO_DATE='Friday 11 December',TODAY=4;
 const NOW={course:'The Future of Digital Business',time:'14:30 – 18:00',room:'B3'};
@@ -784,6 +881,8 @@ const S={tab:'campus',balance:23.40,tx:[{t:'Top up · Apple Pay',s:'Yesterday',a
  grades:{},parcHist:false,
  mt:{on:false,date:false,paused:false,vis:'campus',comms:['College','Startup Center','H-FARM team'],ints:['Fintech','AI','Padel'],gone:[]},
  pk:{lot:null,sel:null},
+ cm:{tab:'students',q:'',open:false,sec:'year',f:{students:{year:['3'],prog:[],cls:[]},professors:{prog:[]},staff:{dept:[]}}},
+ cal:{wk:2,day:4,google:false,at:''},
  farm:{status:'loading',bal:FARM.snap.balance,pay:FARM.snap.pay,local:[],sent:0,to:'kenji',amt:5,frozen:false,at:0,busy:false}};
 
 const CHATS={
@@ -886,7 +985,7 @@ function banner(mp,title,body,onTap,ms=6000){const b=$('#banner'),m=MP[mp];
 function tabChats(){
  const unread=ORDER.reduce((s,k)=>s+(CHATS[k].badge||0),0);
  return `<div class="nav"><div></div><div class="nav-t">WeFarm${unread?` (${unread})`:''}</div><div class="nav-r"><button class="nav-btn" data-act="plus">${I('plus')}</button></div></div>
- <div class="scroll"><div class="search">${I('search')}Search</div><div class="chatlist">${ORDER.map(k=>{const c=CHATS[k],m=c.msgs[c.msgs.length-1];
+ <div class="scroll"><div class="search" data-open="community" style="cursor:pointer">${I('search')}Search people</div><div class="chatlist">${ORDER.map(k=>{const c=CHATS[k],m=c.msgs[c.msgs.length-1];
   const p=m.img?'[Cash Cow meme]':m.card?`[Mini Program] ${MP[m.card].name}`:(m.f==='r'?'':(c.group&&m.who?m.who+': ':''))+(m.text||'');
   return `<div class="ci" data-open="chat" data-arg="${k}">${avChat(c)}${c.badge?`<span class="badge">${c.badge}</span>`:''}<div class="ci-m"><div class="ci-top"><span class="ci-n">${c.name}</span><span class="ci-t">${c.time}</span></div><div class="ci-p">${esc(p)}</div></div></div>`}).join('')}</div></div>`}
 const TRACTOR='<svg viewBox="0 0 44 26" aria-hidden="true"><path fill="#111" d="M6 1.5h10.5l3 8.5H39a2 2 0 0 1 2 2v6.2h-3.6a5.6 5.6 0 0 0-10.8 0h-6.4A9.3 9.3 0 0 0 4 12.4V3.5a2 2 0 0 1 2-2zm2.5 3v5.6h8.2l-2-5.6z"/><rect x="31" y="2.5" width="2.6" height="7.5" rx="1.2" fill="#111"/><circle cx="11" cy="17" r="6.6" fill="none" stroke="#111" stroke-width="3"/><circle cx="11" cy="17" r="1.9" fill="#111"/><circle cx="32" cy="20.2" r="3.7" fill="none" stroke="#111" stroke-width="2.6"/></svg>';
@@ -906,7 +1005,7 @@ function tabCampus(){
  ${T(4,'green','data-open="events"','Events','Startup demo night, tonight at 18:30','cal','<div class="bt-dots"><i></i><i></i><i></i></div><div class="bt-badge">2</div>')}
  ${T(2,'teal','data-open="scooter"','Scooter',S.ride?`Riding ${S.ride.id}`:'4 scooters near you','scooter')}
  ${T(2,'blue','data-open="parking"','Parking',`P1 has ${S.park.P1} free spots`,'parking')}
- ${T(2,'lime','data-open="timetable"','Timetable','1 lesson today','book')}
+ ${T(2,'lime','data-open="timetable"','Timetable',S.cal.google?'Synced with Google':'1 lesson today','cal')}
  ${T(2,'orange','data-open="wallet"','WeFarm Pay',`Balance ${eur(S.balance)}`,'wallet')}
  ${T(4,'sky','data-open="scooter"','Weather','Rain from 18:00, when class ends','rain')}
  ${T(2,'green','data-open="parcels"','Parcels','1 to collect','package')}
@@ -915,6 +1014,7 @@ function tabDiscover(){
  const cell=(act,icon,c,l,right='')=>`<div class="cell" ${act} style="--c:${c}">${I(icon,'ci2')}<span class="cm">${l}</span>${right}${I('chevR','chev')}</div>`;
  return `<div class="nav"><div></div><div class="nav-t">Discover</div><div></div></div><div class="scroll">
  <div class="cells">${cell('data-open="moments"','aperture','#E0533A','Moments',`<span style="width:30px;height:30px;border-radius:5px;background:${COL.Giulia};color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600">G</span>`)}</div>
+ <div class="cells">${cell('data-open="community"','users','#1A1F55','Community')}</div>
  <div class="cells">${cell('data-open="scan"','scan','#2F6FEB','Scan')}${cell('data-act="openLunch"','users','#E85555','Lunch table')}</div>
  <div class="cells">${cell('data-open="events"','star','#D99A00','Events')}${cell('data-open="minis"','grid','#8A4FD8','Mini Programs')}</div></div>`}
 function tabMe(){
@@ -957,7 +1057,7 @@ function guestPassHtml(i){const g=S.guests[i];return `<div class="pay-h">Day pas
  <div class="gpark">${I('parking')}Visitors park in the visitors' lot</div><button class="btn green" data-act="guestSend" data-v="${i}">${I('send')}Send to ${g.n}</button>`}
 function lessonHead(){return `<div class="card lcard" style="margin-top:6px"><div class="tile-ic" style="--c:${MP.lessons.color}">${I('book')}</div><div><div class="lc-t">${NOW.course}</div><div class="lc-s">${NOW.time} · Room ${NOW.room}</div></div></div>`}
 const chk=`<span class="chk">${I('check','i-ok')}${I('x','i-no')}</span>`;
-function renderLessons(){return lessonHead()+lessonCheck()+lessonMore()}
+function renderLessons(){return lessonHead()+lessonCheck()+calRow('Timetable','margin:28px 16px 0')+lessonMore()}
 function lessonCheck(){const R=NOW.room;
  if(S.att==='idle')return `<div class="scan-cta"><button class="bigscan" data-act="attScan">${I('scan')}</button><div class="cta-l">Scan the class code</div><div class="cta-s">The code on the screen changes every 10 s</div></div><button class="linkbtn" data-act="attAway">Try it from outside the room</button>`;
  if(S.att==='camera')return `<div class="vf"><video class="cam" playsinline muted></video><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div><button class="linkbtn" data-act="attSim">Simulate</button>`;
@@ -973,6 +1073,7 @@ function lessonMore(){
  return `<div class="sec-h" style="margin-top:32px">Deadlines</div><div class="card">${due}</div><div class="sec-h">Latest grades</div><div class="card">${gr}</div><div style="height:24px"></div>`}
 function renderAttendance(){const plan=ATT.reduce((s,x)=>s+x.plan,0),miss=ATT.reduce((s,x)=>s+x.miss,0);
  return `<div class="best att"><div class="best-l">This semester</div><div class="best-n">${attPct()}%<span>attended</span></div><div class="best-s">${miss} of ${plan} h missed</div></div>
+ ${calRow('Lesson calendar')}
  <div class="sec-h split"><span>To justify</span><span>${JUSTIFY.length}</span></div>
  <div class="card">${JUSTIFY.map(([c,s,k])=>`<div class="tx"><div class="tm"><b>${c}</b><span>${s}</span></div><span class="pill ${k==='late'?'late':''}">${k==='late'?'Late':'Absent'} · to justify</span></div>`).join('')}</div>
  <div class="sec-h">By course</div>
@@ -1162,15 +1263,9 @@ function pkSheet(el,id,i){const L=LOTS.find(l=>l.id===id),s=pkLayout()[id].sp[i]
  const lat=(45.5646-s.y/111320).toFixed(6),lon=(12.4280+s.x/k).toFixed(6);
  sheet(el,`<div class="pk-sh"><b>${id} · Space ${i+1}</b><span class="pill ok">Free</span></div><div class="pay-s">${[s.cov&&'Covered',s.ev&&'EV charger',pkLayout()[id].walk+' min walk to College'].filter(Boolean).join(' · ')}</div>
  <a class="btn green pk-go" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving" target="_blank" rel="noopener">${I('pin')}Take me there</a>`)}
-function renderTimetable(){
- const list=TT[S.day];
- return `<div class="week">${WEEK.map(([d,n],i)=>`<button class="${i===S.day?'on':''}" data-act="day" data-v="${i}">${d}<b>${n}</b></button>`).join('')}</div>
- <div class="card" style="margin-top:12px">${list.map(([a,b,c,r])=>{const now=S.day===TODAY&&c===NOW.course;return `<div class="lesson" ${now?'data-open="lessons" style="cursor:pointer"':''}><div class="tm">${a}<small>${b}</small></div><div class="lm"><b>${c}</b><span>Room ${r}</span></div>${now?`<span class="pill">${S.att==='present'?'Present':'Now'}</span>`:''}</div>`}).join('')}${evLessons(S.day)}</div>`}
 const KINDS=['All','Talks','Career','Sport'];
 const evDay=e=>e.n==='11'?'Today':e.d[0]+e.d.slice(1).toLowerCase()+' '+e.n+' Dec';
 const evWeek=e=>WEEK.findIndex(w=>String(w[1])===e.n);
-/* events joined this week also show in the timetable */
-const evLessons=d=>EVENTS.map((e,i)=>S.going[i]&&evWeek(e)===d?`<div class="lesson" data-open="events" style="cursor:pointer"><div class="tm">${e.tm}<small>${e.end}</small></div><div class="lm"><b>${e.t}</b><span>${e.at}</span></div><span class="pill ok">Event</span></div>`:'').join('');
 function renderEvents(){return `<div class="chips">${KINDS.map(k=>`<button class="chip ${S.evKind===k?'on':''}" data-act="evKind" data-v="${k}">${k}</button>`).join('')}</div>
  <div class="card" style="margin-top:12px">${EVENTS.map((e,i)=>S.evKind!=='All'&&e.kind!==S.evKind?'':`<div class="ev" data-act="evOpen" data-v="${i}"><div class="ev-d">${e.d}<b>${e.n}</b></div><div class="ev-m"><b>${e.t}</b><span>${e.tm} · ${e.at}</span></div><button class="go ${S.going[i]?'on':''}" data-act="going" data-v="${i}">${S.going[i]?'Going':'Join'}</button></div>`).join('')}</div>`}
 /* detail sheet before joining, entrance ticket after */
@@ -1271,11 +1366,179 @@ function renderSecurity(){const f=S.farm.frozen;
  ${blk('#3E7BD6','server',SEC.data.h+lt,rws(SEC.data.rows))}<div style="height:24px"></div>`}
 function renderMoments(){return `<div class="mo-cover"><div class="mo-me"><span>Mattia Roncato</span><img class="av" src="avatar.png" alt=""></div></div>${POSTS.map((p,i)=>`<div class="post">${avP(p.n)}<div class="post-m"><div class="post-n">${p.n}</div><div class="post-t">${p.t}</div>${p.imgs.length?`<div class="post-imgs">${p.imgs.map(c=>`<i style="--c1:${c[0]};--c2:${c[1]}"></i>`).join('')}</div>`:''}<div class="post-f"><span>${p.time}</span><button class="${S.liked[i]?'on':''}" data-act="like" data-v="${i}">${I('heart')}${p.likes+(S.liked[i]?1:0)}</button></div></div></div>`).join('')}`}
 /* Explore all: the four groups of the deck, slide 4 */
-const MINI_GROUPS=[['Higher education',['lessons','attendance','timetable']],['Mobility',['scooter','parking']],['Campus life',['pass','food','match','events','parcels']],['Payments',['wallet','security','memes']]];
+const MINI_GROUPS=[['Higher education',['lessons','attendance','timetable']],['Mobility',['scooter','parking']],['Campus life',['pass','food','match','events','parcels','community']],['Payments',['wallet','security','memes']]];
 function renderMinis(){const ic=k=>k==='attendance'?`<span class="tile-ic" style="--c:${MP.lessons.color}">${I('check')}</span>`:mpIc(k),nm=k=>k==='attendance'?'Attendance':MP[k].name;
  return MINI_GROUPS.map(([h,ks])=>`<div class="sec-h">${h}</div><div class="card grid">${ks.map(k=>`<div class="tile" data-open="${k}">${ic(k)}${nm(k)}</div>`).join('')}</div>`).join('')}
 function renderScan(){return `<div class="scanbody"><div class="vf"><video class="cam" playsinline muted></video><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><div class="line"></div></div><div class="scan-l">One scanner for the whole campus</div>
  <div class="scan-demo"><div class="scan-sim">Simulate</div><button data-act="scanDemo" data-v="class">${I('book')}Class code</button><button data-act="scanDemo" data-v="scooter">${I('scooter')}Scooter</button><button data-act="scanDemo" data-v="gate">${I('id')}Gate</button><button data-act="scanDemo" data-v="friend">${I('user2')}Friend</button></div></div>`}
+
+/* ===== Community: same structure as the H-FARM College app (Students / Professors / Staff, search, filters, profile).
+   Every person here is invented: names, emails and portraits are illustrative, no real photos. ===== */
+const PROG={FY:'Foundation Year',BADM:'BA in Digital Management',AIDS:'BSc in AI & Data Science',AISM:'BSc in AI & Sports Management',BCE:'BSc in Business Creation & Entrepreneurship',DEF:'BSc in Digital Economics & Finance',DM:'BSc in Digital Management',IBS:'BSc in International Business Studies',MGC:'BSc in Marketing & Global Commerce',MSDI:'MSc in Digital Innovation'};
+const YEARS=['0','1','2','3','Master'];
+/* look: [skin, hair colour, hair style s/l/b/m/c, top colour, glasses, beard, jacket] */
+const SKIN=['#F1C9A5','#E6B38E','#CF9A72','#A9744E','#7E5235'],HAIRC=['#2B1E16','#4A3020','#6B4A2E','#A9773E','#D8B26A','#9A9A9A','#141414'];
+/* seeded random, for the invented portraits */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const CM_STU=[
+ ['mattia','Mattia','Roncato',3,'MGC','A',null],
+ ['luca','Luca','Moretti',3,'MGC','A',[1,1,'s','#2F3E5C',0,1],'luca'],
+ ['chiara','Chiara','Bassi',3,'MGC','A',[0,2,'l','#C2557A',0,0]],
+ ['kenji','Kenji','Watanabe',3,'MGC','A',[1,6,'s','#3E7BD6',1,0]],
+ ['giulia','Giulia','Ferri',3,'DM','A',[0,3,'l','#EDE4D6',0,0]],
+ ['sofia','Sofia','Galli',3,'MGC','B',[1,1,'m','#2BAA66',0,0]],
+ ['marco','Marco','De Luca',3,'BCE','A',[2,0,'b','#1B1B1B',0,1]],
+ ['alessia','Alessia','Conte',3,'AIDS','A',[1,4,'l','#7A86D8',1,0]],
+ ['pietro','Pietro','Marchetti',3,'DEF','A',[0,2,'c','#E2DCCF',0,0]],
+ ['tommaso','Tommaso','Rizzo',2,'BCE','A',[1,2,'s','#D9822B',0,0]],
+ ['beatrice','Beatrice','Fontana',2,'MGC','A',[0,0,'l','#1F3D2B',0,0]],
+ ['nicolo','Nicolò','Ferraro',2,'AISM','A',[2,0,'s','#0FAFB8',0,0]],
+ ['martina','Martina','Greco',2,'IBS','A',[2,0,'c','#E9514E',0,0]],
+ ['filippo','Filippo','Testa',2,'AIDS','A',[0,3,'s','#556070',1,0]],
+ ['aurora','Aurora','Colombo',2,'DM','B',[0,4,'m','#B37BEA',0,0]],
+ ['edoardo','Edoardo','Sartori',1,'MGC','A',[1,1,'c','#2D2D2D',0,0]],
+ ['ginevra','Ginevra','Villa',1,'BADM','A',[0,2,'l','#F6AD55',0,0]],
+ ['samuele','Samuele','Longo',1,'AISM','A',[2,0,'b','#E4E4E4',0,0]],
+ ['camilla','Camilla','Ricci',1,'DEF','A',[1,0,'m','#3B74D3',1,0]],
+ ['davide','Davide','Esposito',1,'IBS','A',[2,6,'s','#8FBF1A',0,1]],
+ ['lucia','Lucia','Barbieri',0,'FY','A',[0,3,'l','#4FD1C5',0,0]],
+ ['omar','Omar','Haddad',0,'FY','A',[3,6,'c','#EDE4D6',0,1]],
+ ['elisa','Elisa','Mancini','Master','MSDI','A',[0,1,'l','#2A2F34',1,0]],
+ ['gabriel','Gabriel','Santos','Master','MSDI','A',[3,0,'s','#FB9F2E',0,0]]];
+const CM_PROF=[
+ ['valenti','Paolo','Valenti',['The Future of Digital Business'],['MGC','DM','BCE'],[0,5,'s','#2A2F34',1,1,1]],
+ ['benedetti','Laura','Benedetti',['Consumer Insight'],['MGC','DM'],[1,2,'m','#6F84D2',0,0,1]],
+ ['neri','Stefano','Neri',['Ethics and Sustainability'],['MGC','IBS','DEF'],[0,5,'b','#3D4A3E',0,0,1]],
+ ['lombardi','Anna','Lombardi',['AI Video Production'],['MGC','AIDS'],[1,6,'l','#8A4FD8',1,0,1]],
+ ['russo','Fabio','Russo',['Machine Learning'],['AIDS','AISM'],[2,0,'s','#1E2A44',1,1,1]],
+ ['serra','Claudia','Serra',['Corporate Finance'],['DEF','BCE'],[0,4,'m','#9B2C3B',0,0,1]],
+ ['pellegrini','Marta','Pellegrini',['Data Visualization'],['AIDS','MSDI'],[1,1,'c','#2F6F6A',1,0,1]],
+ ['gatti','Roberto','Gatti',['Entrepreneurship Lab'],['BCE','MSDI'],[1,5,'b','#4B4B4B',0,1,1]]];
+const CM_STAFF=[
+ ['leone','Francesca','Leone','Student Office','Enrolment, certificates and exams','Building A, ground floor',[0,2,'l','#E8352B',0,0]],
+ ['bruno','Matteo','Bruno','Campus Services','Food, parking and parcels','Reception, Building A',[1,0,'s','#0FAFB8',0,1]],
+ ['riva','Valentina','Riva','Career Service','Internships and jobs on campus','College hall',[1,3,'m','#2BAA66',0,0]],
+ ['fabbri','Simone','Fabbri','IT Help Desk','Accounts, Wi-Fi and devices','Building B, room 4',[0,1,'b','#2F3E5C',1,0]],
+ ['costa','Elena','Costa','Innovation','Innovation projects with companies','Startup Center',[1,1,'l','#4FD1C5',0,0]],
+ ['marini','Leo','Marini','Events','Campus events and demo nights','Main hall',[2,0,'c','#7F9CF5',0,0]]];
+const mailOf=(f,l,dom)=>(f+'.'+l).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'')+'@'+dom;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const CM={
+ students:CM_STU.map(([id,f,l,y,pc,sec,look,chat])=>({id,role:'students',f,l,n:f+' '+l,y,prog:PROG[pc],cls:y===0?'FY '+sec:y==='Master'?pc+' '+sec:`${pc} ${y}${sec}`,email:mailOf(f,l,'student.h-farm.com'),look,chat,sub:PROG[pc]})),
+ professors:CM_PROF.map(([id,f,l,courses,pcs,look])=>({id,role:'professors',f,l,n:f+' '+l,courses,progs:pcs.map(c=>PROG[c]),email:mailOf(f,l,'h-farm.com'),look,sub:courses.join(' ')})),
+ staff:CM_STAFF.map(([id,f,l,dept,job,where,look])=>({id,role:'staff',f,l,n:f+' '+l,dept,job,where,email:mailOf(f,l,'h-farm.com'),look,sub:dept+' '+job}))};
+for(const k in CM)CM[k].sort((a,b)=>a.l.localeCompare(b.l));
+const CMI={};for(const k in CM)CM[k].forEach((p,i)=>{p.seed=(k.length*97+i*131)|0;CMI[p.id]=p});
+const FSEC={students:[['year','Year'],['prog','Degree Program'],['cls','Class']],professors:[['prog','Degree Program']],staff:[['dept','Department']]};
+const cmOpts=(tab,k)=>k==='year'?YEARS:k==='prog'?Object.values(PROG).filter(v=>tab==='students'||v!=='Foundation Year'):k==='cls'?[...new Set(CM.students.map(p=>p.cls))].sort():[...new Set(CM.staff.map(p=>p.dept))].sort();
+const cmVals=(k,p)=>k==='year'?[String(p.y)]:k==='prog'?(p.progs||[p.prog]):k==='cls'?[p.cls]:[p.dept];
+const cmCount=tab=>Object.values(S.cm.f[tab]).reduce((s,a)=>s+a.length,0);
+/* illustrated portrait in the style of the College photos: a person in front of the glass and greenery */
+function portrait(p){const L=p.look,u='pt'+p.id,r=rng(p.seed+7),sk=SKIN[L[0]],hc=HAIRC[L[1]],hs=L[2];
+ const blobs=Array.from({length:10},()=>`<circle cx="${(r()*120).toFixed(1)}" cy="${(60+r()*60).toFixed(1)}" r="${(10+r()*18).toFixed(1)}" fill="${['#5E8A45','#4F7A3A','#7AA35B','#8DB36C','#3F6A30'][Math.floor(r()*5)]}" opacity=".55"/>`).join('');
+ const front={s:'M44 55C43 40 51 33 60 33C70 33 77 40 76 55C73 46 67 42 60 42C53 42 47 46 44 55Z',l:'M45 53C45 41 52 35 60 35C69 35 75 41 75 53C70 45 63 42 57 43C51 44 47 48 45 53Z',b:'M45 50C46 40 52 37 60 37C68 37 74 40 75 50C71 45 66 43.5 60 43.5C54 43.5 49 45 45 50Z',m:'M45 52C45 41 52 36 60 36C68 36 75 41 75 52C71 46 66 43 60 43C54 43 49 46 45 52Z'}[hs];
+ const curly=hs==='c'?[[47,45,7],[53,38,8],[62,36,8.5],[70,40,7.5],[75,48,5.5],[45,52,5]].map(([x,y,rr])=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="${hc}"/>`).join(''):'';
+ return `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7ECE6"/><stop offset=".42" stop-color="#C3D3BA"/><stop offset=".64" stop-color="#7FA463"/><stop offset="1" stop-color="#4C7536"/></linearGradient></defs>
+ <rect width="120" height="120" fill="url(#${u})"/><rect y="16" width="120" height="3" fill="#fff" opacity=".35"/>${blobs}
+ <rect x="14" width="5" height="120" fill="#7E878A" opacity=".55"/><rect x="101" width="4" height="120" fill="#7E878A" opacity=".45"/>
+ ${hs==='l'?`<path d="M42 56C40 38 50 31 60 31C71 31 80 38 78 56L81 86C74 90 46 90 39 86Z" fill="${hc}"/>`:''}
+ <path d="M18 120C20 94 36 84 60 84C84 84 100 94 102 120Z" fill="${L[3]}"/>${L[6]?'<path d="M52 84.5 60 101 68 84.5Z" fill="#F4F4F2"/><path d="M52 84.5 57 98 49 92Z M68 84.5 63 98 71 92Z" fill="#000" opacity=".18"/>':'<path d="M50 85Q60 92 70 85" stroke="#000" stroke-opacity=".14" stroke-width="2" fill="none"/>'}
+ <path d="M52 70h16v15c-2 3-5 4.5-8 4.5s-6-1.5-8-4.5Z" fill="${sk}"/><path d="M52 76c5 3 11 3 16 0v-6H52Z" fill="#000" opacity=".1"/>
+ <ellipse cx="45" cy="58" rx="2.6" ry="4" fill="${sk}"/><ellipse cx="75" cy="58" rx="2.6" ry="4" fill="${sk}"/><ellipse cx="60" cy="56" rx="15" ry="18" fill="${sk}"/>
+ ${L[5]?`<path d="M45.5 59C46 72 52 76.5 60 76.5S74 72 74.5 59C72 65 67 68 60 68S48 65 45.5 59Z M55 63.5C57 62.4 63 62.4 65 63.5C63 64.8 57 64.8 55 63.5Z" fill="${hc}" opacity=".88"/>`:''}
+ <path d="M51.5 52.6h5M63.5 52.6h5" stroke="${hc}" stroke-width="1.4" stroke-linecap="round"/>
+ <circle cx="54.5" cy="57" r="1.5" fill="#2A2522"/><circle cx="65.5" cy="57" r="1.5" fill="#2A2522"/>
+ <path d="M56.5 66Q60 68.3 63.5 66" stroke="#7A3F30" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+ ${L[4]?'<g fill="none" stroke="#222" stroke-width="1.3"><rect x="49.5" y="53.2" width="10" height="7.5" rx="2.5"/><rect x="60.5" y="53.2" width="10" height="7.5" rx="2.5"/><path d="M59.5 56h1"/></g>':''}
+ ${curly}${hs==='m'?`<circle cx="60" cy="31" r="6.5" fill="${hc}"/>`:''}${front?`<path d="${front}" fill="${hc}"/>`:''}</svg>`}
+const photo=p=>p.look?portrait(p):'<img src="avatar.png" alt="">';
+function cmList(){const tab=S.cm.tab,f=S.cm.f[tab],q=norm(S.cm.q.trim());
+ return CM[tab].filter(p=>{if(q&&!norm(p.n+' '+p.sub).includes(q))return false;
+  for(const k in f)if(f[k].length&&!f[k].some(v=>cmVals(k,p).includes(v)))return false;return true})}
+function cmGrid(){const L=cmList();
+ if(!L.length)return `<div class="cm-empty">Nobody matches your search<button class="lk" data-act="cmClear">Clear all filters</button></div>`;
+ return L.map(p=>`<button class="cm-card" data-open="person" data-arg="${p.id}"><div class="cm-ph">${photo(p)}</div><div class="cm-n">${esc(p.n.toUpperCase())}</div></button>`).join('')}
+function cmPanel(){const tab=S.cm.tab,f=S.cm.f[tab];
+ return `<div class="cm-panel"><div class="cm-pscroll">${FSEC[tab].map(([k,l])=>{const o=S.cm.sec===k,n=f[k].length;
+  return `<div class="cm-sec"><button class="cm-sh" data-act="cmSec" data-v="${k}">${l}${n?`<b>${n}</b>`:''}${I(o?'chevD':'chevR')}</button>${o?`<div class="cm-opts">${cmOpts(tab,k).map(v=>`<button class="cm-opt" data-act="cmPick" data-k="${k}" data-v="${esc(v)}"><span>${esc(v)}</span><i class="cm-cb ${f[k].includes(v)?'on':''}">${I('check')}</i></button>`).join('')}</div>`:''}</div>`}).join('')}</div>
+ <div class="cm-pf"><button class="cm-clear" data-act="cmClear">Clear all</button><button class="cm-done" data-act="cmDone">Done</button></div></div>`}
+function renderCommunity(){const tab=S.cm.tab,n=cmCount(tab);
+ return `<div class="cm-tabs">${[['students','Students'],['professors','Professors'],['staff','Staff']].map(([k,l])=>`<button class="${k===tab?'on':''}" data-act="cmTab" data-v="${k}">${l}</button>`).join('')}</div>
+ <div class="cm-tools"><label class="cm-q">${I('search')}<input data-cmq placeholder="Search" value="${esc(S.cm.q)}" autocomplete="off"></label><button class="cm-fb ${S.cm.open?'on':''}" data-act="cmFilter">${I('filter')}Filter${n?`<b>${n}</b>`:''}${I('chevD','cv')}</button>${S.cm.open?cmPanel():''}</div>
+ <div class="cm-grid" id="cm-grid">${cmGrid()}</div>`}
+function renderPerson(id){const p=CMI[id],me=id==='mattia';
+ const row=(l,v,btn)=>`<div class="pp-row"><div><span>${l}</span><b>${esc(v)}</b></div>${btn||''}</div>`;
+ const mailBtn=`<a class="pp-btn" href="mailto:${p.email}">${I('mail')}Email</a>`;
+ let rows,link='';
+ if(p.role==='students'){rows=row('Degree Program',p.prog,`<button class="pp-btn" data-act="cmCopy" data-v="${esc(p.prog)}">${I('cap')}Copy</button>`)+row('Email',p.email,mailBtn);
+  const mine=p.cls==='MGC 3A',yl=p.y==='Master'?'Master':p.y===0?'Foundation year':'Year '+p.y;
+  link=`<div class="pp-link" ${mine?'data-open="chat" data-arg="class"':`data-act="cmClass" data-v="${id}"`}><span class="pp-ic">${I(mine?'chat':'users')}</span><div><b>${p.cls}</b><span>${yl} · ${mine?'class group chat':'see classmates'}</span></div>${I('chevR','chev')}</div>`}
+ else if(p.role==='professors'){rows=row('Teaches',p.courses.join(', '))+row('Email',p.email,mailBtn);
+  link=`<div class="pp-link" data-open="timetable"><span class="pp-ic">${I('cal')}</span><div><b>Lessons in your calendar</b><span>${p.progs.length} degree programs</span></div>${I('chevR','chev')}</div>`}
+ else{rows=row('Department',`${p.dept} · ${p.job}`)+row('Email',p.email,mailBtn);
+  link=`<div class="pp-link nolink"><span class="pp-ic">${I('pin')}</span><div><b>${p.where}</b><span>Where to find ${p.f}</span></div></div>`}
+ return `<div class="pp-ph">${photo(p)}</div><div class="pp-acts"><button class="pp-dl" data-act="cmDownload">${I('download')}Download</button></div>
+ <div class="pp-name">${esc(p.n)}</div><div class="pp-rows">${rows}</div>${link}
+ ${me?`<div class="pp-me">This is you</div>`:`<div class="pp-msg"><button class="btn green" data-act="cmMsg" data-v="${id}">${I('chat')}Message on WeFarm</button></div>`}`}
+
+/* ===== Calendar: lessons by week with their attendance, plus a simulated Google Calendar connection ===== */
+const CALW=[new Date(2026,10,23),new Date(2026,10,30),new Date(2026,11,7),new Date(2026,11,14)],CW_NOW=2;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DN=['Mon','Tue','Wed','Thu','Fri'],DFULL=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+const dayDate=(w,i)=>{const d=new Date(CALW[w]);d.setDate(d.getDate()+i);return d};
+const wkLabel=w=>{const a=dayDate(w,0),b=dayDate(w,4);return a.getMonth()===b.getMonth()?`${a.getDate()} – ${b.getDate()} ${MON[b.getMonth()]}`:`${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]}`};
+const CCOL={'The Future of Digital Business':'#E8352B','Consumer Insight':'#3B74D3','Ethics and Sustainability':'#2BAA66','AI Video Production':'#B37BEA'};
+const CPROF={'The Future of Digital Business':'valenti','Consumer Insight':'benedetti','Ethics and Sustainability':'neri','AI Video Production':'lombardi'};
+/* the same two cases listed under "To justify" in Attendance */
+const ABS={'12-1|Consumer Insight':['late','Late · 15 min'],'11-25|AI Video Production':['abs','Absent · 3 h']};
+const GACC='mattia.roncato@student.h-farm.com';
+/* what the Google Calendar sync adds on top of the lessons */
+const GEV=[
+ {w:1,i:3,a:'16:00',b:'17:00',t:'Career coaching',s:'Career Service · College hall'},
+ {w:2,i:1,a:'12:30',b:'13:15',t:'Consumer Insight · team call',s:'Google Meet'},
+ {w:2,i:2,a:'17:00',b:'18:30',t:'FODB group work',s:'Library, Building C'},
+ {w:2,i:3,a:'18:00',t:'Group presentation slides',s:'The Future of Digital Business',due:true},
+ {w:2,i:4,a:'18:30',b:'21:00',t:'Startup demo night',s:'Main hall'},
+ {w:3,i:0,a:'13:00',b:'14:00',t:'Lunch with founders',s:'Bistrot'},
+ {w:3,i:2,a:'10:00',b:'13:00',t:'Internship fair',s:'Auditorium'}];
+function lessonState(w,i,a,b,c){const d=dayDate(w,i);
+ if(w<CW_NOW||(w===CW_NOW&&i<TODAY)){const x=ABS[`${d.getMonth()+1}-${d.getDate()}|${c}`];return x?{k:x[0],t:x[1]}:{k:'ok',t:'Present'}}
+ if(w===CW_NOW&&i===TODAY){const n=toMin(CLOCK);if(toMin(b)<=n)return{k:'ok',t:'Present'};if(toMin(a)<=n)return S.att==='present'?{k:'ok',t:'Present · '+S.attTime}:{k:'now',t:'Now · Check in'}}
+ return{k:'up',t:'Upcoming'}}
+function calItems(w,i){
+ const L=(TT[i]||[]).map(([a,b,c,r])=>({kind:'lesson',a,b,c,r,st:lessonState(w,i,a,b,c)}));
+ /* events joined in Events show up this week, before the Google copy of the same event */
+ const E=w===CW_NOW?EVENTS.map((e,k)=>S.going[k]&&evWeek(e)===i?{kind:'g',a:e.tm,b:e.end,t:e.t,s:e.at,ev:k}:null).filter(Boolean):[];
+ const G=S.cal.google?GEV.filter(e=>e.w===w&&e.i===i&&!E.some(x=>x.t===e.t)).map(e=>({kind:'g',...e})):[];
+ return [...L,...E,...G].sort((x,y)=>toMin(x.a)-toMin(y.a))}
+const itCol=it=>it.kind==='lesson'?CCOL[it.c]:'#2F6FEB';
+function renderCalendar(){const C=S.cal,w=C.wk,items=calItems(w,C.day),d=dayDate(w,C.day);
+ const top=C.google?`<div class="card row gc-on" data-act="calAcct" style="--c:#2F6FEB"><span class="ri">${I('cal')}</span><span class="rm">Google Calendar<small>${GACC}</small></span><span class="pill ok">Synced ${C.at}</span></div>`
+  :`<div class="gc-cta"><div class="gc-ic">${I('cal')}</div><div class="gc-m"><b>Connect Google Calendar</b><span>Lessons, deadlines and school events in one place</span></div><button class="gc-btn" data-act="calConnect">Connect</button></div>`;
+ const nav=`<div class="cal-nav"><b>${wkLabel(w)}${w===CW_NOW?'<small>This week</small>':''}</b>${w!==CW_NOW?'<button class="cal-today" data-act="calToday">Today</button>':''}<button data-act="calWk" data-d="-1" aria-label="Previous week" ${w===0?'disabled':''}>${I('chevL')}</button><button data-act="calWk" data-d="1" aria-label="Next week" ${w===CALW.length-1?'disabled':''}>${I('chevR')}</button></div>`;
+ const week=`<div class="week cal-week">${DN.map((n,i)=>{const its=calItems(w,i);return `<button class="${i===C.day?'on':''} ${w===CW_NOW&&i===TODAY?'today':''}" data-act="calDay" data-v="${i}">${n}<b>${dayDate(w,i).getDate()}</b><span class="cal-dots">${its.slice(0,3).map(it=>`<i style="--c:${itCol(it)}"></i>`).join('')}</span></button>`}).join('')}</div>`;
+ const list=items.map((it,k)=>it.kind==='lesson'
+  ?`<div class="cal-it" data-act="calOpen" data-v="${k}" style="--c:${itCol(it)}"><div class="tm">${it.a}<small>${it.b}</small></div><div class="cal-m"><b>${it.c}</b><span>Room ${it.r} · ${CMI[CPROF[it.c]].n}</span></div><span class="cal-st ${it.st.k}">${it.st.t}</span></div>`
+  :`<div class="cal-it" data-act="calOpen" data-v="${k}" style="--c:${itCol(it)}"><div class="tm">${it.a}<small>${it.b||''}</small></div><div class="cal-m"><b>${it.t}</b><span>${it.s}</span><em>${it.ev!=null?I('star')+'WeFarm Events':I('cal')+'Google Calendar'}</em></div>${it.due?'<span class="cal-st due">Due</span>':''}</div>`).join('');
+ const nl=items.filter(x=>x.kind==='lesson').length,ne=items.length-nl;
+ return top+nav+week+`<div class="sec-h split"><span>${DFULL[C.day]} ${d.getDate()} ${MONF[d.getMonth()]}</span><span>${nl} lesson${nl===1?'':'s'}${ne?` · ${ne} more`:''}</span></div>
+ <div class="card">${list||'<div class="cal-empty">No lessons this day</div>'}</div>
+ <div class="cal-hint">${C.google?'Lessons come from H-FARM, everything else from your Google Calendar.':'Lessons come from H-FARM. Connect Google Calendar to add your deadlines and events.'}</div>`}
+function calSheet(it){const C=S.cal,d=dayDate(C.wk,C.day),when=`${DFULL[C.day]} ${d.getDate()} ${MON[d.getMonth()]} · ${it.a}${it.b?' – '+it.b:''}`;
+ const head=(t)=>`<div class="cs-h" style="--c:${itCol(it)}"><span class="cs-bar"></span><div><b>${t}</b><span>${when}</span></div></div>`;
+ if(it.kind==='g')return head(it.t)+`<div class="cs-rows"><div class="cs-r">${I(it.s==='Google Meet'?'globe':'pin')}<span>${it.s}</span></div><div class="cs-r">${I('cal')}<span>${it.ev!=null?'From WeFarm Events':'From your Google Calendar'}</span></div>${it.due?`<div class="cs-r">${I('check')}<span>Already submitted</span></div>`:''}</div><button class="btn soft" data-act="calClose">Close</button>`;
+ const pr=CMI[CPROF[it.c]],st=it.st,att={ok:['check','Present'],late:['x','Late · to justify'],abs:['x','Absent · to justify'],now:['scan','Not checked in yet'],up:['cal','Attendance opens when the lesson starts']}[st.k];
+ return head(it.c)+`<div class="cs-rows"><div class="cs-r">${I('pin')}<span>Room ${it.r}</span></div>
+ <div class="cs-r lnk" data-act="calProf" data-v="${pr.id}">${I('user')}<span>${pr.n}</span>${I('chevR','chev')}</div>
+ <div class="cs-r ${st.k}">${I(att[0])}<span>${st.k==='ok'&&st.t!=='Present'?st.t:att[1]}</span></div>
+ ${C.google?`<div class="cs-r">${I('cal')}<span>Also in your Google Calendar</span></div>`:''}</div>
+ ${st.k==='now'?`<button class="btn green" data-act="calCheckin">${I('scan')}Check in</button>`:st.k==='late'||st.k==='abs'?`<button class="btn green" data-act="calJustify">Justify</button>`:`<button class="btn soft" data-act="calClose">Close</button>`}`}
+function gcConnectHtml(){return `<div class="lost-ic">${I('cal')}</div><div class="lost-t">Connect your calendar</div><div class="pay-s">WeFarm reads your H-FARM Google Calendar and shows every lesson and school commitment in one place.</div>
+ <div class="gc-acc"><img class="av" src="avatar.png" alt=""><div><b>Mattia Roncato</b><span>${GACC}</span></div></div>
+ <div class="cs-rows"><div class="cs-r">${I('eye')}<span>See your calendar events</span></div><div class="cs-r">${I('shield')}<span>View only, WeFarm never edits or deletes them</span></div></div>
+ <button class="btn green" data-act="calAllow">Allow access</button><div class="hint">Prototype: simulated, no real Google sign-in</div>`}
+function calRefresh(){refresh('timetable');refresh('lessons');refresh('attendance');renderTabs()}
+const calRow=(l,style='')=>`<div class="card row" data-open="timetable" style="--c:#2F6FEB;${style}"><span class="ri">${I('cal')}</span><span class="rm">${l}<small>${S.cal.google?'Synced with Google Calendar':'Every lesson with its attendance'}</small></span>${I('chevR','chev')}</div>`;
 
 const PAGES={
  chat:{title:a=>CHATS[a].name,cls:'chatp',render:renderChat,right:()=>`<button class="nav-btn">${I('more')}</button>`,
@@ -1291,7 +1554,9 @@ const PAGES={
  parking:{render:renderParking,mount:el=>every(el,3500,()=>{S.park.P1=Math.max(8,Math.min(18,S.park.P1+(Math.random()<.5?-1:1)));S.park.P4=Math.max(40,Math.min(60,S.park.P4+(Math.random()<.5?-1:1)));
   ['P1','P4'].forEach(id=>{pkSync(id);const L=LOTS.find(l=>l.id===id),n=el.querySelector('#lf-'+id);if(n)n.textContent=S.park[id]+' free';const sb=el.querySelector('#ls-'+id);if(sb)sb.textContent=pkSub(L);const pb=el.querySelector('#pb-'+id);if(pb)pb.textContent=S.park[id]});
   const big=el.querySelector('#p1big');if(big)big.firstChild.textContent=lotFree(pkBest().id)})},
- timetable:{render:renderTimetable},
+ timetable:{render:renderCalendar},
+ community:{render:renderCommunity,cls:'whitep'},
+ person:{title:a=>CMI[a].n,nocap:true,cls:'whitep',render:renderPerson},
  events:{render:renderEvents},
  wallet:{title:()=>'WeFarm Pay',nocap:true,render:renderWallet,mount:()=>farmLoad()},
  security:{title:()=>SEC.title,nocap:true,render:renderSecurity},
@@ -1487,12 +1752,11 @@ const ACT={
   if(!free){toast(L.id+' is full','x');return}
   const prev=S.pk.sel;S.pk.sel=L.id+'-'+free[1];const pg=t.closest('.page');
   if(prev){const r=pg.querySelector('#ps-'+prev);if(r)r.classList.remove('sel')}pg.querySelector('#ps-'+S.pk.sel).classList.add('sel');pkSheet(pg,L.id,free[1])},
- day:t=>{S.day=+t.dataset.v;refresh('timetable')},
  going:t=>{const el=t.closest('.page'),i=t.dataset.v;if(!S.going[i]){S.going[i]=true;refresh('events')}sheetR(el,evHtml(i))},
  evOpen:t=>sheetR(t.closest('.page'),evHtml(t.dataset.v)),
  evJoin:t=>{const i=t.dataset.v,b=t.closest('.page').querySelector(`.go[data-v="${i}"]`);S.going[i]=true;if(b){b.classList.add('on');b.textContent='Going'}shFill(t.closest('.sheet'),evHtml(i))},
  evLeave:t=>{S.going[t.dataset.v]=false;shut(t.closest('.page'))},
- evTT:t=>{S.day=evWeek(EVENTS[t.dataset.v]);shut(t.closest('.page'));open('timetable')},
+ evTT:t=>{S.cal.wk=CW_NOW;S.cal.day=evWeek(EVENTS[t.dataset.v]);shut(t.closest('.page'));open('timetable')},
  evKind:t=>{S.evKind=t.dataset.v;refresh('events')},
  guestNew:t=>sheetR(t.closest('.page'),guestHtml()),
  gDay:t=>{S.gDay=t.dataset.v;t.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===t))},
@@ -1520,6 +1784,41 @@ const ACT={
  send:t=>send(t.dataset.v),
  scanOk:t=>closeSheet(t.closest('.page')),
  scanLink:()=>{if(!/^https?:\/\//i.test(S.scanUrl))return;const a=document.createElement('a');a.href=S.scanUrl;a.target='_blank';a.rel='noopener noreferrer';a.click()},
+ /* community */
+ cmTab:t=>{const v=t.dataset.v;S.cm.tab=v;S.cm.open=false;S.cm.sec=FSEC[v][0][0];refresh('community')},
+ cmFilter:()=>{S.cm.open=!S.cm.open;refresh('community')},
+ cmSec:t=>{S.cm.sec=S.cm.sec===t.dataset.v?'':t.dataset.v;refresh('community')},
+ cmPick:t=>{const a=S.cm.f[S.cm.tab][t.dataset.k],v=t.dataset.v,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);
+  const ps=document.querySelector('.cm-pscroll'),st=ps?ps.scrollTop:0;refresh('community');const np=document.querySelector('.cm-pscroll');if(np)np.scrollTop=st},
+ cmClear:()=>{const f=S.cm.f[S.cm.tab];for(const k in f)f[k]=[];S.cm.q='';refresh('community')},
+ cmDone:()=>{S.cm.open=false;refresh('community')},
+ cmDownload:()=>toast('Saved to Photos','download'),
+ cmCopy:t=>{try{navigator.clipboard.writeText(t.dataset.v).catch(()=>{})}catch(e){}toast('Copied')},
+ cmClass:t=>{const p=CMI[t.dataset.v];Object.assign(S.cm,{tab:'students',q:'',open:false,sec:'cls'});S.cm.f.students={year:[],prog:[],cls:[p.cls]};
+  const prev=stack[stack.length-2];if(prev&&prev.dataset.id==='community'){back();refresh('community')}else open('community')},
+ cmMsg:t=>{const p=CMI[t.dataset.v];if(p.chat&&CHATS[p.chat]){if(!ORDER.includes(p.chat))ORDER.unshift(p.chat);open('chat',p.chat);return}
+  const k='c_'+p.id;if(!CHATS[k]){COL[p.n]=p.look[3];CHATS[k]={name:p.n,time:'now',msgs:[{f:'sys',text:`You found ${p.f} in Community`}],reply:p.role==='students'?'hey! sure, tell me':'Hi Mattia, how can I help?'};ORDER.unshift(k)}open('chat',k)},
+ /* calendar */
+ calWk:t=>{const C=S.cal;C.wk=Math.max(0,Math.min(CALW.length-1,C.wk+ +t.dataset.d));C.day=C.wk===CW_NOW?TODAY:0;refresh('timetable')},
+ calToday:()=>{S.cal.wk=CW_NOW;S.cal.day=TODAY;refresh('timetable')},
+ calDay:t=>{S.cal.day=+t.dataset.v;refresh('timetable')},
+ calOpen:t=>{const it=calItems(S.cal.wk,S.cal.day)[+t.dataset.v];if(it)sheet(t.closest('.page'),calSheet(it))},
+ calClose:t=>closeSheet(t.closest('.page')),
+ calProf:t=>{const v=t.dataset.v;closeSheet(t.closest('.page'));setTimeout(()=>open('person',v),200)},
+ calCheckin:t=>{closeSheet(t.closest('.page'));setTimeout(()=>open('lessons'),200)},
+ calJustify:t=>{closeSheet(t.closest('.page'));setTimeout(()=>open('attendance'),200)},
+ calConnect:t=>sheet(t.closest('.page'),gcConnectHtml()),
+ calAllow:t=>{if(t.dataset.busy)return;t.dataset.busy=1;t.innerHTML='<span class="spin"></span>';const sh=t.closest('.sheet'),pg=sh.closest('.page');
+  const alive=()=>sh.isConnected&&sh.classList.contains('in'),nl=Object.values(TT).reduce((s,x)=>s+x.length,0),ne=GEV.filter(e=>e.w===CW_NOW).length;
+  setTimeout(()=>{if(!alive())return;
+   shSet(sh,`<div class="pay-h">${I('cal')}Google Calendar</div><ul class="checks"><li class="wait" data-g="1">${chk}<span class="cl">Lessons</span><em>${nl} this week</em></li><li class="idle" data-g="2">${chk}<span class="cl">Deadlines and events</span><em>${ne} this week</em></li><li class="idle" data-g="3">${chk}<span class="cl">Attendance linked</span><em>${attPct()}%</em></li></ul><div id="gres"></div>`);
+   [1,2,3].forEach(i=>setTimeout(()=>{if(!alive())return;sh.querySelector(`[data-g="${i}"]`).className='ok';const nx=sh.querySelector(`[data-g="${i+1}"]`);if(nx)nx.className='wait'},700*i));
+   setTimeout(()=>{if(!alive())return;S.cal.google=true;S.cal.at=CLOCK;
+    sh.querySelector('#gres').innerHTML=`<div class="done-mini sh"><div class="res-ic">${I('check')}</div><div><b>Calendar connected</b><span>${GACC}</span></div></div><button class="btn green" data-act="calDone">Done</button>`;
+    const bg=pg.querySelector('.sheet-bg');if(bg)bg.onclick=()=>{closeSheet(pg);setTimeout(calRefresh,340)}},2350)},900)},
+ calDone:t=>{closeSheet(t.closest('.page'));setTimeout(calRefresh,340)},
+ calAcct:t=>sheet(t.closest('.page'),`<div class="lost-ic on">${I('cal')}</div><div class="lost-t">Google Calendar</div><div class="pay-s">${GACC}<br>Synced at ${S.cal.at}</div><button class="btn soft" data-act="calOff" style="margin-top:24px;color:var(--red)">Disconnect</button>`),
+ calOff:t=>{S.cal.google=false;closeSheet(t.closest('.page'));setTimeout(calRefresh,340);toast('Disconnected')},
  scanDemo:t=>{const v=t.dataset.v;
   if(v==='friend'){toast('Kenji added');return}
   stack.splice(0).forEach(el=>{clearT(el);el.remove()});chrome();
@@ -1533,6 +1832,7 @@ function send(k){const inp=document.querySelector(`input[data-chat="${k}"]`);if(
 
 document.addEventListener('click',e=>{const t=e.target;let n;
  const p=$('#pop');if(p&&!t.closest('.pop')&&!t.closest('[data-act="plus"]'))p.remove();
+ if(S.cm.open&&!t.closest('.cm-panel')&&!t.closest('.cm-fb')){const inCm=!!t.closest('.page[data-id="community"]');S.cm.open=false;refresh('community');if(inCm)return}
  if(n=t.closest('[data-legend]')){if(store(SI.key))goto(n.dataset.legend);return}
  if(n=t.closest('[data-back]')){back();return}
  if(n=t.closest('[data-close]')){closeAll();return}
@@ -1541,7 +1841,8 @@ document.addEventListener('click',e=>{const t=e.target;let n;
  if(n=t.closest('[data-open]')){open(n.dataset.open,n.dataset.arg||'')}});
 document.addEventListener('keydown',e=>{const inp=e.target.closest&&e.target.closest('input[data-chat]');
  if(inp&&e.key==='Enter'){send(inp.dataset.chat);return}if(e.key==='Escape')back()});
-document.addEventListener('input',e=>{const inp=e.target.closest('input[data-chat]');if(inp)inp.closest('.chatbar').classList.toggle('typing',!!inp.value.trim())});
+document.addEventListener('input',e=>{const q=e.target.closest('input[data-cmq]');if(q){S.cm.q=q.value;const g=q.closest('.page').querySelector('#cm-grid');if(g)g.innerHTML=cmGrid();return}
+ const inp=e.target.closest('input[data-chat]');if(inp)inp.closest('.chatbar').classList.toggle('typing',!!inp.value.trim())});
 
 $('#legend').innerHTML='<div class="legend-h">Inside WeFarm</div>'+[...GRID.filter(k=>k!=='events'),'wallet','security'].map(k=>`<button data-legend="${k}">${mpIc(k)}<span><b>${MP[k].name}</b><small>${MP[k].leg}</small></span></button>`).join('')+'<div class="leg-x"><a href="classcode.html" target="_blank" rel="noopener">Classroom screen</a><a href="gate.html" target="_blank" rel="noopener">Gate scanner</a></div>';
 function fit(){const w=$('#wrap'),ph=$('#phone');if(innerWidth<=500){w.style.width=w.style.height='';ph.style.transform='';SCALE=1;return}
