@@ -1292,7 +1292,6 @@ const ACT={
  guestShow:t=>sheetR(t.closest('.page'),guestPassHtml(+t.dataset.v)),
  guestSend:t=>{const g=S.guests[t.dataset.v];shut(t.closest('.page'));toast('Sent to '+g.n,'send')},
  passWallet:()=>{if(S.passWallet)return;S.passWallet=true;refresh('pass');toast('Added to Wallet','wallet')},
- topup:()=>{S.balance+=20;S.tx.unshift({t:'Top up',s:'Today',a:20});refresh('wallet');renderTabs();toast('+ €20.00')},
  topup:t=>sheet(t.closest('.page'),topupHtml()),
  topAmt:t=>{S.topAmt=+t.dataset.v;shSet(t.closest('.sheet'),topupHtml())},
  applePay:t=>topGo(t.closest('.sheet'),1),cardPay:t=>topGo(t.closest('.sheet'),0),
