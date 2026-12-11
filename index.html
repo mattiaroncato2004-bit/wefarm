@@ -346,6 +346,16 @@ input{font:inherit;border:0;outline:0}
 .tx .tm{flex:1}.tx .tm b{display:block;font-weight:500;font-size:16px}.tx .tm span{font-size:13px;color:var(--tx2)}
 .tx .ta{font-weight:600;font-variant-numeric:tabular-nums}.tx .ta.plus{color:var(--g)}
 .payqr{width:210px;margin:18px auto 0}.payqr svg{width:100%;display:block}
+.wal-top{display:flex;justify-content:space-between;align-items:center}
+.wal-tag{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:600}.wal-tag .i{width:14px;height:14px;stroke-width:2.2}
+.wal-amts{display:flex;justify-content:center;gap:8px;margin-top:18px}.wal-amts .chip{background:#F2F2F0;min-width:64px}.wal-amts .chip.on{color:#fff}
+.btn.ap{background:#000;color:#fff;border-radius:24px;margin-top:24px}
+.ap-side{position:absolute;right:0;top:96px;width:4px;height:56px;border-radius:2px 0 0 2px;background:var(--acc);animation:blink 1.2s infinite}
+.wbox{background:#F6F6F4;border-radius:14px;margin:18px 0 4px}
+.wbox .kv{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;font-size:15px}.wbox .kv+.kv{border-top:.5px solid var(--line)}
+.wbox .kv span{color:var(--tx2)}.wbox .kv b{font-weight:600;text-align:right}.wbox .no{color:var(--red)}
+.wbox .row{cursor:default}.wbox .row>.i{width:20px;height:20px;stroke-width:2.4;color:var(--g)}.wbox .row>.i.no{color:var(--red)}
+.fam-seg{margin:18px 0 0}
 /* moments */
 .mo-cover{height:250px;background:linear-gradient(170deg,#9CC9E8 0%,#CFE6C2 58%,#8DBB6A 100%);position:relative;margin-bottom:46px}
 .mo-me{position:absolute;right:16px;bottom:-30px;display:flex;align-items:flex-end;gap:14px}
@@ -709,7 +719,8 @@ const toMin=t=>{const[h,m]=t.trim().split(':').map(Number);return h*60+m};
 const nowPct=()=>{const[a,b]=NOW.time.split('–').map(toMin);return Math.max(0,Math.min(100,Math.round((toMin(CLOCK)-a)/(b-a)*100)))};
 const COL={Giulia:'#E86A92',Luca:'#EE7B1E',Irene:'#9B6BDF',Elena:'#2F9E8F',Kenji:'#3E7BD6',Tommaso:'#D9822B',Chiara:'#C2557A',Andrea:'#4C8C4A',Leo:'#6A6FD8',Mattia:'#1F3D2B'};
 
-const S={tab:'campus',balance:23.40,tx:[{t:'Top up',s:'Yesterday',a:20},{t:'Food · Café',s:'Yesterday',a:-1.6}],
+const S={tab:'campus',balance:23.40,tx:[{t:'Top up · Apple Pay',s:'Yesterday',a:20},{t:'Food · Café',s:'Yesterday',a:-1.6}],
+ topAmt:20,famView:'parent',
  cart:{},place:'Café',slot:'16:00',slotT:'13:00',order:null,orderN:214,
  att:'idle',attAway:false,attTime:'',randomOk:false,passIn:'14:12',
  ride:null,rideDone:null,sel:'A27',pos:{A27:.05,B12:.33,C04:.6,D19:.93},ins:true,
@@ -1010,9 +1021,29 @@ function renderWallet(){const F=S.farm,T=FARM.txt;
  const local=F.local.map(x=>`<div class="tx"><div class="tm"><b>${x.name}</b><span>${T.protoRow}</span></div><span class="ta">−${fmtF(x.amt)} FARM</span></div>`).join('');
  const chain=F.pay.map(p=>{const out=p.from===FA.mattia;
   return extA(txUrl(p.hash),`<div class="tm"><b>${esc(keyName(out?p.to:p.from))}</b><span>${p.memo?esc(p.memo)+' · ':''}${rome(p.at)}</span></div><span class="ta ${out?'':'plus'}">${out?'−':'+'}${fmtF(p.amt)} FARM</span>${I('ext','ext')}`,'tx')}).join('');
- return coin+`<div class="wal"><div class="wal-l">Balance</div><div class="wal-b">${eur(S.balance)}</div><div class="wal-acts"><button data-act="payQR">${I('qr')}Pay</button><button data-act="topup">${I('add')}Top up</button></div></div>`+rows+
+ return coin+`<div class="wal"><div class="wal-top"><span class="wal-l">Balance</span><button class="wal-tag" data-act="walRules">${I('shield')}Campus only</button></div><div class="wal-b">${eur(S.balance)}</div><div class="wal-acts"><button data-act="payQR">${I('qr')}Pay</button><button data-act="topup">${I('add')}Top up</button><button data-act="family">${I('users')}Family</button></div></div>`+rows+
  `<div class="sec-h split"><span>FARM activity</span><span class="lstat">${ldot()}${F.status==='live'?T.live:F.status==='loading'?T.loading:T.saved}</span></div><div class="card">${local+chain||`<div class="tx"><div class="tm"><span>${T.none}</span></div></div>`}</div>
- <div class="sec-h">Euro activity</div><div class="card">${S.tx.map(t=>`<div class="tx"><div class="tm"><b>${t.t}</b><span>${t.s}</span></div><span class="ta ${t.a>0?'plus':''}">${t.a>0?'+':'−'}${eur(t.a)}</span></div>`).join('')}</div><div style="height:24px"></div>`}
+ <div class="sec-h">Euro activity</div><div class="card">${S.tx.map((t,i)=>`<div class="tx" data-act="rcpt" data-i="${i}"><div class="tm"><b>${t.t}</b><span>${t.s}</span></div><span class="ta ${t.a>0?'plus':''}">${t.a>0?'+':'−'}${eur(t.a)}</span></div>`).join('')}</div><div style="height:24px"></div>`}
+const wkv=(k,v,c='')=>`<div class="kv"><span>${k}</span><b class="${c}">${v}</b></div>`;
+function topupHtml(){return `<div class="pay-h">${LOGO}Top up</div><div class="pay-amt">${eur(S.topAmt)}</div><div class="pay-s">Campus credit, H-FARM only</div>
+ <div class="wal-amts">${[10,20,50].map(a=>`<button class="chip ${S.topAmt===a?'on':''}" data-act="topAmt" data-v="${a}">€${a}</button>`).join('')}</div>
+ <button class="btn ap" data-act="applePay">Apple Pay</button><button class="linkbtn" data-act="cardPay" style="margin-top:14px">Pay by card</button>`}
+function topGo(sh,ap){const a=S.topAmt,alive=()=>sh.isConnected&&sh.classList.contains('in');
+ shSet(sh,`<div class="pay-h">${ap?'Apple Pay':'Card'}</div><div class="pay-amt">${eur(a)}</div><div class="pay-s">Visa •••• 4021</div><div class="fid">${I(ap?'phone':'key')}</div><div class="fid-l">${ap?'Double-click to pay':'Confirm in your bank app'}</div>${ap?'<div class="ap-side"></div>':''}`);
+ setTimeout(()=>{if(!alive())return;sh.querySelector('.fid').innerHTML=`<div class="res-ic">${I('check')}</div>`;sh.querySelector('.fid-l').textContent='Done';sh.querySelector('.ap-side')?.remove()},1600);
+ setTimeout(()=>{if(!alive())return;S.balance+=a;S.tx.unshift({t:'Top up · '+(ap?'Apple Pay':'Card'),s:'Today '+CLOCK,a});closeSheet(sh.closest('.page'));setTimeout(()=>{refresh('wallet');renderTabs()},340)},2500)}
+function rulesHtml(){const r=(c,ic,t,s,ok)=>`<div class="row" style="--c:${c}"><span class="ri">${I(ic)}</span><span class="rm">${t}${s?`<small>${s}</small>`:''}</span>${I(ok?'check':'x',ok?'':'no')}</div>`;
+ return `<div class="pay-h">${LOGO}Campus only</div><div class="pay-s">Your euros become campus credit</div>
+ <div class="wbox">${r(MP.food.color,'food','Food',Object.keys(VENUE).join(' · '),1)}${r(MP.scooter.color,'scooter','Scooter','',1)}${r('#8A8A8A','globe','Off campus','Shops, bars, cash out',0)}</div>`}
+function famHtml(){const p=S.famView==='parent';
+ return `<div class="pay-h">${LOGO}Family</div><div class="pay-s">Under 18, a parent tops up and sets the limits</div>
+ <div class="seg fam-seg">${[['parent','Parent'],['kid','Student']].map(([k,l])=>`<button class="${S.famView===k?'on':''}" data-act="famView" data-v="${k}">${l}</button>`).join('')}</div>
+ <div class="pay-amt">${p?'€40.00':'€27.60'}</div><div class="pay-s">${p?'Weekly allowance':'Left this week'}</div>
+ <div class="wbox">${p?wkv('Daily limit','€15.00')+wkv('Spend at','Food · Scooter')+wkv('Off campus','Blocked','no')+wkv('Alerts','Every payment')
+  :wkv('Today','€4.80 of €15.00')+wkv('Next top-up','Monday')+wkv('Off campus','Blocked','no')}</div>`}
+function rcptHtml(i){const t=S.tx[i];
+ return `<div class="pay-h">${LOGO}Receipt</div><div class="pay-amt">${t.a>0?'+':'−'}${eur(t.a)}</div><div class="pay-s">${t.t}</div>
+ <div class="wbox">${wkv('When',t.s)}${wkv(t.a>0?'Added to':'Paid with','Campus credit')}${wkv('Number','WF-'+(1040+S.tx.length-i))}</div>`}
 function farmSendHtml(){const F=S.farm,T=FARM.txt;
  return `<div class="pay-h">${LOGO}${T.sendH}</div>
  <div class="rcps">${RCP.map(([k,n])=>`<button class="rcp ${F.to===k?'on':''}" data-act="farmTo" data-v="${k}">${k==='outsider'?`<span class="av out">${I('globe')}</span>`:`<span class="av" style="background:${COL[n]}">${n[0]}</span>`}${n}</button>`).join('')}</div>
@@ -1186,7 +1217,12 @@ const ACT={
  notifyP2:()=>{S.notifyP2=!S.notifyP2;refresh('parking');if(S.notifyP2)toast('We\'ll tell you','check')},
  day:t=>{S.day=+t.dataset.v;refresh('timetable')},
  going:t=>{const i=t.dataset.v;S.going[i]=!S.going[i];refresh('events')},
- topup:()=>{S.balance+=20;S.tx.unshift({t:'Top up',s:'Today',a:20});refresh('wallet');renderTabs();toast('+ €20.00')},
+ topup:t=>sheet(t.closest('.page'),topupHtml()),
+ topAmt:t=>{S.topAmt=+t.dataset.v;shSet(t.closest('.sheet'),topupHtml())},
+ applePay:t=>topGo(t.closest('.sheet'),1),cardPay:t=>topGo(t.closest('.sheet'),0),
+ walRules:t=>sheet(t.closest('.page'),rulesHtml()),
+ family:t=>sheet(t.closest('.page'),famHtml()),famView:t=>{S.famView=t.dataset.v;shSet(t.closest('.sheet'),famHtml())},
+ rcpt:t=>sheet(t.closest('.page'),rcptHtml(+t.dataset.i)),
  payQR:t=>{sheet(t.closest('.page'),`<div class="pay-h">${LOGO}Pay at any campus till</div><div class="payqr">${qr(Date.now()%7777)}</div><div class="pay-s" style="margin-top:12px">Balance ${eur(S.balance)}</div>`)},
  like:t=>{const i=t.dataset.v;S.liked[i]=!S.liked[i];refresh('moments')},
  farmSend:t=>{const F=S.farm,max=Math.floor(farmBal());if(F.frozen){toast(FARM.txt.frozen,'snow');return}if(max<1){toast(FARM.txt.empty,'x');return}F.amt=Math.max(1,Math.min(F.amt,max));sheet(t.closest('.page'),farmSendHtml())},
