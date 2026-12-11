@@ -582,6 +582,20 @@ a.tx{color:inherit;text-decoration:none}
 .venue small{font-size:12px;line-height:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .venue .vs{font-weight:600}.vs.open{color:var(--g)}.vs.later{color:var(--amber)}.vs.closed{color:var(--red)}
 .pre{display:flex;align-items:center;gap:8px;margin:16px 20px 0;font-size:14px;font-weight:600}.pre .i{width:18px;height:18px;color:var(--acc)}
+/* sign-in: above the tabs, below pages, so Security can open over the privacy notice */
+.signin{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;background:#F5F5F3}
+.signin.out{display:none}.signin.bye{animation:siOut .3s forwards;pointer-events:none}
+@keyframes siOut{to{opacity:0}}
+.signin>.si-top,.signin>.nav,.signin>.body,.signin>.si-foot{animation:fade .25s}
+.si-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--sb) 24px 0}
+.si-top svg{width:80px;height:80px;border-radius:19px;box-shadow:0 10px 24px -10px rgba(232,53,43,.55)}
+.si-w{font-size:40px;font-weight:600;letter-spacing:-.035em;margin-top:18px}
+.si-t{font-size:17px;font-weight:500;color:var(--tx2);margin-top:6px}
+.si-foot{flex:none;padding:12px 16px calc(16px + var(--hb))}.si-foot .linkbtn{margin:16px auto 4px}
+.si-acc .row .av.sm{width:40px;height:40px}
+.si-list .row{cursor:default}
+.body.si-note{padding-top:calc(var(--sb) + 12px)}
+.cell.si-out{justify-content:center;color:var(--tx2);font-weight:500}
 </style>
 </head>
 <body>
@@ -604,6 +618,7 @@ a.tx{color:inherit;text-decoration:none}
     <section class="tab" id="tab-discover"></section>
     <section class="tab" id="tab-me"></section>
     <nav class="tabbar" id="tabbar"></nav>
+    <div class="signin out" id="signin"></div>
     <div class="homebar"></div>
     <div class="banner" id="banner"></div>
     <div class="toast" id="toast"></div>
@@ -882,7 +897,8 @@ function tabDiscover(){
 function tabMe(){
  return `<div class="scroll" style="padding-top:var(--sb)"><div class="me-h" data-open="pass"><img class="av" src="avatar.png" alt=""><div style="flex:1"><div class="me-n">Mattia Roncato</div><div class="me-id">College · Marketing & Global Commerce</div></div>${I('qr')}${I('chevR')}</div>
  <div class="cells"><div class="cell" data-open="wallet" style="--c:#E8352B">${I('wallet','ci2')}<span class="cm">WeFarm Pay</span><span class="cv">${eur(S.balance)}</span>${I('chevR','chev')}</div><div class="cell" data-open="security" style="--c:${MP.security.color}">${I('shield','ci2')}<span class="cm">${SEC.title}</span><span class="cv">${S.farm.frozen?SEC.frozen:SEC.status}</span>${I('chevR','chev')}</div></div>
- <div class="cells"><div class="cell" data-open="pass" style="--c:#E8352B">${I('id','ci2')}<span class="cm">Campus Pass</span>${I('chevR','chev')}</div><div class="cell" data-open="parcels" style="--c:${MP.parcels.color}">${I('package','ci2')}<span class="cm">Parcels</span><span class="cv">1 to collect</span>${I('chevR','chev')}</div><div class="cell" data-open="timetable" style="--c:#8A4FD8">${I('cal','ci2')}<span class="cm">Timetable</span>${I('chevR','chev')}</div><div class="cell" data-open="attendance" style="--c:#2F6FEB">${I('book','ci2')}<span class="cm">Attendance</span><span class="cv">${attPct()}%</span>${I('chevR','chev')}</div></div></div>`}
+ <div class="cells"><div class="cell" data-open="pass" style="--c:#E8352B">${I('id','ci2')}<span class="cm">Campus Pass</span>${I('chevR','chev')}</div><div class="cell" data-open="parcels" style="--c:${MP.parcels.color}">${I('package','ci2')}<span class="cm">Parcels</span><span class="cv">1 to collect</span>${I('chevR','chev')}</div><div class="cell" data-open="timetable" style="--c:#8A4FD8">${I('cal','ci2')}<span class="cm">Timetable</span>${I('chevR','chev')}</div><div class="cell" data-open="attendance" style="--c:#2F6FEB">${I('book','ci2')}<span class="cm">Attendance</span><span class="cv">${attPct()}%</span>${I('chevR','chev')}</div></div>
+ <div class="cells"><div class="cell si-out" data-act="signOut">Sign out</div></div></div>`}
 function renderTabs(){
  for(const t of ['chats','campus','discover','me']){const el=$('#tab-'+t),sc=el.querySelector('.scroll'),st=sc?sc.scrollTop:0;
   el.innerHTML={chats:tabChats,campus:tabCampus,discover:tabDiscover,me:tabMe}[t]();const n=el.querySelector('.scroll');if(n)n.scrollTop=st}
@@ -1314,8 +1330,43 @@ function attScan(away){S.att='scanning';S.attAway=!!away;refresh('lessons');
  setTimeout(()=>document.querySelectorAll('[data-chk="1"]').forEach(n=>n.className='ok'),1300);
  setTimeout(()=>document.querySelectorAll('[data-chk="2"]').forEach(n=>n.className=away?'no':'ok'),2100);
  setTimeout(()=>{S.att=away?'refused':'present';if(!away)S.attTime='14:31';refresh('lessons');refresh('timetable');renderTabs()},2900)}
+/* sign-in: H-FARM account (single sign-on, no password here) or a passkey, then the privacy notice once per tab.
+   Remembered in sessionStorage: a reload skips it, a new tab shows it again.
+   Scripts skip it by setting the same key before load: sessionStorage.setItem('wefarm.signedIn','1') */
+const SI={key:'wefarm.signedIn',seen:'wefarm.notice'};
+const store=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k)}catch(e){return null}};
+const SI_USES=[['book',MP.lessons.color,'Attendance','Class code and room beacon, never your face<br>Part of your studies'],
+ ['wallet',MP.wallet.color,'Payments','Euros through a licensed partner, spent only on campus'],
+ ['flame',MP.match.color,'Match','Only if you turn it on'],
+ ['pin',MP.scooter.color,'Location','Only during a scooter ride'],
+ ['server','#3E7BD6','Storage','In the EU'],
+ ['id',MP.pass.color,'Age','From your college account<br>Date is 18+, parents top up for under-18s']];
+const SIGNIN={
+ start:()=>`<div class="si-top">${LOGO}<div class="si-w">WeFarm</div><div class="si-t">One app for campus life at H-FARM</div></div>
+ <div class="si-foot"><button class="btn green" data-act="siAccount">Sign in with your H-FARM account</button><button class="linkbtn" data-act="siPasskey">Use a passkey</button></div>`,
+ account:()=>`<div class="nav"><div class="nav-l"><button class="nav-btn" data-act="siBack" aria-label="Back">${I('chevL')}</button></div><div class="nav-t"></div><div></div></div>
+ <div class="body m-in si-acc"><div class="m-ic" style="background:${MP.lessons.color}">${I('id')}</div><div class="m-t">H-FARM account</div><div class="m-s">Choose an account to continue</div>
+ <div class="card m-opt"><div class="row" data-act="siPasskey"><img class="av sm" src="avatar.png" alt=""><span class="rm">Mattia Roncato<small>College</small></span>${I('chevR','chev')}</div></div>
+ <div class="hint">WeFarm never sees your password</div></div>`,
+ notice:()=>`<div class="body m-in si-note"><div class="m-ic" style="background:${MP.security.color}">${I('shield')}</div><div class="m-t">Your data</div>
+ <div class="card m-opt si-list">${SI_USES.map(([ic,c,t,s])=>`<div class="row" style="--c:${c}"><span class="ri">${I(ic)}</span><span class="rm">${t}<small>${s}</small></span></div>`).join('')}</div>
+ <button class="linkbtn tg" data-open="security">More in ${SEC.title}${I('chevR')}</button></div>
+ <div class="si-foot"><button class="btn green" data-act="siDone">Continue</button></div>`
+};
+function signIn(step='start'){const el=$('#signin');el.className='signin';el.innerHTML=SIGNIN[step]()}
+function signedIn(){store(SI.key,'1');const el=$('#signin');el.classList.add('bye');setTimeout(()=>{el.className='signin out';el.innerHTML=''},300);welcome()}
+/* passkey / Face ID: about one second, then the notice on the first sign-in of this tab */
+function passkey(){const el=$('#signin');if(el.querySelector('.sheet'))return;
+ const sh=sheet(el,`<div class="pay-h">${LOGO}Passkey</div><div class="fid">${I('face')}</div><div class="fid-l">Confirm with Face ID</div>`);
+ setTimeout(()=>{if(!sh.isConnected)return;sh.querySelector('.fid').innerHTML=`<div class="res-ic">${I('check')}</div>`;sh.querySelector('.fid-l').textContent='Signed in'},800);
+ setTimeout(()=>{if(!sh.isConnected)return;if(store(SI.seen))signedIn();else signIn('notice')},1250)}
+function welcome(){if(welcome.done)return;welcome.done=1;
+ setTimeout(()=>banner('scooter','Rain from 18:00, when class ends','Scooter A27 is 1 min from you, under cover at P1.',()=>open('scooter')),2200)}
 
 const ACT={
+ siAccount:()=>signIn('account'),siBack:()=>signIn('start'),siPasskey:passkey,
+ siDone:()=>{store(SI.seen,'1');signedIn()},
+ signOut:()=>{store(SI.key,'');closeAll();setTab('campus');signIn()},
  plus:t=>{const p=$('#pop');if(p){p.remove();return}const d=document.createElement('div');d.className='pop';d.id='pop';
   d.innerHTML=`<button data-act="popGo" data-v="scan">${I('scan')}Scan</button><button data-act="popGo" data-v="pass">${I('id')}Campus Pass</button><button data-act="popGo" data-v="wallet">${I('wallet')}Pay</button>`;$('#screen').appendChild(d)},
  popGo:t=>{$('#pop')?.remove();open(t.dataset.v)},
@@ -1427,7 +1478,7 @@ function send(k){const inp=document.querySelector(`input[data-chat="${k}"]`);if(
 
 document.addEventListener('click',e=>{const t=e.target;let n;
  const p=$('#pop');if(p&&!t.closest('.pop')&&!t.closest('[data-act="plus"]'))p.remove();
- if(n=t.closest('[data-legend]')){goto(n.dataset.legend);return}
+ if(n=t.closest('[data-legend]')){if(store(SI.key))goto(n.dataset.legend);return}
  if(n=t.closest('[data-back]')){back();return}
  if(n=t.closest('[data-close]')){closeAll();return}
  if(n=t.closest('[data-tab]')){closeAll();setTab(n.dataset.tab);return}
@@ -1442,7 +1493,7 @@ function fit(){const w=$('#wrap'),ph=$('#phone');if(innerWidth<=500){w.style.wid
  const s=Math.min(1,(innerHeight-40)/868);SCALE=s;w.style.width=414*s+'px';w.style.height=868*s+'px';ph.style.transform=`scale(${s})`}
 $('#clock').textContent=CLOCK;
 addEventListener('resize',fit);fit();renderTabs();farmLoad();
-setTimeout(()=>banner('scooter','Rain from 18:00, when class ends','Scooter A27 is 1 min from you, under cover at P1.',()=>open('scooter')),2200);
+if(store(SI.key))welcome();else signIn();
 </script>
 </body>
 </html>
