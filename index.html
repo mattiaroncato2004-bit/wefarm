@@ -197,6 +197,13 @@ input{font:inherit;border:0;outline:0}
 .pass-st{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;color:var(--g);font-weight:600;font-size:15px}
 .pass-st .i{width:18px;height:18px;stroke-width:2.6}
 .hint{text-align:center;color:var(--tx3);font-size:13px;margin-top:14px}
+.row .av.sm{width:32px;height:32px;border-radius:50%;font-size:13px}
+.row .ok-ic{width:18px;height:18px;color:var(--g);stroke-width:2.4}
+.shq{width:190px;margin:16px auto 0}.shq svg{width:100%;display:block}
+.shn{text-align:center;font-size:22px;font-weight:600;margin-top:12px}
+.gname{display:block;width:100%;height:48px;margin-top:18px;padding:0 14px;border-radius:12px;background:#F2F2F0;font-size:17px;font-weight:600}
+.chips.gdays{padding:14px 0 0}
+.gpark{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 20px;font-size:14px;color:var(--tx2)}.gpark .i{width:18px;height:18px}
 .chips{display:flex;gap:8px;padding:4px 16px 0;overflow-x:auto;scrollbar-width:none}
 .chip{height:34px;padding:0 15px;border-radius:17px;background:#fff;font-size:15px;color:#333;white-space:nowrap}
 .chip.on{background:var(--tx);color:#fff}
@@ -314,6 +321,13 @@ input{font:inherit;border:0;outline:0}
 .ev-m{flex:1}.ev-m b{display:block;font-size:16px;font-weight:600}.ev-m span{font-size:14px;color:var(--tx2)}
 .ev .go{height:32px;padding:0 14px;border-radius:16px;background:var(--gs);color:var(--g);font-weight:600;font-size:14px}
 .ev .go.on{background:var(--g);color:#fff}
+.ev{cursor:pointer}
+.evh{display:flex;align-items:center;gap:14px}.evh b{display:block;font-size:20px;font-weight:600}.evh span{font-size:14px;color:var(--tx2)}
+.evr{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:15px;color:#333}.evr .i{width:18px;height:18px;color:var(--tx2);margin:0 4px}.evr small{margin-left:auto;font-size:14px;color:var(--tx2)}
+.evg{display:flex;align-items:center;margin:20px 0 18px;padding:14px 0;border-top:.5px solid var(--line);border-bottom:.5px solid var(--line);font-size:15px;font-weight:600}
+.evav{display:flex;margin-right:10px}.evav .av{width:30px;height:30px;border-radius:50%;font-size:12px;box-shadow:0 0 0 2px #fff}.evav .av+.av{margin-left:-8px}
+.evg small{margin-left:auto;font-size:14px;font-weight:400;color:var(--tx2)}.evg small.few{color:var(--amber);font-weight:600}
+.evl{display:flex;justify-content:center;gap:28px;margin-top:20px}.evl .lk.q{color:var(--tx2)}
 .wal{margin:6px 16px 0;border-radius:22px;padding:22px;color:#fff;background:linear-gradient(140deg,#E8352B,#118A4A)}
 .wal-l{font-size:14px;opacity:.85}.wal-b{font-size:44px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
 .wal-acts{display:flex;gap:10px;margin-top:22px}
@@ -512,6 +526,8 @@ a.tx{color:inherit;text-decoration:none}
 /* feature map: parcels */
 .linkbtn.tg{display:flex;align-items:center;gap:6px;width:max-content;margin:24px auto 0}.linkbtn.tg .i{width:16px;height:16px;stroke-width:2.2}
 .tx .ok-ic{width:18px;height:18px;color:var(--g);stroke-width:2.4}
+.parc-open{font-size:14px;font-weight:600;color:var(--g)}
+.parc-x{font-size:14px;font-weight:600;color:var(--acc)}
 /* feature map: food opening hours */
 .venues{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 16px 0}
 .venue{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
@@ -688,6 +704,7 @@ const COL={Giulia:'#E86A92',Luca:'#EE7B1E',Irene:'#9B6BDF',Elena:'#2F9E8F',Kenji
 const S={tab:'campus',balance:23.40,tx:[{t:'Top up',s:'Yesterday',a:20},{t:'Food · Café',s:'Yesterday',a:-1.6}],
  cart:{},place:'Café',slot:'16:00',slotT:'13:00',order:null,orderN:214,
  att:'idle',attAway:false,attTime:'',randomOk:false,passIn:'14:12',
+ passWallet:false,guests:[],gDay:'Today',evKind:'All',parcTo:'Kenji',parcFriend:null,
  ride:null,rideDone:null,sel:'A27',pos:{A27:.05,B12:.33,C04:.6,D19:.93},ins:true,
  mode:'meet',deck:{meet:0,date:0},table:null,going:{},day:TODAY,notifyP2:false,park:{P1:14,P4:52},liked:{},
  grades:{},parcHist:false,
@@ -747,7 +764,11 @@ const PEOPLE={
 const TABLE=[['Mattia','College'],['Irene','Startup Center'],['Elena','H-FARM team'],['Kenji','College']];
 const WEEK=[['Mon',7],['Tue',8],['Wed',9],['Thu',10],['Fri',11]];
 const TT={0:[['10:00','12:00','Ethics and Sustainability','B4']],1:[['14:30','16:30','Consumer Insight','B2']],2:[['09:30','12:30','AI Video Production','Lab 1']],3:[['11:30','13:00','Ethics and Sustainability','B5'],['14:00','18:00','Ethics and Sustainability','B5']],4:[['14:30','18:00','The Future of Digital Business','B3']]};
-const EVENTS=[['FRI','11','Startup demo night','18:30 · Main hall'],['MON','14','Lunch with founders','13:00 · Bistrot'],['WED','16','Internship fair','10:00 · Auditorium']];
+const EVENTS=[
+ {d:'FRI',n:'11',t:'Startup demo night',tm:'18:30',end:'20:30',at:'Main hall',pl:'Main hall · Startup Center',walk:'4 min walk',kind:'Talks',org:'Startup Center',cap:120,go:74,who:['Irene','Kenji','Giulia']},
+ {d:'SAT',n:'12',t:'Campus run',tm:'10:00',end:'11:00',at:'Main gate',walk:'6 min walk',kind:'Sport',org:'Runners club · Community',cap:40,go:17,who:['Elena','Luca']},
+ {d:'MON',n:'14',t:'Lunch with founders',tm:'13:00',end:'14:00',at:'Bistrot',walk:'2 min walk',kind:'Career',org:'Startup Center',cap:12,go:10,who:['Tommaso','Irene']},
+ {d:'WED',n:'16',t:'Internship fair',tm:'10:00',end:'13:00',at:'Auditorium',walk:'3 min walk',kind:'Career',org:'H-FARM College',cap:200,go:63,who:['Giulia','Luca','Kenji']}];
 const POSTS=[
  {n:'Giulia',t:'Lunch Match put me at a table with two founders and a designer. Recommend.',imgs:[['#F6D365','#FDA085']],time:'1 h ago',likes:14},
  {n:'Kenji',t:'First week at H-FARM. The walk from the parking is beautiful when it\'s sunny.',imgs:[['#A1C4FD','#C2E9FB'],['#D4FC79','#96E6A1'],['#84FAB0','#8FD3F4']],time:'3 h ago',likes:31},
@@ -829,7 +850,22 @@ function renderChat(a){const c=CHATS[a];
   return `<div class="msg ${r?'r':'l'}">${av}<div class="msg-c">${!r&&c.group&&m.who?`<div class="who">${m.who}</div>`:''}${body}</div></div>`}).join('')}</div>`}
 function renderPass(){return `<div class="pass"><div class="pass-h"><img class="av" src="avatar.png" alt=""><div><div class="pass-n">Mattia Roncato</div><div class="pass-r">College · Marketing & Global Commerce</div></div></div>
  <div class="qrbox" id="passqr">${qr(Math.floor(Date.now()/15000))}</div><div class="qbar"><span id="qbar"></span></div>
- <div class="pass-st">${I('check')}Checked in · Main gate · ${S.passIn}</div></div><div class="hint">Show it at the gate. It refreshes every 15 s.</div>`}
+ <div class="pass-st">${I('check')}Checked in · Main gate · ${S.passIn}</div></div><div class="hint">Show it at the gate. It refreshes every 15 s.</div>
+ <div class="card" style="margin-top:20px"><div class="row" data-act="guestNew" style="--c:${MP.pass.color}"><span class="ri">${I('user2')}</span><span class="rm">Invite a guest<small>Day pass for a visitor</small></span>${I('chevR','chev')}</div>
+ <div class="row" data-act="passWallet" style="--c:#2A2F34"><span class="ri">${I('wallet')}</span><span class="rm">${S.passWallet?'In your Wallet':'Add to Wallet'}<small>Tap your phone at the gates</small></span>${S.passWallet?I('check','ok-ic'):I('chevR','chev')}</div></div>
+ ${S.guests.length?`<div class="sec-h">Guests</div><div class="card">${S.guests.map((g,i)=>`<div class="row" data-act="guestShow" data-v="${i}">${avP(g.n,'sm')}<span class="rm">${g.n}<small>Day pass · ${g.d}</small></span>${I('qr','chev')}</div>`).join('')}</div>`:''}<div style="height:24px"></div>`}
+/* sheets that re-render their page when they close */
+function sheetR(el,html){const sh=sheet(el,html);sh.previousSibling.onclick=()=>shut(el);return sh}
+function shut(el){closeSheet(el);setTimeout(()=>refresh(el.dataset.id),330)}
+const shFill=(sh,html)=>{sh.innerHTML='<div class="grab"></div>'+html};
+/* campus pass: guest day passes */
+const GDAYS=['Today','Mon 14','Tue 15','Wed 16'];
+const gSeed=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,11);
+function guestHtml(){return `<div class="pay-h">Invite a guest</div><input class="gname" value="Luca" maxlength="24" placeholder="Guest name" aria-label="Guest name" autocomplete="off">
+ <div class="chips gdays">${GDAYS.map(d=>`<button class="chip ${d===S.gDay?'on':''}" data-act="gDay" data-v="${d}">${d}</button>`).join('')}</div>
+ <button class="btn green" data-act="guestGo" style="margin-top:22px">Create day pass</button>`}
+function guestPassHtml(i){const g=S.guests[i];return `<div class="pay-h">Day pass</div><div class="shq">${qr(gSeed(g.n+g.d))}</div><div class="shn">${g.n}</div><div class="pay-s">${g.d} · Main gate · 8:00 – 20:00</div>
+ <div class="gpark">${I('parking')}Visitors park in the visitors' lot</div><button class="btn green" data-act="guestSend" data-v="${i}">${I('send')}Send to ${g.n}</button>`}
 function lessonHead(){return `<div class="card lcard" style="margin-top:6px"><div class="tile-ic" style="--c:${MP.lessons.color}">${I('book')}</div><div><div class="lc-t">${NOW.course}</div><div class="lc-s">${NOW.time} · Room ${NOW.room}</div></div></div>`}
 const chk=`<span class="chk">${I('check','i-ok')}${I('x','i-no')}</span>`;
 function renderLessons(){return lessonHead()+lessonCheck()+lessonMore()}
@@ -851,10 +887,17 @@ function renderAttendance(){const plan=ATT.reduce((s,x)=>s+x.plan,0),miss=ATT.re
  <div class="card">${JUSTIFY.map(([c,s,k])=>`<div class="tx"><div class="tm"><b>${c}</b><span>${s}</span></div><span class="pill ${k==='late'?'late':''}">${k==='late'?'Late':'Absent'} · to justify</span></div>`).join('')}</div>
  <div class="sec-h">By course</div>
  <div class="card">${ATT.map(x=>{const p=pctOf(x.plan,x.miss);return `<div class="lot"><div class="lot-h"><b>${x.c}</b><span>${p}%</span></div><div class="lot-bar"><i style="width:${p}%;background:var(--g)"></i></div><div class="lot-s">${x.miss} of ${x.plan} h missed${x.late?` · ${x.late} late`:''}</div></div>`}).join('')}</div><div style="height:24px"></div>`}
-function renderParcels(){
- return `<div class="pass"><div class="pass-h"><div class="tile-ic" style="--c:${MP.parcels.color}">${I('package')}</div><div><div class="pass-n">1 parcel to collect</div><div class="pass-r">Reception, Building A</div></div></div><div class="qrbox">${qr(40917)}</div></div><div class="hint">Show this code at reception</div>
+const PFR=['Kenji','Irene','Giulia','Luca'];
+function renderParcels(){const f=S.parcFriend,c=MP.parcels.color;
+ return `<div class="pass"><div class="pass-h"><div class="tile-ic" style="--c:${c}">${I('package')}</div><div><div class="pass-n">1 parcel to collect</div><div class="pass-r">Reception, Building A</div></div></div><div class="qrbox">${qr(40917)}</div></div><div class="hint">Show this code at reception</div>
+ <ul class="checks"><li class="ok">${chk}Arrived at reception<em>11:42</em></li><li class="ok">${chk}Ready to collect<em>11:50</em></li><li class="idle">${chk}Collected</li></ul>
+ <div class="card" style="margin-top:12px"><div class="row" style="--c:${c};cursor:default"><span class="ri">${I('cal')}</span><span class="rm">Reception hours<small>Mon–Fri · 8:30 – 19:00</small></span><span class="parc-open">Open</span></div>
+ ${f?`<div class="row" style="cursor:default">${avP(f,'sm')}<span class="rm">${f} can collect it<small>One-time code sent · valid today</small></span><button class="parc-x" data-act="parcCancel">Cancel</button></div>`
+ :`<div class="row" data-act="parcFriend" style="--c:${c}"><span class="ri">${I('user2')}</span><span class="rm">Let a friend collect it<small>They get a one-time code</small></span>${I('chevR','chev')}</div>`}</div>
  <button class="linkbtn tg" data-act="parcHist">${S.parcHist?'Hide history':'Show history'}${I(S.parcHist?'chevU':'chevD')}</button>
  ${S.parcHist?`<div class="card" style="margin-top:16px">${PARCELS.map(([d,t])=>`<div class="tx"><div class="tm"><b>${d}</b><span>Collected at ${t}</span></div>${I('check','ok-ic')}</div>`).join('')}</div>`:''}<div style="height:24px"></div>`}
+function parcFriendHtml(){return `<div class="pay-h">Let a friend collect it</div><div class="rcps">${PFR.map(n=>`<button class="rcp ${n===S.parcTo?'on':''}" data-act="parcTo" data-v="${n}">${avP(n)}${n}</button>`).join('')}</div>
+ <button class="btn green" data-act="parcSend" style="margin-top:24px">Send code to ${S.parcTo}</button>`}
 function renderFood(){
  if(S.order){const o=S.order;return `<div class="done"><div class="res-ic">${I('check')}</div><div class="done-n">${o.pre?'Pre-order':'Order'} #${o.n} · ${o.place}</div><div class="done-t">${o.pre?'Tomorrow at':'Ready at'} ${o.slot}</div><div class="done-qr">${qr(o.n*7,21,false)}</div>
   <div class="done-items">${o.items.map(([n,q,p])=>`<div><span>${q} × ${n}</span><span>${eur(p)}</span></div>`).join('')}<div style="font-weight:600;color:#111"><span>Paid with WeFarm Pay</span><span>${eur(o.total)}</span></div></div></div><div class="pad"><button class="btn ghost" data-act="newOrder">New order</button></div><div class="lunchsec" id="lunchsec">${lunchHtml()}</div><div style="height:24px"></div>`}
@@ -916,8 +959,24 @@ function renderParking(){
 function renderTimetable(){
  const list=TT[S.day];
  return `<div class="week">${WEEK.map(([d,n],i)=>`<button class="${i===S.day?'on':''}" data-act="day" data-v="${i}">${d}<b>${n}</b></button>`).join('')}</div>
- <div class="card" style="margin-top:12px">${list.map(([a,b,c,r])=>{const now=S.day===TODAY&&c===NOW.course;return `<div class="lesson" ${now?'data-open="lessons" style="cursor:pointer"':''}><div class="tm">${a}<small>${b}</small></div><div class="lm"><b>${c}</b><span>Room ${r}</span></div>${now?`<span class="pill">${S.att==='present'?'Present':'Now'}</span>`:''}</div>`}).join('')}</div>`}
-function renderEvents(){return `<div class="card" style="margin-top:6px">${EVENTS.map(([d,n,t,s],i)=>`<div class="ev"><div class="ev-d">${d}<b>${n}</b></div><div class="ev-m"><b>${t}</b><span>${s}</span></div><button class="go ${S.going[i]?'on':''}" data-act="going" data-v="${i}">${S.going[i]?'Going':'Join'}</button></div>`).join('')}</div>`}
+ <div class="card" style="margin-top:12px">${list.map(([a,b,c,r])=>{const now=S.day===TODAY&&c===NOW.course;return `<div class="lesson" ${now?'data-open="lessons" style="cursor:pointer"':''}><div class="tm">${a}<small>${b}</small></div><div class="lm"><b>${c}</b><span>Room ${r}</span></div>${now?`<span class="pill">${S.att==='present'?'Present':'Now'}</span>`:''}</div>`}).join('')}${evLessons(S.day)}</div>`}
+const KINDS=['All','Talks','Career','Sport'];
+const evDay=e=>e.n==='11'?'Today':e.d[0]+e.d.slice(1).toLowerCase()+' '+e.n+' Dec';
+const evWeek=e=>WEEK.findIndex(w=>String(w[1])===e.n);
+/* events joined this week also show in the timetable */
+const evLessons=d=>EVENTS.map((e,i)=>S.going[i]&&evWeek(e)===d?`<div class="lesson" data-open="events" style="cursor:pointer"><div class="tm">${e.tm}<small>${e.end}</small></div><div class="lm"><b>${e.t}</b><span>${e.at}</span></div><span class="pill ok">Event</span></div>`:'').join('');
+function renderEvents(){return `<div class="chips">${KINDS.map(k=>`<button class="chip ${S.evKind===k?'on':''}" data-act="evKind" data-v="${k}">${k}</button>`).join('')}</div>
+ <div class="card" style="margin-top:12px">${EVENTS.map((e,i)=>S.evKind!=='All'&&e.kind!==S.evKind?'':`<div class="ev" data-act="evOpen" data-v="${i}"><div class="ev-d">${e.d}<b>${e.n}</b></div><div class="ev-m"><b>${e.t}</b><span>${e.tm} · ${e.at}</span></div><button class="go ${S.going[i]?'on':''}" data-act="going" data-v="${i}">${S.going[i]?'Going':'Join'}</button></div>`).join('')}</div>`}
+/* detail sheet before joining, entrance ticket after */
+function evHtml(i){const e=EVENTS[i],on=S.going[i],n=e.go+(on?1:0),left=e.cap-n;
+ if(on)return `<div class="pay-h">${e.t}</div><div class="shq">${qr(4100+ +i)}</div><div class="pay-s">${evDay(e)} · ${e.tm} · ${e.at}</div><div class="hint" style="margin-top:6px">Show it at the entrance</div>
+  <div class="evl">${evWeek(e)>=0?`<button class="lk" data-act="evTT" data-v="${i}">${I('cal')}In your timetable</button>`:''}<button class="lk q" data-act="evLeave" data-v="${i}">Not going</button></div>`;
+ return `<div class="evh"><div class="ev-d">${e.d}<b>${e.n}</b></div><div><b>${e.t}</b><span>${e.kind}</span></div></div>
+ <div class="evr">${I('pin')}${e.pl||e.at}<small>${e.walk}</small></div>
+ <div class="evr">${I('cal')}${evDay(e)} · ${e.tm} – ${e.end}</div>
+ <div class="evr">${I('users')}${e.org}<small>Organiser</small></div>
+ <div class="evg"><span class="evav">${e.who.map(p=>avP(p)).join('')}</span>${n} going<small class="${left<=5?'few':''}">${left} of ${e.cap} seats left</small></div>
+ <button class="btn green" data-act="evJoin" data-v="${i}">Join</button>`}
 /* WeFarm Coin */
 const fmtF=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:2});
 const farmBal=()=>Math.max(0,S.farm.bal-S.farm.local.reduce((s,x)=>s+x.amt,0));
@@ -1095,6 +1154,11 @@ const ACT={
  insurance:()=>{if(S.ride)return;S.ins=!S.ins;refresh('scooter')},
  grade:t=>{const i=t.dataset.v;S.grades[i]=!S.grades[i];refresh('lessons')},
  parcHist:()=>{S.parcHist=!S.parcHist;refresh('parcels')},
+ parcFriend:t=>sheetR(t.closest('.page'),parcFriendHtml()),
+ parcTo:t=>{S.parcTo=t.dataset.v;const sh=t.closest('.sheet');sh.querySelectorAll('.rcp').forEach(b=>b.classList.toggle('on',b===t));sh.querySelector('[data-act="parcSend"]').textContent='Send code to '+S.parcTo},
+ parcSend:t=>{S.parcFriend=S.parcTo;shFill(t.closest('.sheet'),`<div class="done-mini sh"><div class="res-ic">${I('check')}</div><div><b>${S.parcFriend} can collect it</b><span>One-time code sent · valid today</span></div></div><button class="btn soft" data-act="parcDone">Done</button>`)},
+ parcDone:t=>shut(t.closest('.page')),
+ parcCancel:()=>{S.parcFriend=null;refresh('parcels');toast('Code cancelled')},
  mode:t=>{S.mode=t.dataset.v;refresh('match')},
  swipe:t=>{const el=t.closest('.page'),c=el.querySelector('.pcard.top');if(!c)return;const d=+t.dataset.d;c.querySelector(d>0?'.like':'.nope').style.opacity=1;fly(el,c,d)},
  deckReset:()=>{S.deck[S.mode]=0;refresh('match')},
@@ -1108,7 +1172,18 @@ const ACT={
  tableChat:()=>open('chat','lunch'),
  notifyP2:()=>{S.notifyP2=!S.notifyP2;refresh('parking');if(S.notifyP2)toast('We\'ll tell you','check')},
  day:t=>{S.day=+t.dataset.v;refresh('timetable')},
- going:t=>{const i=t.dataset.v;S.going[i]=!S.going[i];refresh('events')},
+ going:t=>{const el=t.closest('.page'),i=t.dataset.v;if(!S.going[i]){S.going[i]=true;refresh('events')}sheetR(el,evHtml(i))},
+ evOpen:t=>sheetR(t.closest('.page'),evHtml(t.dataset.v)),
+ evJoin:t=>{const i=t.dataset.v,b=t.closest('.page').querySelector(`.go[data-v="${i}"]`);S.going[i]=true;if(b){b.classList.add('on');b.textContent='Going'}shFill(t.closest('.sheet'),evHtml(i))},
+ evLeave:t=>{S.going[t.dataset.v]=false;shut(t.closest('.page'))},
+ evTT:t=>{S.day=evWeek(EVENTS[t.dataset.v]);shut(t.closest('.page'));open('timetable')},
+ evKind:t=>{S.evKind=t.dataset.v;refresh('events')},
+ guestNew:t=>sheetR(t.closest('.page'),guestHtml()),
+ gDay:t=>{S.gDay=t.dataset.v;t.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===t))},
+ guestGo:t=>{const sh=t.closest('.sheet');S.guests.unshift({n:esc(sh.querySelector('.gname').value.trim()||'Guest'),d:S.gDay});shFill(sh,guestPassHtml(0))},
+ guestShow:t=>sheetR(t.closest('.page'),guestPassHtml(+t.dataset.v)),
+ guestSend:t=>{const g=S.guests[t.dataset.v];shut(t.closest('.page'));toast('Sent to '+g.n,'send')},
+ passWallet:()=>{if(S.passWallet)return;S.passWallet=true;refresh('pass');toast('Added to Wallet','wallet')},
  topup:()=>{S.balance+=20;S.tx.unshift({t:'Top up',s:'Today',a:20});refresh('wallet');renderTabs();toast('+ €20.00')},
  payQR:t=>{sheet(t.closest('.page'),`<div class="pay-h">${LOGO}Pay at any campus till</div><div class="payqr">${qr(Date.now()%7777)}</div><div class="pay-s" style="margin-top:12px">Balance ${eur(S.balance)}</div>`)},
  like:t=>{const i=t.dataset.v;S.liked[i]=!S.liked[i];refresh('moments')},
